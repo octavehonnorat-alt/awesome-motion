@@ -1,0 +1,13 @@
+import { at, clamp, color, element, pill, say, tint } from 'tachyscope';
+
+export default element({
+  id: 'book-chart', kind: 'number', name: 'Book chart', line: 'A bar chart made of books. They drop into place, and hop when you point at a pile.', paper: '#8fc9c0', wide: true,
+  sample: '<ol><li value="3">Mon</li><li value="6">Tue</li><li value="4">Wed</li><li value="8">Thu</li><li value="5">Fri</li></ol>',
+  params: { one: color('#c3202f', 'First cover'), two: color('#25408f', 'Second cover'), three: color('#ffd45c', 'Third cover'), wood: color('#8d5a2b', 'Shelf') },
+  setup(s) {
+    const I = [...s.el.querySelectorAll('li')], p = s.picture(340, 210); s.label('ts-sr'); const n = I.length, V = I.map((l) => l.value), most = Math.max(...V, 1), th = Math.min(17, 142 / most), w = Math.min(58, 300 / n - 8), B = V.flatMap((v, i) => Array.from({ length: v }, (_, j) => ({ i, j, y: -130 - j * 26 - i * 34, v: 0, o: (s.rnd() - 0.5) * 9, l: w * (0.84 + s.rnd() * 0.16), c: Math.floor(s.rnd() * 3), a: (s.rnd() - 0.5) * 0.3 }))); let hot = -1; s.press((what) => { const h = what === 'out' ? -1 : clamp(Math.floor(((s.x * 170) / 306 + 0.5) * n), 0, n - 1); if (h !== hot) { hot = h; for (const b of B) if (b.i === h) b.v -= 70 + b.j * 26; } }); s.on('click', () => { for (const b of B) { b.v = -160 - s.rnd() * 220; b.a = (s.rnd() - 0.5) * 0.5; } s.wake(); });
+    s.loop((dt) => {
+      const c = p.wipe(), F = 76, X = (i: number) => (i - (n - 1) / 2) * (306 / n); let live = false; pill(c, 0, F + 9, 332, 13, 4, tint(s.p.wood, -0.3)); pill(c, 0, F + 6, 332, 11, 4, s.p.wood); for (const b of B) { const g = F - th * (b.j + 0.5); b.v += 1500 * dt; b.y += b.v * dt; const under = b.j ? B.find((q) => q.i === b.i && q.j === b.j - 1)!.y - th : g; if (b.y > under) { b.y = under; if (b.v > 60) { b.v *= -0.22; b.a *= 0.4; live = true; } else { b.v = 0; b.a *= 0.6; } } else if (b.y < g - 0.4) live = true; if (s.calm) { b.y = g; b.a = 0; } const col = [s.p.one, s.p.two, s.p.three][b.c]; at(c, X(b.i) + b.o, b.y, b.a, () => { pill(c, 0, 1, b.l, th - 1, 2.4, tint(col, -0.32)); pill(c, 1.5, 0.6, b.l - 5, th - 5, 1, '#fffaf0'); pill(c, 0, -th / 2 + 1.7, b.l, 2.8, 1.4, col); pill(c, 0, th / 2 - 1.7, b.l, 2.8, 1.4, tint(col, -0.18)); c.fillStyle = col; c.beginPath(); c.roundRect(-b.l / 2, -th / 2 + 0.4, 9, th - 0.8, 3); c.fill(); }); } I.forEach((l, i) => { say(c, l.textContent ?? '', X(i), F + 23, 13, '#04433d', '800 1px ui-sans-serif, system-ui, sans-serif'); const t = B.filter((b) => b.i === i).reduce((a, b) => Math.min(a, b.y), F); say(c, String(V[i]), X(i), Math.max(-92, t - th / 2 - 12), hot === i ? 21 : 16, '#04433d', '1px Shrikhand, Georgia, serif'); }); return live;
+    });
+  },
+});

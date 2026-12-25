@@ -1,0 +1,15 @@
+import { at, clamp, color, disc, element, pill, poly, range, say, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'pressure-gauge', kind: 'number', name: 'Pressure gauge', line: 'Click to pump. The needle overshoots, trembles near the red, and the valve lets go.', paper: '#ffb38a',
+  sample: '<button type="button" aria-label="Pump">35</button>',
+  params: { rim: color('#0b6b62', 'Rim'), face: color('#fffaf0', 'Face'), danger: color('#c3202f', 'Red zone'), leak: range(2.4, 0, 20, 'Leak', 'Pressure lost every second.') },
+  setup(s) {
+    const p = s.picture(190, 210), k = s.spring(0, 90, 6), jump = s.spring(0, 500, 12), puffs: number[][] = []; let v = clamp(parseFloat(s.text) || 0, 0, 100), blow = 0; const base = v; s.label('ts-sr'); s.press((w) => { if (w === 'down') s.to(jump, 5); if (w === 'up') s.to(jump, 0); }); s.on('click', () => { v = Math.min(108, v + 13); s.wake(); });
+    s.loop((dt, t) => {
+      if (v > 100) blow = 1.3; if (blow > 0) { blow -= dt; v = Math.max(20, v - dt * 75); for (let i = 0; i < 2; i++) puffs.push([56 + s.rnd() * 6, -74, 60 + s.rnd() * 90, -60 - s.rnd() * 70, 0]); } else if (v > base) v = Math.max(base, v - dt * s.p.leak); s.to(k, v / 100); const c = p.wipe(), hot = clamp((v - 72) / 28, 0, 1), sh = hot * Math.sin(t * 80) * 1.6; c.save(); c.translate(sh, jump.x * 0.4); pill(c, 0, 90, 24, 26, 3, '#8b93a5'); pill(c, 0, 80, 40, 14, 4, '#b9bfcc'); at(c, 52, -66, 0.75, () => { pill(c, 0, 0, 16, 24, 3, '#d9a441'); pill(c, 0, -14, 24, 7, 3, '#c3202f'); }); disc(c, 3, 3, 78, '#a3401a44'); disc(c, 0, -4, 78, tint(s.p.rim, -0.3)); disc(c, -1, -6, 76, s.p.rim); disc(c, 0, -5, 65, tint(s.p.face, -0.15)); disc(c, 0, -4, 63, s.p.face); const A = 2.36, W = 4.71, an = (q: number) => A + q * W; c.lineCap = 'butt'; c.strokeStyle = s.p.danger; c.lineWidth = 9; c.beginPath(); c.arc(0, -4, 53, an(0.76), an(1)); c.stroke(); for (let i = 0; i <= 40; i++) { const a = an(i / 40), r = i % 4 ? 53 : 48; wire(c, '#2b2430', i % 4 ? 1.2 : 2.4, Math.cos(a) * 58, -4 + Math.sin(a) * 58, Math.cos(a) * r, -4 + Math.sin(a) * r); if (i % 8 === 0) say(c, String(i * 2.5), Math.cos(a) * 37, -4 + Math.sin(a) * 37, 10, '#2b2430'); } say(c, 'bar', 0, 33, 10, '#2b243099'); const a = an(clamp(k.x, -0.03, 1.06)) + hot * Math.sin(t * 60) * 0.02; for (const [d, col] of [[2, '#0003'], [0, s.p.danger]] as const) at(c, d, -4 + d, a, () => poly(c, col, -16, -4.4, 50, -0.8, 50, 0.8, -16, 4.4)); disc(c, 0, -4, 8, '#2b2430'); disc(c, -1.4, -5.6, 2.6, '#8b93a5'); c.globalAlpha = 0.35; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-16, -34, 34, 17, -0.5, 0, 7); c.fill(); c.globalAlpha = 1; c.restore();
+      for (let i = puffs.length; i--;) { const q = puffs[i]; q[4] += dt * 1.7; if (q[4] > 1) { puffs.splice(i, 1); continue; } q[0] += q[2] * dt; q[1] += q[3] * dt; c.globalAlpha = 0.8 * (1 - q[4]); disc(c, q[0], q[1], 4 + q[4] * 13, '#fff'); } c.globalAlpha = 1; return v > base || hot > 0 || puffs.length > 0;
+    });
+    return { get value() { return v; }, set value(q: number) { v = q; s.wake(); } };
+  },
+});

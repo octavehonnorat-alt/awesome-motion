@@ -1,0 +1,108 @@
+{
+ "mode": "fps",
+ "date": "2026-12-25T17:09:30.497Z",
+ "browser": "159.0.8154.113",
+ "viewport": "1920x1080@1",
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+ "sequins": 24327,
+ "canvas": [
+  1920,
+  1080
+ ],
+ "cost": {
+  "breathing": {
+   "per30": [
+    14.6,
+    12,
+    11.9,
+    12,
+    12,
+    12.1,
+    12.3,
+    12,
+    11.9,
+    11.8
+   ],
+   "frames": 300,
+   "p50": 11.9,
+   "p95": 13.8,
+   "p99": 16.3,
+   "mainThreadP95": 0.8
+  },
+  "stroking": {
+   "per30": [
+    12,
+    12.3,
+    17,
+    15.4,
+    15.4,
+    15.9,
+    16.3,
+    16.3,
+    15.8,
+    16.8
+   ],
+   "frames": 300,
+   "p50": 15.6,
+   "p95": 17.6,
+   "p99": 19.1,
+   "mainThreadP95": 0.7
+  },
+  "unzipping": {
+   "per30": [
+    16.6,
+    16.3,
+    8.5,
+    7,
+    11.4,
+    14.8,
+    14.5,
+    5.9,
+    2.5,
+    1.9
+   ],
+   "frames": 300,
+   "p50": 9.8,
+   "p95": 17.1,
+   "p99": 17.7,
+   "mainThreadP95": 0.7
+  }
+ },
+ "display": {
+  "breathing": {
+   "frames": 301,
+   "p50": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "missed": 0,
+   "quality": [
+    1,
+    1
+   ]
+  },
+  "stroking": {
+   "frames": 301,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "missed": 0,
+   "quality": [
+    1,
+    1
+   ]
+  },
+  "unzipping": {
+   "frames": 300,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "missed": 1,
+   "quality": [
+    1,
+    1
+   ]
+  }
+ },
+ "longTasksAfterLoad": [],
+ "longTasksDuringLoad": []
+}

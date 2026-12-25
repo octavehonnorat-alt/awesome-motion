@@ -1,0 +1,52 @@
+{
+ "mode": "load",
+ "date": "2026-12-25T17:08:16.417Z",
+ "browser": "159.0.8154.113",
+ "runs": [
+  {
+   "firstPaint": 412,
+   "heroLive": 564,
+   "headlineWritten": 2071,
+   "kilobytes": 81,
+   "files": [
+    0.9,
+    2.4,
+    23,
+    13,
+    13,
+    12.6,
+    15.7
+   ]
+  },
+  {
+   "firstPaint": 384,
+   "heroLive": 401,
+   "headlineWritten": 2070,
+   "kilobytes": 81,
+   "files": [
+    0.9,
+    2.4,
+    23,
+    13,
+    13,
+    12.6,
+    15.7
+   ]
+  },
+  {
+   "firstPaint": 376,
+   "heroLive": 399,
+   "headlineWritten": 2073,
+   "kilobytes": 81,
+   "files": [
+    0.9,
+    2.4,
+    23,
+    13,
+    13,
+    12.6,
+    15.7
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+import { at, blend, clamp, color, disc, element, oval, range, roam, wire } from 'tachyscope';
+
+export default element({
+  id: 'footprints', kind: 'cursor', name: 'Footprints', line: 'Someone invisible follows your pointer through fresh snow. Left, right, left.', paper: '#e4ecf5', wide: true,
+  sample: '<div></div>',
+  params: { snow: color('#e4ecf5', 'Snow'), shade: color('#8fa6c4', 'Shadow'), stride: range(34, 18, 70, 'Stride', 'Distance between steps.', 'px'), stay: range(7, 1, 20, 'Stay', 'Seconds before snow fills a print.', 's') },
+  setup(s) {
+    s.css('&{min-height:180px;touch-action:pan-y;background:var(--snow)}'); const p = s.pen(), m = roam(s), F: number[][] = [], fall = Array.from({ length: 46 }, () => [s.rnd(), s.rnd(), 0.5 + s.rnd()]); s.press(); let lx = 0, ly = 0, side = 1, a = 0;
+    s.loop((dt, t) => { m.step(dt, t); const dx = m.x - lx, dy = m.y - ly, d = Math.hypot(dx, dy); if (d > s.p.stride) { a = Math.atan2(dy, dx); lx = m.x; ly = m.y; side = -side; F.push([m.x - Math.sin(a) * side * 9, m.y + Math.cos(a) * side * 9, a, 0, side]); } const c = p.wipe(), S = s.p.shade; for (let i = 0; i < 40; i++) { const x = (((i * 191.7) % 1000) / 1000 - 0.5) * p.w, y = (((i * 357.1) % 1000) / 1000 - 0.5) * p.h; c.globalAlpha = 0.16; oval(c, x, y, 26 + (i % 5) * 9, 5 + (i % 3) * 2, S); } c.globalAlpha = 1; for (let i = F.length; i--;) { const f = F[i]; f[3] += dt; const k = clamp(1.4 - (f[3] / s.p.stay) * 1.4, 0, 1), q = Math.min(1, f[3] * 9); if (k <= 0) { F.splice(i, 1); continue; } c.globalAlpha = k; at(c, f[0], f[1], f[2], () => { c.scale(1, f[4]); const sole = (dx: number, dy: number, col: string) => { c.fillStyle = col; c.beginPath(); c.ellipse(7 + dx, dy, 11, 6.4, 0.06, 0, 7); c.fill(); c.beginPath(); c.ellipse(-11 + dx, dy + 0.4, 6, 5, 0, 0, 7); c.fill(); }; sole(1.2, 1.4 * f[4], '#ffffff'); sole(0, 0, blend(s.p.snow, S, 0.62)); sole(0.7, 0.9 * f[4], blend(s.p.snow, S, 0.36)); for (let j = 0; j < 4; j++) wire(c, blend(s.p.snow, S, 0.72), 1.3, 1 + j * 4, -4, 1 + j * 4, 4); wire(c, blend(s.p.snow, S, 0.72), 1.3, -12, -3, -12, 3); }, 1.24 - 0.24 * q); } c.globalAlpha = 1; for (const f of fall) { f[1] += dt * 0.09 * f[2]; if (f[1] > 1) { f[1] = 0; f[0] = s.rnd(); } disc(c, (f[0] - 0.5) * p.w + Math.sin(t + f[0] * 20) * 9, (f[1] - 0.5) * p.h, 1.2 + f[2] * 1.6, '#fff'); } return true; });
+  },
+});

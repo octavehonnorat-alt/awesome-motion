@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-25T17:08:40.934Z",
+ "browser": "Chrome",
+ "note": "share of the picture, label excluded, that is silver sequins; under 5 % the headline is missing",
+ "cases": {
+  "plain visit": {
+   "ok": true,
+   "silver": 14.7,
+   "mode": "live",
+   "errors": []
+  },
+  "text written before the stage is ready": {
+   "ok": true,
+   "silver": 11.5,
+   "mode": "live",
+   "errors": []
+  },
+  "window made smaller": {
+   "ok": true,
+   "silver": 13.4,
+   "mode": "live",
+   "errors": []
+  },
+  "window made larger": {
+   "ok": true,
+   "silver": 14.7,
+   "mode": "live",
+   "errors": []
+  },
+  "phone turned to landscape": {
+   "ok": true,
+   "silver": 18.3,
+   "mode": "live",
+   "errors": []
+  },
+  "font 1.5 s late": {
+   "ok": true,
+   "silver": 9.7,
+   "mode": "live",
+   "errors": []
+  },
+  "font never answers": {
+   "ok": true,
+   "silver": 9.2,
+   "mode": "live",
+   "errors": []
+  },
+  "font is a 404": {
+   "ok": true,
+   "silver": 14.7,
+   "mode": "live",
+   "errors": []
+  },
+  "context lost before the opening stroke": {
+   "ok": true,
+   "silver": 15.2,
+   "mode": "live",
+   "errors": []
+  },
+  "context lost during the opening stroke": {
+   "ok": true,
+   "silver": 14.7,
+   "mode": "live",
+   "errors": []
+  },
+  "context lost after it": {
+   "ok": true,
+   "silver": 14.7,
+   "mode": "live",
+   "errors": []
+  },
+  "resized while the context is lost": {
+   "ok": true,
+   "silver": 13.3,
+   "mode": "live",
+   "errors": []
+  },
+  "unmounted and mounted again": {
+   "ok": true,
+   "silver": 14.4,
+   "mode": "live",
+   "errors": []
+  },
+  "covered, then back to the top": {
+   "ok": true,
+   "silver": 14.7,
+   "mode": "live",
+   "errors": []
+  }
+ }
+}

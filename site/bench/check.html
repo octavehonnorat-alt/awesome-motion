@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Check</title><style>body{margin:0;padding:80px;font:400 18px/1.4 system-ui}#box{width:460px;min-height:240px;display:grid;place-items:center}#box>*{max-width:100%}#box>[data-full]{width:100%;height:240px}</style></head><body><div id="box"></div><script type="module">
+import { load, registry } from '@tachyscope/elements/registry'; import { clock } from 'tachyscope';
+Object.assign(window, { load, registry, clock, put(m) { const b = document.querySelector('#box'); b.innerHTML = m.sample; const el = b.firstElementChild; if (['surface', 'cursor'].includes(m.kind)) el.dataset.full = ''; return el; } });
+</script></body></html>

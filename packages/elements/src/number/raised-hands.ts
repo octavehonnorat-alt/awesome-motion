@@ -1,0 +1,19 @@
+import { TAU, at, clamp, color, disc, element, pill, range, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'raised-hands', kind: 'number', name: 'Raised hands', line: 'Seven out of ten, as seven people out of ten. They put their hands up one after the other.', paper: '#25408f', wide: true,
+  sample: '<div><data value="7">Seven</data> in ten would do it again.</div>',
+  params: { of: range(10, 4, 24, 'Out of', 'How many people there are.'), one: color('#c3202f', 'First jumper'), two: color('#ffd45c', 'Second jumper'), three: color('#ffb38a', 'Third jumper') },
+  setup(s) {
+    s.css('&{width:350px;height:226px;color:#fff3df}& .ts-label{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:18px}'); s.label(); const d = s.el.querySelector('data'), p = s.pen({ box: [350, 226] }), skin = ['#f0b48c', '#8d5a3b', '#ffd2ae', '#5e3a28', '#c98d62'], hair = ['#5b1018', '#17131f', '#d98a3a', '#2b2430', '#8d4a17', '#cfd4de']; let P: { up: ReturnType<typeof s.spring>; o: number; h: number; k: number }[] = [], turn = 0;
+    const ask = () => { const id = ++turn, v = clamp(Math.round(+(d?.value ?? 0)), 0, P.length), order = P.map((_, i) => i).sort((a, b) => P[a].o - P[b].o); P.forEach((q) => s.to(q.up, 0)); order.slice(0, v).forEach((i, k) => s.after(300 + k * 130, () => { if (id === turn) s.to(P[i].up, 1); })); }, seat = () => { const n = Math.round(s.p.of); if (P.length !== n) { P = Array.from({ length: n }, () => ({ up: s.spring(0, 150, 11), o: s.rnd(), h: (s.rnd() - 0.5) * 9, k: Math.floor(s.rnd() * 30) })); ask(); } }; s.on('click', ask);
+    s.loop((_, t) => {
+      seat(); const c = p.wipe(), n = P.length, back = Math.floor(n / 2), J = [s.p.one, s.p.two, s.p.three], z = Math.min(1, 6.4 / Math.ceil(n / 2)); let live = false;
+      for (let r = 0; r < 2; r++) { const m = r ? n - back : back, gap = Math.min(66, 320 / m); for (let i = 0; i < m; i++) { const j = r ? back + i : i, q = P[j], x = (i - (m - 1) / 2) * gap, y = (r ? 52 : 16) + q.h * z, u = q.up.x, S = skin[q.k % 5], H = hair[(q.k * 7) % 6], C = J[(q.k + i) % 3], wob = u > 0.5 && s.over ? Math.sin(t * 9 + q.k) * 0.16 : 0; if (wob) live = true; at(c, x, y, Math.sin(t * 1.4 + q.k) * 0.012, () => {
+        c.strokeStyle = tint(C, -0.16); c.lineWidth = 13; c.lineCap = 'round'; c.lineJoin = 'round'; if (u > 0.04) { const a = -Math.PI / 2 + 0.24 + wob, L = 62 * clamp(u, 0, 1.15), ex = 21 + Math.cos(a) * L, ey = 6 + Math.sin(a) * L; c.beginPath(); c.moveTo(21, 12); c.lineTo(ex, ey); c.stroke(); disc(c, ex + Math.cos(a) * 9, ey + Math.sin(a) * 9, 7.6, S); for (let f = -1; f < 3; f++) wire(c, S, 3.6, ex + Math.cos(a) * 11 + (f - 0.5) * 3.2, ey + Math.sin(a) * 11, ex + Math.cos(a + (f - 0.5) * 0.2) * 21, ey + Math.sin(a + (f - 0.5) * 0.2) * 21); }
+        c.fillStyle = C; c.beginPath(); c.moveTo(-29, 62); c.lineTo(-29, 20); c.quadraticCurveTo(-28, 3, -12, 1); c.lineTo(12, 1); c.quadraticCurveTo(28, 3, 29, 20); c.lineTo(29, 62); c.fill(); c.fillStyle = tint(C, -0.16); c.fillRect(-29, 30, 4, 40); pill(c, 0, 0, 13, 14, 5, tint(S, -0.16)); const up = u * 2; disc(c, 0, -17 - up, 15.5, S); c.fillStyle = H; c.beginPath(); if (q.k % 3 === 0) { c.arc(0, -19 - up, 17, Math.PI * 0.94, TAU * 1.03); c.lineTo(14, -14 - up); c.quadraticCurveTo(0, -27 - up, -14, -16 - up); } else if (q.k % 3 === 1) { c.arc(0, -20 - up, 16.6, Math.PI, TAU); c.quadraticCurveTo(4, -23 - up, -16.6, -20 - up); } else { c.arc(0, -19 - up, 17.4, Math.PI * 0.8, TAU * 1.1); c.lineTo(12, -21 - up); c.quadraticCurveTo(0, -25 - up, -12, -21 - up); } c.fill(); for (const e of [-5.4, 5.4]) disc(c, e, -15 - up, 1.9, '#17131f'); if (u > 0.4) { c.fillStyle = '#5b1018'; c.beginPath(); c.arc(0, -10.5 - up, 4.4, 0, Math.PI); c.fill(); } else wire(c, '#5b1018', 1.8, -3, -8.6, 3, -8.6);
+      }, z); } } c.clearRect(-190, 78, 380, 60); pill(c, 0, 78, 350, 5, 2.5, '#05413c'); return live;
+    });
+    return { ask };
+  },
+});

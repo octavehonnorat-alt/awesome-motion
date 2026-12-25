@@ -1,0 +1,17 @@
+import { at, clamp, color, disc, element, oval, pill, say, switchable, tint, words, wire } from 'tachyscope';
+
+export default element({
+  id: 'kettle', kind: 'toggle', name: 'Kettle', line: 'Light the ring and wait a second. The lid starts to dance, then it whistles.', paper: '#b9d3a4',
+  sample: '<button type="button" aria-label="Heating"></button>',
+  params: { pot: color('#c3202f', 'Kettle'), flame: color('#3f8fe0', 'Flame'), word: words('fweeee', 'Whistle', 'What it says when it boils. Leave it empty for a quiet one.') },
+  setup(s) {
+    s.css('&{width:200px;height:190px}'); const p = s.pen({ box: [230, 220], pad: 15 }), heat = s.spring(0, 5, 4.4), fire = s.spring(0, 160, 12), P: { x: number; y: number; r: number; t: number; u: number }[] = []; let n = 0; const sw = switchable(s, (v) => { s.to(heat, v ? 1 : 0); s.to(fire, v ? 1 : 0, v ? 8 : 0); }); s.press((w) => { if (!sw.on) s.to(fire, w === 'over' ? 0.18 : w === 'out' ? 0 : fire.target); });
+    s.loop((dt, t) => {
+      const c = p.wipe(), K = s.p.pot, h = clamp(heat.x, 0, 1), boil = clamp((h - 0.55) * 2.6, 0, 1), jit = boil * Math.sin(t * 47) * 1.1; n += dt * boil * 26; while (n > 1) { n--; P.push({ x: 70, y: -34, r: 3, t: 0, u: 20 + s.rnd() * 18 }); } for (let i = P.length; i--;) { const q = P[i]; q.t += dt; if (q.t > 1.1) { P.splice(i, 1); continue; } q.x += q.u * dt * (1 - q.t * 0.7); q.y -= dt * (34 + q.t * 40); q.r += dt * 13; disc(c, q.x, q.y, q.r, `rgba(255,255,255,${0.6 * (1 - q.t / 1.1)})`); }
+      pill(c, 0, 84, 150, 12, 6, '#3a3346'); pill(c, 0, 80, 118, 8, 4, '#5a5268'); for (const q of [-46, 0, 46]) wire(c, '#3a3346', 4, q, 62, q, 78); const f = clamp(fire.x, 0, 1.4); if (f > 0.02) for (let i = 0; i < 9; i++) { const x = -44 + i * 11, H = (14 + 7 * Math.sin(t * 17 + i * 2.1) + (i % 2) * 5) * f; for (const [z, col] of [[1, s.p.flame], [0.5, '#fff3c0']] as const) { c.fillStyle = col; c.beginPath(); c.moveTo(x - 5 * z, 78); c.quadraticCurveTo(x - 5 * z, 78 - H * z * 0.6, x + Math.sin(t * 9 + i) * 2, 78 - H * z); c.quadraticCurveTo(x + 5 * z, 78 - H * z * 0.6, x + 5 * z, 78); c.fill(); } }
+      at(c, jit, 0, jit * 0.006, () => { c.strokeStyle = '#2b2430'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(-44, -18); c.bezierCurveTo(-46, -84, 46, -84, 44, -18); c.stroke(); c.strokeStyle = '#ffffff35'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(-41, -34); c.bezierCurveTo(-36, -76, 6, -76, 20, -66); c.stroke(); c.fillStyle = tint(K, -0.2); c.beginPath(); c.moveTo(44, 30); c.quadraticCurveTo(62, 18, 62, -30); c.lineTo(76, -36); c.quadraticCurveTo(82, 30, 46, 52); c.fill(); c.save(); c.beginPath(); c.moveTo(-58, 60); c.bezierCurveTo(-72, 8, -40, -18, 0, -18); c.bezierCurveTo(40, -18, 72, 8, 58, 60); c.quadraticCurveTo(0, 68, -58, 60); c.fillStyle = tint(K, -0.22); c.fill(); c.clip(); oval(c, -10, 18, 58, 46, K); oval(c, -34, 6, 10, 20, '#ffffff70', 0.5); pill(c, 0, 52, 140, 5, 0, '#ffffff30'); c.restore(); at(c, 0, -18 - Math.abs(Math.sin(t * 31)) * boil * 5, Math.sin(t * 23) * 0.09 * boil, () => { oval(c, 0, 0, 28, 7, tint(K, -0.35)); oval(c, 0, -2.5, 27, 7, K); disc(c, 0, -13, 6.4, '#2b2430'); disc(c, -2, -15, 2, '#ffffff80'); }); });
+      if (boil > 0.4 && s.p.word) at(c, 74, -78 - Math.sin(t * 6) * 2, -0.24 + Math.sin(t * 40) * 0.012, () => say(c, s.p.word, 0, 0, 19 + Math.sin(t * 8), '#5b1018', 'italic 400 1px Shrikhand, Georgia, serif')); return !s.calm && (sw.on || P.length > 0 || h > 0.02);
+    });
+    return sw.api;
+  },
+});

@@ -1,0 +1,18 @@
+import { at, clamp, color, disc, element, pill, veil, wire } from 'tachyscope';
+
+export default element({
+  id: 'tube-map', kind: 'menu', name: 'Underground map', line: 'Every page is a station. The train is already on its way to the one you are pointing at.', paper: '#fff3df', wide: true,
+  sample: '<nav><a href="#top">Home</a><a href="#top">Work</a><a href="#top">Studio</a><a href="#top">Shop</a><a href="#top">Contact</a></nav>',
+  params: { line: color('#c3202f', 'Line'), other: color('#25408f', 'Other line'), train: color('#ffcf3f', 'Train'), ink: color('#2b2430', 'Names') },
+  setup(s) {
+    s.css('&{width:400px;height:170px}& a{position:absolute;left:50%;top:50%;width:76px;margin:-34px 0 0 -38px;height:68px;box-sizing:border-box;text-align:center;color:var(--ink);font-weight:800;font-size:15px;line-height:1;text-decoration:none;display:flex;justify-content:center;align-items:flex-end}& a.ts-up{align-items:flex-start}& a:hover{text-decoration:underline;text-underline-offset:3px}& a:focus-visible{outline:3px solid var(--other);border-radius:8px}');
+    const p = s.pen({ box: [400, 170], under: true }), A = [...s.el.querySelectorAll('a')], n = A.length, P = [[-200, 30], [-84, 30], [-34, -20], [46, -20], [96, 30], [200, 30]], L = P.slice(1).map((q, i) => Math.hypot(q[0] - P[i][0], q[1] - P[i][1])), T = L.reduce((a, b) => a + b), on = (d: number): [number, number, number] => { let i = 0; d = clamp(d, 0, T); while (i < L.length - 1 && d > L[i]) d -= L[i++]; const [a, b] = [P[i], P[i + 1]], k = d / L[i]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])]; }, D = A.map((_, i) => 40 + (i * (T - 80)) / Math.max(1, n - 1));
+    let cur = Math.max(0, A.findIndex((a) => a.hasAttribute('aria-current'))); const x = s.spring(D[cur], 26, 9.4), go = (i: number) => s.to(x, D[i]);
+    A.forEach((a, i) => { const [px, py, r] = on(D[i]), up = py < 0; if (up) s.attr('class', `${a.className} ts-up`.trim(), a); a.style.transform = `translate(${(px - Math.sin(r) * 20).toFixed(1)}px,${py.toFixed(1)}px)`; s.on('pointerenter', () => go(i), a); s.on('pointerleave', () => go(cur), a); s.on('focus', () => go(i), a); s.on('blur', () => go(cur), a); s.on('click', () => { cur = i; }, a); });
+    s.loop(() => {
+      const c = p.wipe(), rail = (col: string, w: number, q: number[][]) => { c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'butt'; c.beginPath(); c.moveTo(q[0][0], q[0][1]); for (let i = 1; i < q.length - 1; i++) c.arcTo(q[i][0], q[i][1], q[i + 1][0], q[i + 1][1], 16); c.lineTo(q[q.length - 1][0], q[q.length - 1][1]); c.stroke(); };
+      rail(s.p.other, 8, [[-117, 85], [-117, -40], [-87, -70], [88, -70], [118, -40], [118, 85]]); rail(s.p.line, 10, P); const near = D.map((d) => clamp(1 - Math.abs(d - x.x) / 40, 0, 1)); D.forEach((d, i) => { const [a, b] = on(d); disc(c, a, b, 10.5 + near[i] * 2, s.p.ink); disc(c, a, b, 6.8 + near[i] * 2, '#fff'); });
+      const v = Math.abs(x.v), cars = 3; for (let k = cars; k--;) { const dir = x.v < -1 ? -1 : 1, [a, b, r] = on(x.x + (k - 1) * 26); at(c, a, b, r, () => { const head = k === (dir > 0 ? 2 : 0) ? 8 : 4; pill(c, 0, 2.5, 25, 23, head, '#2b243050'); pill(c, 0, 0, 25, 23, head, s.p.ink); pill(c, 0, 0, 21, 19, head - 1.5, s.p.train); for (const q of [-5.5, 5.5]) pill(c, q, 0, 7, 9, 2, s.p.ink); for (const y of [-7, 7]) pill(c, 0, y, 15, 1.8, 0.9, '#ffffffc0'); }); } if (v > 60) { const [a, b, r] = on(x.x - Math.sign(x.v) * 44); at(c, a, b, r, () => { for (const y of [-6, 0, 6]) wire(c, veil(s.p.ink, 0.35), 2, 0, y, -Math.sign(x.v) * Math.min(26, v * 0.06), y); }); } return false;
+    });
+  },
+});

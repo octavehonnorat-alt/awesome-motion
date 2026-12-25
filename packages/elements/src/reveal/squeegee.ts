@@ -1,0 +1,15 @@
+import { at, clamp, color, element, pill, random, range, reveal, tint, veil } from 'tachyscope';
+
+export default element({
+  id: 'squeegee', kind: 'reveal', name: 'Squeegee', line: 'A soapy window and one long, clean, winding stroke. Drips included.', paper: '#25408f',
+  sample: '<section style="background:#ffd45c;color:#5b1018;padding:32px 34px;width:250px;border-radius:10px"><h3 style="font:400 34px/1 Shrikhand,Georgia,serif;margin:0 0 10px">Open late</h3><p style="margin:0;font-weight:600">Every Thursday until ten.</p></section>',
+  params: { foam: color('#e8f6ff', 'Foam'), handle: color('#c3202f', 'Handle'), time: range(2.6, 0.8, 6, 'Time', 'Seconds to clean.', 's') },
+  setup(s) {
+    const p = s.pen({ pad: 34 }), M = document.createElement('canvas'), m = M.getContext('2d')!; let key = '', last = 0; const path = (e: number, W: number, H: number, n: number, b: number) => { const f = e * n, i = Math.min(n - 1, Math.floor(f)), k = f - i, y = -H / 2 + b * (i + 0.5), turn = 0.13, d = i % 2 ? -1 : 1; const x = -W / 2 + W * clamp(k / (1 - turn), 0, 1), dn = clamp((k - (1 - turn)) / turn, 0, 1); return [d * x, y + dn * b * (i < n - 1 ? 1 : 0), d * (1 - dn * 0.9)]; };
+    return reveal(s, () => s.p.time, (u) => {
+      const W = s.w + 4, H = s.h + 4, d = 2, n = Math.max(2, Math.round(H / 62)), b = H / n, k = `${s.w},${s.h},${s.p.foam}`; if (k !== key || u < last || u === 0) { key = k; M.width = W * d; M.height = H * d; m.setTransform(d, 0, 0, d, (W * d) / 2, (H * d) / 2); m.fillStyle = s.p.foam; m.fillRect(-W / 2, -H / 2, W, H); const R = random(9); for (let i = 0; i < 420; i++) { const x = (R() - 0.5) * W, y = (R() - 0.5) * H, r = 3 + R() * 11; m.fillStyle = veil(tint(s.p.foam, -0.16), 0.35); m.beginPath(); m.arc(x + 1, y + 1.6, r, 0, 7); m.fill(); m.fillStyle = veil(i % 3 ? '#ffffff' : s.p.foam, 0.8); m.beginPath(); m.arc(x, y, r, 0, 7); m.fill(); } last = 0; }
+      m.globalCompositeOperation = 'destination-out'; m.lineCap = 'butt'; for (let q = last; q < u; q += 0.004) { const [x, y] = path(Math.min(1, q / 0.94), W + 20, H, n, b); m.fillRect(x - 5, y - b * 0.53, 10, b * 1.06); } m.globalCompositeOperation = 'source-over'; last = u; const c = p.wipe(); if (u >= 1) return; c.globalAlpha = 1; c.drawImage(M, -W / 2, -H / 2, W, H); for (let i = 0; i < 9; i++) { const x = -W / 2 + ((i + 0.5) / 9) * W, y0 = path(Math.min(1, u / 0.94), W, H, n, b)[1] - b / 2, l = Math.sin(i * 3.1) * 12 + 14; if (u > 0.08) { pill(c, x, Math.min(H / 2 - 8, y0 + b * 0.98), 3.4, l, 1.7, veil(s.p.foam, 0.9)); } }
+      const [x, y, dir] = path(Math.min(1, u / 0.94), W + 20, H, n, b), a = dir; c.globalAlpha = clamp((1 - u) * 14, 0, 1) * clamp(u * 20, 0, 1); at(c, x, y, 0, () => { pill(c, a * -13, 4, 6, b * 0.9, 3, '#0002'); pill(c, a * 3, 0, 4, b * 1.08, 2, '#17131f'); pill(c, a * 8, 0, 8, b, 3, '#c9ced9'); at(c, a * 12, 0, a * 0.5, () => { pill(c, a * 26, 0, 46, 11, 5, tint(s.p.handle, -0.25)); pill(c, a * 26, -1.4, 44, 7, 3.5, s.p.handle); }); }); c.globalAlpha = 1;
+    });
+  },
+});

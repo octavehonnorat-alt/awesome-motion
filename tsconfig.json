@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true, "noUncheckedIndexedAccess": false, "noUnusedLocals": true, "noUnusedParameters": true, "skipLibCheck": true, "isolatedModules": true, "types": ["vite/client"],
+    "paths": { "tachyscope": ["./packages/tachyscope/src/index.ts"], "@tachyscope/elements/*": ["./packages/elements/src/*.ts"], "@tachyscope/*": ["./pieces/*/src/index.ts"] }
+  },
+  "include": ["packages/*/src", "pieces/*/src", "site/**/*.ts"], "exclude": ["site/vite.config.ts"]
+}

@@ -1,0 +1,326 @@
+[
+ {
+  "round": 0,
+  "api": "webgl2",
+  "size": "1920x1080",
+  "holes": 8,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "initMs": 542.6,
+  "gpuMs": {
+   "mean": 11.861,
+   "p50": 10.449,
+   "p95": 20.172,
+   "n": 380
+  },
+  "cpuMs": {
+   "mean": 0.106,
+   "p50": 0.1,
+   "p95": 0.2,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 16.667,
+   "p50": 16.7,
+   "p95": 17.4,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 0,
+  "api": "webgl2",
+  "size": "3840x2160",
+  "holes": 8,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "initMs": 38.7,
+  "gpuMs": {
+   "mean": 34.142,
+   "p50": 34.179,
+   "p95": 34.629,
+   "n": 376
+  },
+  "cpuMs": {
+   "mean": 0.012,
+   "p50": 0,
+   "p95": 0.1,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 17.412,
+   "p50": 16.7,
+   "p95": 17.7,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 0,
+  "api": "webgpu",
+  "size": "1920x1080",
+  "holes": 8,
+  "renderer": "apple metal-3",
+  "initMs": 158,
+  "gpuMs": {
+   "mean": 13.54,
+   "p50": 13.763,
+   "p95": 13.828,
+   "n": 381
+  },
+  "cpuMs": {
+   "mean": 0.142,
+   "p50": 0.1,
+   "p95": 0.3,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 16.667,
+   "p50": 16.7,
+   "p95": 17.3,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 0,
+  "api": "webgpu",
+  "size": "3840x2160",
+  "holes": 8,
+  "renderer": "apple metal-3",
+  "initMs": 60.5,
+  "gpuMs": {
+   "mean": 17.147,
+   "p50": 17.17,
+   "p95": 17.498,
+   "n": 381
+  },
+  "cpuMs": {
+   "mean": 0.225,
+   "p50": 0.2,
+   "p95": 0.3,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 19.079,
+   "p50": 16.7,
+   "p95": 33.4,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 1,
+  "api": "webgl2",
+  "size": "1920x1080",
+  "holes": 8,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "initMs": 25.2,
+  "gpuMs": {
+   "mean": 11.794,
+   "p50": 10.399,
+   "p95": 20.371,
+   "n": 379
+  },
+  "cpuMs": {
+   "mean": 0.105,
+   "p50": 0.1,
+   "p95": 0.2,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 16.664,
+   "p50": 16.7,
+   "p95": 17.5,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 1,
+  "api": "webgl2",
+  "size": "3840x2160",
+  "holes": 8,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "initMs": 37.7,
+  "gpuMs": {
+   "mean": 35.69,
+   "p50": 35.913,
+   "p95": 38.534,
+   "n": 376
+  },
+  "cpuMs": {
+   "mean": 0.022,
+   "p50": 0,
+   "p95": 0.1,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 18.641,
+   "p50": 16.7,
+   "p95": 33.3,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 1,
+  "api": "webgpu",
+  "size": "1920x1080",
+  "holes": 8,
+  "renderer": "apple metal-3",
+  "initMs": 23.2,
+  "gpuMs": {
+   "mean": 11.843,
+   "p50": 12.19,
+   "p95": 14.287,
+   "n": 381
+  },
+  "cpuMs": {
+   "mean": 0.158,
+   "p50": 0.1,
+   "p95": 0.3,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 16.666,
+   "p50": 16.7,
+   "p95": 17.2,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 1,
+  "api": "webgpu",
+  "size": "3840x2160",
+  "holes": 8,
+  "renderer": "apple metal-3",
+  "initMs": 41,
+  "gpuMs": {
+   "mean": 18.422,
+   "p50": 18.547,
+   "p95": 19.137,
+   "n": 381
+  },
+  "cpuMs": {
+   "mean": 0.205,
+   "p50": 0.2,
+   "p95": 0.3,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 20.176,
+   "p50": 16.7,
+   "p95": 33.4,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 2,
+  "api": "webgl2",
+  "size": "1920x1080",
+  "holes": 8,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "initMs": 22.6,
+  "gpuMs": {
+   "mean": 11.571,
+   "p50": 10.157,
+   "p95": 19.793,
+   "n": 379
+  },
+  "cpuMs": {
+   "mean": 0.094,
+   "p50": 0.1,
+   "p95": 0.2,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 16.669,
+   "p50": 16.7,
+   "p95": 17.5,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 2,
+  "api": "webgl2",
+  "size": "3840x2160",
+  "holes": 8,
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+  "initMs": 40.1,
+  "gpuMs": {
+   "mean": 37.248,
+   "p50": 37.486,
+   "p95": 38.716,
+   "n": 376
+  },
+  "cpuMs": {
+   "mean": 0.065,
+   "p50": 0.1,
+   "p95": 0.2,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 19.3,
+   "p50": 16.7,
+   "p95": 33.4,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 2,
+  "api": "webgpu",
+  "size": "1920x1080",
+  "holes": 8,
+  "renderer": "apple metal-3",
+  "initMs": 31.3,
+  "gpuMs": {
+   "mean": 11.849,
+   "p50": 12.124,
+   "p95": 13.894,
+   "n": 381
+  },
+  "cpuMs": {
+   "mean": 0.17,
+   "p50": 0.2,
+   "p95": 0.3,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 16.667,
+   "p50": 16.7,
+   "p95": 17.4,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ },
+ {
+  "round": 2,
+  "api": "webgpu",
+  "size": "3840x2160",
+  "holes": 8,
+  "renderer": "apple metal-3",
+  "initMs": 43.2,
+  "gpuMs": {
+   "mean": 19.259,
+   "p50": 19.202,
+   "p95": 20.513,
+   "n": 381
+  },
+  "cpuMs": {
+   "mean": 0.105,
+   "p50": 0.1,
+   "p95": 0.3,
+   "n": 380
+  },
+  "frameMs": {
+   "mean": 20.219,
+   "p50": 16.7,
+   "p95": 33.4,
+   "n": 380
+  },
+  "ua": "Chrome/159.0.0.0"
+ }
+]

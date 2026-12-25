@@ -1,0 +1,42 @@
+// node tools/check.mjs [base] [part=checks|frames] [ids=a,b]   Every element of the registry, in the installed Chrome with its real GPU:
+// life (ten mounts leave nothing behind), errors, no WebGL, less motion, off screen, names for assistive technology, frame times.
+import { chromium } from 'playwright-core'; import fs from 'node:fs';
+const args = process.argv.slice(2), opt = Object.fromEntries(args.filter((a) => a.includes('=') && !a.startsWith('http')).map((a) => a.split('='))), base = args.find((a) => a.startsWith('http')) ?? 'http://localhost:5201', out = {}, bad = [], flags = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'];
+// Chrome halves its frame rate when a laptop battery runs low. Frame times are therefore taken without the cap, and next to those of an empty page.
+let b = await chromium.launch({ channel: 'chrome', headless: true, args: opt.part === 'frames' ? [...flags, '--disable-gpu-vsync', '--disable-frame-rate-limit'] : flags });
+const page = async (o = {}, init) => { const c = await b.newContext({ viewport: { width: 700, height: 480 }, deviceScaleFactor: 2, ...o }); if (init) await c.addInitScript(init); const p = await c.newPage(); p.now = ''; p.on('pageerror', (e) => bad.push([p.now, 'error', e.message.slice(0, 160)])); p.on('console', (m) => m.type() === 'error' && bad.push([p.now, 'console', m.text().slice(0, 160)])); await p.goto(`${base}/bench/check.html`); await p.waitForFunction(() => window.registry); return p; };
+/** Changes the visitor made on purpose, which must outlive the element: a like stays counted. */
+const KEEPS = ['heart-balloon'];
+const first = await page(), ids = (await first.evaluate(() => registry.map((m) => m.id))).filter((i) => !opt.ids || opt.ids.split(',').includes(i)), gpu = await first.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'none'; });
+/** Runs `f` in several pages at once, one element after the other in each. */
+const each = async (n, make, f, tag) => { const q = [...ids]; await Promise.all(Array.from({ length: n }, async () => { const p = await make(); for (let id; (id = q.shift());) { p.now = `${tag}:${id}`; const r = await p.evaluate(f, id).catch((e) => ({ fail: e.message.slice(0, 200) })); if (r?.fail) bad.push([id, tag, r.fail]); (out[id] ??= {})[tag] = r; } await p.context().close(); })); };
+const t0 = Date.now();
+if (opt.part !== 'frames') await Promise.all([
+  each(5, async () => { const p = await page(); await p.evaluate((k) => { window.keeps = k; }, KEEPS); return p; }, async (id) => { // life
+    const m = registry.find((x) => x.id === id), mount = (await load[id]()).default, wait = (t) => new Promise((r) => setTimeout(r, t)), sheets = document.adoptedStyleSheets.length;
+    for (let i = 0; i < 10; i++) { const el = put(m), was = el.outerHTML.replace(/ id="tip-\w+"/, ''), h = mount(el); if (i % 3 === 0) await wait(40); el.dispatchEvent(new PointerEvent('pointerenter', { clientX: 200, clientY: 200 })); if (el.matches('button')) el.click(); if (i === 9) await wait(60); h.dispose(); const now = el.outerHTML.replace(/ style=""/g, ''); if (now !== was && !(keeps.includes(id) && now.replace(/\d+/g, '') === was.replace(/\d+/g, ''))) return { fail: `not restored: ${was.slice(0, 90)} => ${now.slice(0, 160)}` }; }
+    await wait(80); const extra = document.adoptedStyleSheets.length - sheets; if (extra) return { fail: `${extra} style sheets left` }; if (clock.awake) return { fail: 'still awake' }; return { ok: 1 };
+  }, 'life'),
+  each(3, () => page({ reducedMotion: 'reduce' }), async (id) => { const m = registry.find((x) => x.id === id), el = put(m), h = (await load[id]()).default(el); let n = 0; const o = new MutationObserver(() => n++); o.observe(el, { attributes: true, subtree: true }); await new Promise((r) => setTimeout(r, 350)); if (el.matches('button')) el.click(); await new Promise((r) => setTimeout(r, 150)); h.dispose(); return { ok: 1, changes: n }; }, 'calm'),
+  each(2, () => page({}, () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; }), async (id) => { const m = registry.find((x) => x.id === id), el = put(m), h = (await load[id]()).default(el); await new Promise((r) => setTimeout(r, 60)); const r = el.getBoundingClientRect(); h.dispose(); return r.width < 8 || r.height < 8 ? { fail: `size ${r.width}x${r.height}` } : { ok: 1 }; }, 'nogl'),
+  each(2, () => page(), async (id) => { // names, and sleep when off screen
+    const m = registry.find((x) => x.id === id), el = put(m), h = (await load[id]()).default(el); await new Promise((r) => setTimeout(r, 90)); const need = [el, ...el.querySelectorAll('*')].filter((n) => n.matches('button,a,input,[role=switch],[role=slider],progress,select')); const nameless = need.filter((n) => !(n.getAttribute('aria-label') || n.getAttribute('aria-labelledby') || n.textContent.trim() || n.labels?.length || n.closest('label')?.textContent.trim() || n.title || n.placeholder)); if (nameless.length) { h.dispose(); return { fail: `no name: ${nameless[0].outerHTML.slice(0, 120)}` }; }
+    document.querySelector('#box').style.transform = 'translateY(4000px)'; let awake = 1; for (let i = 0; i < 10 && awake; i++) { await new Promise((r) => setTimeout(r, 60)); awake = clock.awake; } document.querySelector('#box').style.transform = ''; h.dispose(); return awake ? { fail: 'awake off screen' } : { ok: 1 };
+  }, 'sleep'),
+]);
+if (!opt.part) { await b.close(); b = await chromium.launch({ channel: 'chrome', headless: true, args: [...flags, '--disable-gpu-vsync', '--disable-frame-rate-limit'] }); }
+const t1 = Date.now(); let empty = 0;
+if (opt.part !== 'checks') { const p = await b.newPage(); empty = await p.evaluate(() => new Promise((ok) => { const d = []; let l = performance.now(); const f = (t) => { d.push(t - l); l = t; if (d.length < 50) requestAnimationFrame(f); else ok(+d.slice(5).sort((x, y) => x - y)[22].toFixed(1)); }; requestAnimationFrame(f); })); await p.close(); }
+const frames = async (id) => { // while it is used
+  const m = registry.find((x) => x.id === id), el = put(m), h = (await load[id]()).default(el); await new Promise((r) => setTimeout(r, 120)); const r = el.getBoundingClientRect(), d = []; let last = performance.now(); const at = (t, k) => el.dispatchEvent(new PointerEvent(t, { clientX: r.left + r.width * (0.5 + 0.4 * Math.sin(k)), clientY: r.top + r.height * 0.5, bubbles: true })); at('pointerenter', 0); if (el.matches('button,a')) { el.addEventListener('click', (e) => e.preventDefault()); el.click(); }
+  await new Promise((ok) => { const f = (t) => { d.push(t - last); last = t; at('pointermove', d.length / 9); if (d.length < 34) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); }); h.dispose(); const s = d.slice(3).sort((a, z) => a - z); return { p50: +s[Math.floor(s.length / 2)].toFixed(1), p95: +s[Math.floor(s.length * 0.95)].toFixed(1) };
+};
+if (opt.part !== 'checks') {
+  await each(4, () => page(), frames, 'frames');
+  // Four pages share the machine, so a slow frame may be somebody else's. Whatever was slow is measured again, alone, three times.
+  const p = await page(); for (const [id, v] of Object.entries(out)) if (v.frames?.p95 > 20) { v.alone = []; for (let i = 0; i < 3; i++) v.alone.push((await p.evaluate(frames, id)).p95); } await p.context().close();
+}
+await b.close();
+const again = Object.entries(out).filter(([, v]) => v.alone), slow = again.filter(([, v]) => [...v.alone].sort((x, y) => x - y)[1] > 20).map(([k, v]) => `${k} ${v.alone.join(' ')}`);
+fs.mkdirSync('captures/tmp', { recursive: true }); fs.writeFileSync(`captures/tmp/check${opt.part ? `-${opt.part}` : ''}.json`, JSON.stringify({ gpu, empty, date: new Date().toISOString(), out, bad }));
+console.log(`${ids.length} elements on ${gpu}\n${((t1 - t0) / 1000).toFixed(0)} s of checks, ${((Date.now() - t1) / 1000).toFixed(0)} s of frames\n${bad.length} problems`); for (const x of bad.slice(0, 60)) console.log(' ', x.join('  ')); if (empty) console.log(`an empty page: ${empty} ms a frame`); if (again.length) console.log(`slow once among four pages, then alone: ${again.map(([k, v]) => `${k} ${v.frames.p95} then ${v.alone.join(' ')}`).join(', ')}`); console.log(`slower than 20 ms at the 95th percentile, alone: ${slow.length}`, slow.join(', '));

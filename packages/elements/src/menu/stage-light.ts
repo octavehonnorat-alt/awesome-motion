@@ -1,0 +1,16 @@
+import { at, color, disc, element, oval, pill, poly, tint, veil, wire } from 'tachyscope';
+
+export default element({
+  id: 'stage-light', kind: 'menu', name: 'Stage light', line: 'A dark stage and one lamp. It swings to whoever you point at.', paper: '#2b1a2e', wide: true,
+  sample: '<nav><a href="#top" aria-current="page">Singer</a><a href="#top">Band</a><a href="#top">Dates</a><a href="#top">Tickets</a></nav>',
+  params: { beam: color('#ffe6a8', 'Light'), dim: color('#7a5f80', 'In the dark'), floor: color('#8d3a1b', 'Stage') },
+  setup(s) {
+    s.css('&{display:flex;justify-content:space-between;align-items:flex-end;width:410px;height:230px;box-sizing:border-box;padding:0 6px 34px}& a{position:relative;z-index:2;padding:10px 9px;font:400 23px/1 Shrikhand,Georgia,serif;text-decoration:none;color:var(--dim);transition:color .22s,transform .22s;transform-origin:50% 100%}& a.ts-lit{color:#5b1018;transform:scale(1.1)}& a:focus-visible{outline:3px solid #ffd45c;outline-offset:0;border-radius:6px}');
+    const A = [...s.el.querySelectorAll('a')], p = s.pen({ under: true, box: [430, 250], pad: 10 }), x = s.spring(0, 46, 8), w = s.spring(60, 90, 13), mid = (i: number) => (A[i].offsetLeft + A[i].offsetWidth / 2 - s.w / 2) / p.k, home = Math.max(0, A.findIndex((a) => a.hasAttribute('aria-current'))), D = Array.from({ length: 34 }, () => [s.rnd(), s.rnd(), s.rnd() * 6, 0.6 + s.rnd() * 1.3]); let on = -1; const set = (i: number) => { if (i < 0) return; if (i !== on) { on = i; } s.to(x, mid(i)); s.to(w, A[i].offsetWidth / 2 / p.k + 10); };
+    s.onDispose(() => A.forEach((a) => { a.classList.remove('ts-lit'); if (!a.className) a.removeAttribute('class'); })); s.onSize(() => set(on < 0 ? home : on)); A.forEach((a, i) => { s.on('pointerenter', () => set(i), a); s.on('focus', () => { if (a.matches(':focus-visible')) set(i); }, a); }); s.on('pointerleave', () => set(home)); set(home); x.x = x.target;
+    s.loop((_, t) => {
+      const c = p.wipe(), X = x.x, R = w.x, fy = 72, lx = 0, ly = -100, a = Math.atan2(X - lx, fy - ly); A.forEach((q, i) => q.classList.toggle('ts-lit', Math.abs(mid(i) - X) < 26)); pill(c, 0, 96, 404, 34, 6, tint(s.p.floor, -0.5)); for (let i = 0; i < 9; i++) wire(c, '#00000030', 1.6, -180 + i * 45, 80, -186 + i * 47, 112); const g = c.createLinearGradient(0, ly, 0, fy); g.addColorStop(0, veil(s.p.beam, 0.62)); g.addColorStop(1, veil(s.p.beam, 0.2)); c.fillStyle = g; c.beginPath(); c.moveTo(lx + Math.cos(a) * 12, ly - Math.sin(a) * 12 + 14); c.lineTo(X + R, fy + 8); c.lineTo(X - R, fy + 8); c.lineTo(lx - Math.cos(a) * 12, ly + Math.sin(a) * 12 + 14); c.fill(); oval(c, X, fy + 8, R, 15, s.p.beam); oval(c, X, 64, R * 0.95, 25, veil(s.p.beam, 0.9)); for (const [u, v, o, z] of D) { const e = (v + t * 0.02) % 1, q = (u * 2 - 1) * (10 + (R - 10) * e); disc(c, lx + (X - lx) * e + q, ly + 16 + (fy - ly - 20) * e, z, veil('#ffffff', 0.35 + 0.35 * Math.sin(t * 1.5 + o))); }
+      wire(c, '#17101c', 6, -200, -118, 200, -118); wire(c, '#ffffff18', 1.6, -200, -120, 200, -120); wire(c, '#17101c', 5, 0, -118, 0, ly - 2); at(c, lx, ly, -a, () => { pill(c, 0, -2, 25, 30, 8, '#3d2b45'); poly(c, '#4f3a59', -13, 6, 13, 6, 18, 24, -18, 24); oval(c, 0, 24, 18, 5, '#fff8dc'); pill(c, -5, -4, 4, 18, 2, '#ffffff30'); disc(c, 0, 0, 3.4, '#17101c'); }); return !s.calm;
+    });
+  },
+});

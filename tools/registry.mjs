@@ -1,0 +1,10 @@
+// node tools/registry.mjs   Reads every element's own description and writes the list the library and the installer use. Also proves each file can be imported without a browser.
+import { build } from 'esbuild'; import fs from 'node:fs'; import path from 'node:path';
+const root = 'packages/elements/src', files = fs.readdirSync(root, { recursive: true }).filter((f) => /^[\w-]+\/[\w-]+\.ts$/.test(f)).sort(), tmp = path.resolve('node_modules/.registry.mjs');
+await build({ stdin: { contents: files.map((f, i) => `import e${i} from './${f}';`).join('\n') + `\nexport default [${files.map((f, i) => `[${JSON.stringify(f)}, e${i}.meta]`)}];`, resolveDir: path.resolve(root), loader: 'ts' }, bundle: true, format: 'esm', platform: 'neutral', outfile: tmp, alias: { tachyscope: path.resolve('packages/tachyscope/src/index.ts') }, logLevel: 'error' });
+const all = (await import(`${tmp}?${Date.now()}`)).default, seen = new Set(), bad = [];
+for (const [f, m] of all) { if (f !== `${m.kind}/${m.id}.ts`) bad.push(`${f}: says it is ${m.kind}/${m.id}`); if (seen.has(m.id)) bad.push(`${m.id}: used twice`); seen.add(m.id); for (const k of ['name', 'line', 'paper', 'sample']) if (!m[k]) bad.push(`${f}: no ${k}`); if (!/[.!?]$/.test(m.line)) bad.push(`${f}: the line should be a sentence`); }
+if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
+fs.writeFileSync(`${root}/registry.ts`, `// Written by tools/registry.mjs. Do not edit.\nimport type { Meta, Mount } from 'tachyscope';\nexport const registry: readonly Meta[] = [\n${all.map(([, m]) => '  ' + JSON.stringify(m)).join(',\n')}\n] as unknown as readonly Meta[];\n/** Loads one element on demand. */\nexport const load: Record<string, () => Promise<{ default: Mount }>> = {\n${all.map(([f, m]) => `  '${m.id}': () => import('./${f.slice(0, -3)}') as never`).join(',\n')}\n};\n`);
+const now = new Date(); fs.utimesSync('site/library.ts', now, now); // the dev server does not watch for new files outside the site
+fs.rmSync(tmp); const n = {}; for (const [, m] of all) n[m.kind] = (n[m.kind] ?? 0) + 1; console.log(all.length, 'elements', JSON.stringify(n));

@@ -1,0 +1,8 @@
+{
+  "name": "tachyscope",
+  "version": "0.0.1",
+  "description": "A small WebGL 2 stage, cloth, studio light and spring toolkit for installable web animations.",
+  "license": "SEE LICENSE IN LICENSE", "type": "module", "sideEffects": false,
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "LICENSE", "README.md"]
+}

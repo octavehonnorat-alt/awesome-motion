@@ -1,0 +1,46 @@
+Tachyscope License 1.0
+(the MIT License, plus one condition: do not sell the elements on their own)
+
+Copyright (c) 2026 Octave Honnorat
+
+In short, and without replacing the terms below: use the elements in any site,
+app or client project, paid or not. Change them. Fork the project. Do not sell
+them, or give them away inside a paid pack, as elements in their own right.
+
+1. Permission. Permission is hereby granted, free of charge, to any person
+   obtaining a copy of this software and associated documentation files (the
+   "Software"), to use, copy, modify, merge, publish, distribute and sublicense
+   the Software, and to permit persons to whom the Software is furnished to do
+   so, subject to the conditions below.
+
+2. Use in your own work. You may use the Software, changed or not, in any End
+   Product, for yourself, your employer or your clients, including commercial
+   and paid End Products, with no fee and no credit required in the interface.
+   An "End Product" is a website, application, game, video, installation or
+   other work in which the Software is one component and which offers its users
+   something substantially more than the Software itself.
+
+3. No resale of the elements themselves. You may not sell, rent, or offer for a
+   fee or other payment the Software, any element of it, or a modified version
+   of either, on its own or as part of a collection whose purpose is to supply
+   elements, components, templates, themes, animations or source code to others,
+   such as a component library, template shop, asset marketplace or site
+   builder's paid catalogue.
+
+4. Forks. You may fork the Software and publish your fork, changed or not, free
+   of charge. A fork must keep this license, and must say that it is a fork.
+
+5. Notice. The copyright notice and this license must be included in all copies
+   of the Software's source code and in forks. End Products may keep the notice
+   in a source comment, a bundled license file or an about page.
+
+6. Other people's work. Fonts and other third-party material keep their own
+   licenses, listed in ASSET_PROVENANCE.md.
+
+7. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+   EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+   OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.

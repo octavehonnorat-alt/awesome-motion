@@ -1,0 +1,11 @@
+import { color, element, range, tint, veil } from 'tachyscope';
+
+export default element({
+  id: 'lit-from-behind', kind: 'card', name: 'Lit from behind', line: 'A lamp runs round behind the card. It comes to your side when you do.', paper: '#17131f',
+  sample: '<article><strong>Studio plan</strong><span>Everything, for a team of five.</span></article>',
+  params: { one: color('#ff7a4c', 'Lamp'), two: color('#ffd45c', 'Second lamp'), card: color('#2b2430', 'Card'), glow: range(1, 0.2, 2, 'Glow', 'Strength of the light.') },
+  setup(s) {
+    s.css('&{width:270px;height:170px;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;color:#fff3df;font-size:15px;font-weight:600}& strong{font:400 27px/1 Shrikhand,Georgia,serif}& .ts-in{position:absolute;inset:0;z-index:-1;border-radius:14px;background:linear-gradient(#ffffff0d,#fff0 40%),var(--card);box-shadow:inset 0 0 0 1px #ffffff12}'); const p = s.pen({ pad: 90, under: true }); s.art('<i class="ts-in"></i>', true); s.el.prepend(p.node); p.node.style.zIndex = '-2'; let a = 0.6, b = 3.6; s.press();
+    s.loop((dt, t) => { const c = p.wipe(), W = 135, H = 85, pt = (q: number) => { const x = Math.cos(q), y = Math.sin(q), k = 1 / Math.max(Math.abs(x) / W, Math.abs(y) / H); return [x * k, y * k]; }, want = Math.atan2(s.y * H, s.x * W), turn = (q: number, to: number) => { let d = to - q; d = Math.atan2(Math.sin(d), Math.cos(d)); return q + d * Math.min(1, dt * 6); }; if (s.over) { a = turn(a, want + 0.32); b = turn(b, want - 0.32); } else { a += dt * 0.9; b += dt * 0.9 + Math.sin(t) * dt * 0.3; } c.globalCompositeOperation = 'lighter'; for (const [q, col] of [[a, s.p.one], [b, s.p.two]] as const) { const [x, y] = pt(q), R = 125 * (0.75 + 0.25 * s.p.glow), g = c.createRadialGradient(x, y, 0, x, y, R); const f = (0.9 + 0.1 * Math.sin(t * 31) * Math.sin(t * 7)) * Math.min(1, s.p.glow); g.addColorStop(0, veil(tint(col, 0.55), f)); g.addColorStop(0.09, veil(tint(col, 0.2), 0.85 * f)); g.addColorStop(0.35, veil(col, 0.3 * f)); g.addColorStop(1, veil(col, 0)); c.fillStyle = g; c.fillRect(x - R, y - R, R * 2, R * 2); } c.globalCompositeOperation = 'source-over'; return true; });
+  },
+});

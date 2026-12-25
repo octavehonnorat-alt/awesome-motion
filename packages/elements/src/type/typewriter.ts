@@ -1,0 +1,11 @@
+import { color, element, range } from 'tachyscope';
+
+export default element({
+  id: 'typewriter', kind: 'type', name: 'Typewriter', line: 'Uneven strikes, a tired ribbon, and a wrong letter it goes back to cross out.', paper: '#e9dcc4', wide: true,
+  sample: '<h2>Dear reader,</h2>',
+  params: { ink: color('#2b2430', 'Ink'), pace: range(9, 3, 24, 'Pace', 'Keys per second.'), typo: { type: 'boolean', default: true, label: 'Typo', help: 'Hit one wrong key and cross it out.' } },
+  setup(s) {
+    s.css('&{color:var(--ink);font-family:"Courier New",Courier,monospace;font-weight:700;letter-spacing:-.02em}& .c{opacity:0;position:relative}& .c.on{opacity:var(--o)}& .c b{position:absolute;inset:0;font-weight:inherit}& .car{display:inline-block;width:.09em;height:.9em;margin-left:.06em;background:#c3202f;vertical-align:-.12em;opacity:0}'); const C = s.split(); for (const n of C) { n.style.setProperty('--o', (0.62 + s.rnd() * 0.38).toFixed(2)); n.style.transform = `translateY(${((s.rnd() - 0.5) * 0.09).toFixed(3)}em) rotate(${((s.rnd() - 0.5) * 3).toFixed(1)}deg)`; n.style.textShadow = `${(s.rnd() * 0.02).toFixed(3)}em 0 .01em currentColor`; } const wrong = Math.floor(C.length * 0.6); let i = 0, wait = 0.3, stage = 0; const again = () => { i = 0; stage = 0; wait = 0.4; for (const n of C) { n.classList.remove('on'); n.querySelector('b')?.remove(); } s.wake(); }; s.on('click', again);
+    s.loop((dt) => { if (i >= C.length) return false; if (s.calm) { for (const n of C) n.classList.add('on'); i = C.length; return false; } if ((wait -= dt) > 0) return true; const n = C[i], hit = (e: Element) => void s.play(e, [{ scale: '1.12', offset: 0 }, { scale: '1' }], 90); wait = (0.6 + s.rnd() * 0.9) / s.p.pace; if (s.p.typo && i === wrong && stage < 3) { if (stage === 0) { n.textContent = 'w'; n.classList.add('on'); wait = 0.55; } if (stage === 1) { const x = document.createElement('b'); x.textContent = 'x'; n.append(x); wait = 0.2; } if (stage === 2) { n.firstChild!.textContent = n.dataset.c!; const x = n.querySelector('b')!; x.textContent = 'w'; x.style.opacity = '.22'; } hit(n); stage++; return true; } n.classList.add('on'); hit(n); i++; if (i >= C.length) s.fire(); return true; });
+  },
+});

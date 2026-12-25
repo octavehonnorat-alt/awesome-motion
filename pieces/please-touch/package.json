@@ -1,0 +1,29 @@
+{
+  "name": "@tachyscope/please-touch",
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./please-touch.css": "./please-touch.css",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "please-touch.css",
+    "assets"
+  ],
+  "dependencies": {
+    "tachyscope": "0.0.1",
+    "@tachyscope/sequins": "0.0.1",
+    "@tachyscope/zip": "0.0.1",
+    "@tachyscope/snap": "0.0.1"
+  }
+}

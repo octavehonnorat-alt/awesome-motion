@@ -1,0 +1,39 @@
+{
+ "node": "v24.22.3",
+ "npm": "11.19.1",
+ "chrome": "159.0.8154.113",
+ "packed": [
+  [
+   "tachyscope-0.0.1.tgz",
+   "16.6 KB"
+  ],
+  [
+   "tachyscope-sequins-0.0.1.tgz",
+   "9.3 KB"
+  ],
+  [
+   "tachyscope-zip-0.0.1.tgz",
+   "9.1 KB"
+  ],
+  [
+   "tachyscope-snap-0.0.1.tgz",
+   "4.9 KB"
+  ],
+  [
+   "tachyscope-please-touch-0.0.1.tgz",
+   "236.1 KB"
+  ]
+ ],
+ "plain HTML, import map, no bundler": {
+  "mode": "live",
+  "h1": "Please\ntouch",
+  "silverPercent": 14.7,
+  "errors": []
+ },
+ "vite + strict TypeScript": {
+  "mode": "live",
+  "h1": "Hands\non",
+  "silverPercent": 11.4,
+  "errors": []
+ }
+}
