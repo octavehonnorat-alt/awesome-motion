@@ -15,15 +15,15 @@ const ROOMS: [kind: Meta['kind'], one: string, name: string, about: string, grou
   ['type', 'headline', 'Headlines', 'Your words, written in materials. The text stays text: it can be read out, searched and copied.', '#25408f', 27, 19, ['garden-hose', 'matchsticks']],
   ['object', 'object', 'Objects', 'Solid things in studio light, drawn from formulas. There is no model to download.', '#ffb38a', 20, 21, ['jelly-pudding', 'gumball-machine', 'cuckoo-clock']],
   ['surface', 'surface', 'Surfaces', 'Backgrounds that remember where you touched them.', '#5b1018', 26, 23, ['sequins', 'swimming-pool', 'fair-isle', 'sand-garden']],
-  ['toggle', 'switch', 'Switches', 'On and off, with consequences. Each one answers to the space bar.', '#f5cf4a', 18.5, 20, ['day-night', 'cat-box']],
-  ['slider', 'slider', 'Sliders', 'A native range input stays in charge. What it looks like is another matter.', '#0f8a7e', 18.5, 20, ['trombone']],
+  ['toggle', 'switch', 'Switches', 'On and off, with consequences. Each one answers to the space bar.', '#f5cf4a', 18.5, 20, ['day-night', 'cat-box', 'drawbridge']],
+  ['slider', 'slider', 'Sliders', 'A native range input stays in charge. What it looks like is another matter.', '#0f8a7e', 18.5, 20, ['trombone', 'cable-car', 'telescope']],
   ['card', 'card', 'Cards', 'Paper, plastic and card stock to put your content on.', '#c9b6e4', 20, 23, ['paper-theatre', 'sardine-tin']],
   ['cursor', 'follower', 'Followers', 'They live in an area of your page and go where the pointer goes.', '#2b2430', 26, 21, ['starlings', 'yarn-ball']],
   ['reveal', 'reveal', 'Reveals', 'Something in front of your content, and a good reason for it to leave.', '#8fd0ff', 21, 20, ['wrecking-ball', 'burnt-paper']],
   ['number', 'number', 'Numbers', 'Figures and charts with some weight to them.', '#c3202f', 18.5, 21, ['swim-lanes', 'marble-jar']],
-  ['feedback', 'reply', 'Replies', 'Messages, progress and alerts that get noticed.', '#ff8f5c', 18.5, 20, ['message-in-a-bottle', 'jack-in-the-box']],
+  ['feedback', 'reply', 'Replies', 'Messages, progress and alerts that get noticed.', '#ff8f5c', 18.5, 20, ['message-in-a-bottle', 'jack-in-the-box', 'lost-sock']],
   ['field', 'field', 'Fields', 'Inputs that react to what is typed into them.', '#0b6b62', 21, 20, ['filling-bath', 'toaster-upload']],
-  ['menu', 'menu', 'Menus', 'Ways to choose from a few things.', '#f2b8a4', 21, 21, ['burger-menu', 'card-index']],
+  ['menu', 'menu', 'Menus', 'Ways to choose from a few things.', '#f2b8a4', 21, 21, ['octopus', 'burger-menu', 'card-index']],
 ];
 const FULL = new Set(['surface', 'cursor']), of = (k: string) => registry.filter((m) => m.kind === k);
 for (const n of document.querySelectorAll('.count')) n.textContent = String(registry.length);
@@ -71,9 +71,9 @@ for (const meta of registry) {
 const nav = $('.kinds'), ruler = document.createElement('canvas').getContext('2d')!;
 for (const [kind, one, name, about, ground, col, row, big] of ROOMS) {
   const list = of(kind); if (!list.length) continue;
-  const room = make('section', 'room'), head = make('header'), quilt = make('div', 'wall'), link = make('a', '', name), title = make('h2', '', `${list.length} ${list.length === 1 ? one : one.replace(/(ch|s)$/, '$1e') + 's'}`);
+  const room = make('section', 'room'), head = make('header'), quilt = make('div', 'wall'), link = make('a', '', name), title = make('h2', '', `${list.length} ${list.length === 1 ? one : one.replace(/(ch|s)$/, '$1e').replace(/y$/, 'ie') + 's'}`);
   room.id = kind; room.dataset.ground = ground; paint(room, ground, '--g'); room.style.setProperty('--col', `${col}rem`); room.style.setProperty('--row', `${row}rem`); link.href = `#${kind}`;
-  head.append(make('p', '', about), title); void fonts.then(() => { ruler.font = '400 100px Shrikhand'; title.style.setProperty('--em', (ruler.measureText(title.textContent!).width / 100).toFixed(3)); });
+  head.append(make('p', '', about), title); void fonts.then(() => { ruler.font = '400 100px Shrikhand'; const ink = ruler.measureText(title.textContent!); title.style.setProperty('--em', (ink.width / 100).toFixed(3)); title.style.setProperty('--drop', (Math.max(0, ink.actualBoundingBoxDescent - 2) / 100).toFixed(3)); });
   quilt.append(...[...cells.values()].filter((c) => c.meta.kind === kind).sort((a, b) => order(a) - order(b)).map((c) => c.node));
   room.append(head, quilt); wall.append(room); rooms.set(kind, room); nav.append(link);
   // Large ones are spread out: the first opens the room, the others follow at even distances, never at the very end.

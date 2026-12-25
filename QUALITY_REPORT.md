@@ -43,7 +43,7 @@ Both sites were opened in Chrome and looked at the same day, first screens only.
 
 The round found things worth fixing, so by our own rule another is due. Candidates: depth of field on the far folds, a slower exit for the cloth, optional sound.
 
-## 226 elements, 25 December 2026
+## 257 elements, 25 December 2026
 
 `tools/check.mjs`, Chrome 159, Apple M5, real GPU (ANGLE Metal). Zero problems in the last run.
 
@@ -54,7 +54,7 @@ The round found things worth fixing, so by our own rule another is due. Candidat
 | No WebGL | Mounted without it, size kept |
 | Names | Every control has a name for assistive technology |
 | Rest | Clock asleep when off screen |
-| Frames | 95th percentile under 20 ms while used, one element to a page. An empty page reads 17.4 ms the same way. Chrome's frame cap was off, because the laptop was on a low battery; a slow reading is repeated three times alone |
+| Frames | 95th percentile under 20 ms while used, one element to a page. An empty page reads 17.6 ms the same way. Chrome's frame cap was off, because the laptop was on a low battery; a slow reading is repeated three times alone |
 | Import | Each loaded two ways from another origin; one pasted snippet per kind |
 | WebKit | Mounted, drawn and disposed in the WebKit of macOS (`tools/webkit-check.sh`). Pictures looked at for the page and ten elements |
 
