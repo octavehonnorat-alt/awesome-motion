@@ -17,13 +17,13 @@ const ROOMS: [kind: Meta['kind'], one: string, name: string, about: string, grou
   ['surface', 'surface', 'Surfaces', 'Backgrounds that remember where you touched them.', '#5b1018', 26, 23, ['sequins', 'swimming-pool', 'fair-isle', 'sand-garden']],
   ['toggle', 'switch', 'Switches', 'On and off, with consequences. Each one answers to the space bar.', '#f5cf4a', 18.5, 20, ['day-night', 'cat-box', 'drawbridge']],
   ['slider', 'slider', 'Sliders', 'A native range input stays in charge. What it looks like is another matter.', '#0f8a7e', 18.5, 20, ['trombone', 'cable-car', 'telescope']],
-  ['card', 'card', 'Cards', 'Paper, plastic and card stock to put your content on.', '#c9b6e4', 20, 23, ['paper-theatre', 'sardine-tin']],
-  ['cursor', 'follower', 'Followers', 'They live in an area of your page and go where the pointer goes.', '#2b2430', 26, 21, ['starlings', 'yarn-ball']],
+  ['card', 'card', 'Cards', 'Paper, plastic and card stock to put your content on.', '#c9b6e4', 20, 23, ['paper-theatre', 'sardine-tin', 'old-television']],
+  ['cursor', 'follower', 'Followers', 'They live in an area of your page and go where the pointer goes.', '#2b2430', 26, 21, ['audience', 'starlings', 'yarn-ball']],
   ['reveal', 'reveal', 'Reveals', 'Something in front of your content, and a good reason for it to leave.', '#8fd0ff', 21, 20, ['wrecking-ball', 'burnt-paper']],
-  ['number', 'number', 'Numbers', 'Figures and charts with some weight to them.', '#c3202f', 18.5, 21, ['swim-lanes', 'marble-jar']],
+  ['number', 'number', 'Numbers', 'Figures and charts with some weight to them.', '#c3202f', 18.5, 21, ['balloon-race', 'swim-lanes', 'cash-register']],
   ['feedback', 'reply', 'Replies', 'Messages, progress and alerts that get noticed.', '#ff8f5c', 18.5, 20, ['message-in-a-bottle', 'jack-in-the-box', 'lost-sock']],
-  ['field', 'field', 'Fields', 'Inputs that react to what is typed into them.', '#0b6b62', 21, 20, ['filling-bath', 'toaster-upload']],
-  ['menu', 'menu', 'Menus', 'Ways to choose from a few things.', '#f2b8a4', 21, 21, ['octopus', 'burger-menu', 'card-index']],
+  ['field', 'field', 'Fields', 'Inputs that react to what is typed into them.', '#0b6b62', 21, 20, ['chameleon', 'filling-bath', 'toaster-upload']],
+  ['menu', 'menu', 'Menus', 'Ways to choose from a few things.', '#f2b8a4', 21, 21, ['octopus', 'sushi-belt', 'paper-fan']],
 ];
 const FULL = new Set(['surface', 'cursor']), of = (k: string) => registry.filter((m) => m.kind === k);
 for (const n of document.querySelectorAll('.count')) n.textContent = String(registry.length);

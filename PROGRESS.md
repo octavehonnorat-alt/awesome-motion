@@ -2,16 +2,18 @@
 
 Read this first, then resume at the next action.
 
-**Next action:** next batch of elements. Kinds with the fewest: cursor 13, number 13, card 14, field 14, menu 14, object 14, reveal 15. The owner wants thousands; 257 exist.
+**Next action:** next batch of elements. Kinds with the fewest: cursor 16, feedback 16, number 16, reveal 16, card 17, field 17, menu 17, object 17, slider 17. The owner wants thousands; 283 exist.
 
 **Where things stand, 25 December 2026**
 - M0 and M1 done (hero "Please touch", kept by the owner).
-- 257 elements in one package, `@tachyscope/elements`, one file each. They pass `tools/check.mjs`.
+- 283 elements in one package, `@tachyscope/elements`, one file each. They pass `tools/check.mjs`.
 - Library site rebuilt and published on GitHub Pages from the `gh-pages` branch, at the owner's request. The source is on `main`, committed and pushed by the owner on 25 December 2026. Check `git status -sb` for commits that are not pushed yet.
 - Not on npm. Ask before publishing there, spending, creating accounts or changing scope.
 - Owner's direction: small elements first, heroes assembled from them, immersive experiences last; no questions between batches.
 
 **Publish the site:** `node tools/site.mjs && node tools/site-test.mjs`, then `sh tools/publish.sh`.
+
+**Film the showreel:** with the dev server on port 5201, `node tools/reel.mjs fps=20` writes one exact picture per frame of `site/reel/` (`fps=60 dpr=1.5` for 1080p). ffmpeg then makes `captures/tachyscope-reel.gif` and `.mp4`. The page is not part of the published site.
 
 **Add a batch:** write sections headed `//# kind/id` in one file, `node tools/unpack.mjs < file`, `node tools/registry.mjs`, `node tools/look.mjs ids=…`, look at the pictures, then `npm run check` with the dev server on port 5201.
 

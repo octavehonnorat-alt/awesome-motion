@@ -43,7 +43,7 @@ Both sites were opened in Chrome and looked at the same day, first screens only.
 
 The round found things worth fixing, so by our own rule another is due. Candidates: depth of field on the far folds, a slower exit for the cloth, optional sound.
 
-## 257 elements, 25 December 2026
+## 283 elements, 25 December 2026
 
 `tools/check.mjs`, Chrome 159, Apple M5, real GPU (ANGLE Metal). Zero problems in the last run.
 
@@ -53,6 +53,7 @@ The round found things worth fixing, so by our own rule another is due. Candidat
 | Less motion | Mounted and used with `prefers-reduced-motion` |
 | No WebGL | Mounted without it, size kept |
 | Names | Every control has a name for assistive technology |
+| Reach | Every link, button and field that shows, and every part with a pointer cursor, is really under the pointer (`elementFromPoint`), not only reachable by a scripted event |
 | Rest | Clock asleep when off screen |
 | Frames | 95th percentile under 20 ms while used, one element to a page. An empty page reads 17.6 ms the same way. Chrome's frame cap was off, because the laptop was on a low battery; a slow reading is repeated three times alone |
 | Import | Each loaded two ways from another origin; one pasted snippet per kind |

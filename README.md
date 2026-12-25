@@ -1,6 +1,6 @@
 # Tachyscope
 
-257 moving elements for ordinary web pages: buttons, loaders, animated type, switches, sliders, cards, solid objects, living surfaces.
+283 moving elements for ordinary web pages: buttons, loaders, animated type, switches, sliders, cards, solid objects, living surfaces.
 
 **See them all: https://octavehonnorat-alt.github.io/awesome-motion/**
 

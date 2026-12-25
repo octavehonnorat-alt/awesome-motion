@@ -94,6 +94,8 @@ export class Scope<P = Record<string, unknown>> {
     this.measure();
     see.observe(el); size.observe(el);
     this.undo.push(() => { see.disconnect(); size.disconnect(); awake.delete(this.runner); });
+    // A sleeping drawing would keep the fallback font for ever if the real one arrives late.
+    if (document.fonts) this.on('loadingdone', () => this.wake(), document.fonts);
     this.vars();
   }
 

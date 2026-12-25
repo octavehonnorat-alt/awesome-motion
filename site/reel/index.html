@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Reel</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:400 18px/1.45 'Hanken Grotesk',system-ui,sans-serif;color:#4a0811;background:var(--ground,#c3202f)}
+#stage{position:absolute;inset:0;overflow:hidden;perspective:1500px}
+#stage :is(.world,.ring,.slot,.arm,.card){position:absolute;left:0;top:0;transform-style:preserve-3d}
+.world{left:50%!important;top:50%!important}
+.card>*{position:absolute;left:calc(var(--w)*-.5);top:calc(var(--h)*-.5);width:var(--w);height:var(--h);box-sizing:border-box;border-radius:var(--r);backface-visibility:hidden}
+.slab{background:var(--edge);backface-visibility:visible!important}
+.board{background:color-mix(in srgb,var(--paper),#2a0612 var(--shade,0%))}
+.back{background:color-mix(in srgb,var(--edge),var(--ground) 58%);color:color-mix(in srgb,var(--paper),var(--ground) 42%);display:grid;place-items:center;font:400 calc(var(--w)*.13)/.95 Shrikhand,Georgia,serif;text-align:center;padding:0 .4em}
+.pop{display:grid;place-items:center;color:var(--ink)}
+.pop.full{overflow:hidden;place-items:stretch}.pop.full .sample,.pop.full .sample>*{width:100%;height:100%}
+.sample h2,.sample p{margin:0;font-size:inherit}
+.name{left:calc(var(--w)*-.5 - 18px)!important;top:calc(var(--h)*.5 - 34px)!important;width:max-content!important;height:auto!important;padding:.3em .62em .24em;border-radius:12px!important;background:#5b1018;color:#fff3df;font:400 34px/1.1 Shrikhand,Georgia,serif}
+.free>*{backface-visibility:visible}.free .pop{border-radius:0}
+.wall span{backface-visibility:hidden;position:absolute;left:0;top:0;font:400 560px/1 Shrikhand,Georgia,serif;color:var(--wall);translate:-50% -50%;white-space:pre}
+#title{position:absolute;left:0;right:0;bottom:4.2%;text-align:center;font:400 118px/.9 Shrikhand,Georgia,serif;color:#fff3df;will-change:transform}
+#title small{display:block;font:800 27px/1.2 'Hanken Grotesk',ui-sans-serif,sans-serif;margin-top:14px}
+#hand{position:absolute;left:0;top:0;width:58px;height:66px;z-index:9;pointer-events:none;will-change:transform}
+</style></head><body><div id="stage"></div><div id="title">Tachyscope<small></small></div>
+<svg id="hand" viewBox="0 0 58 66"><path d="M8 5 8 49 19 39 27 59 37 55 29 36 45 35Z" transform="translate(3 4)" fill="#5b1018" opacity=".35"/><path d="M8 5 8 49 19 39 27 59 37 55 29 36 45 35Z" fill="#fffaf0" stroke="#5b1018" stroke-width="4.5" stroke-linejoin="round"/></svg>
+<script type="module" src="./reel.ts"></script></body></html>

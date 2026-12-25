@@ -6,7 +6,7 @@ Order of work, from the owner's direction of 25 December 2026: **small elements 
 | --- | --- | --- |
 | M0 | Architecture, prototypes, budgets | Done |
 | M1 | One hero through every gate | Done, kept by the owner. Craft score below the target, see [QUALITY_REPORT.md](QUALITY_REPORT.md) |
-| M2 | Ten reference pieces over at least eight categories, engine extracted, design system | Done: 257 elements in 14 kinds, [design system](docs/design-system.md). CI is missing |
+| M2 | Ten reference pieces over at least eight categories, engine extracted, design system | Done: 283 elements in 14 kinds, [design system](docs/design-system.md). CI is missing |
 | M3 | Registry, command line, library site; install tests in React, Vue, Svelte and plain HTML | Registry, site and plain HTML done. Command line and framework tests next |
 | M4 | Studio | |
 | M5 | 100 pieces, ready for a public 0.x | Needs the owner's approval to publish |
