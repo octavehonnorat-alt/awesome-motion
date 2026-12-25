@@ -7,7 +7,7 @@ Read this first, then resume at the next action.
 **Where things stand, 25 December 2026**
 - M0 and M1 done (hero "Please touch", kept by the owner).
 - 257 elements in one package, `@tachyscope/elements`, one file each. They pass `tools/check.mjs`.
-- Library site rebuilt and published on GitHub Pages from the `gh-pages` branch, at the owner's request. The source is not committed or pushed.
+- Library site rebuilt and published on GitHub Pages from the `gh-pages` branch, at the owner's request. The source is on `main`, committed and pushed by the owner on 25 December 2026. Check `git status -sb` for commits that are not pushed yet.
 - Not on npm. Ask before publishing there, spending, creating accounts or changing scope.
 - Owner's direction: small elements first, heroes assembled from them, immersive experiences last; no questions between batches.
 

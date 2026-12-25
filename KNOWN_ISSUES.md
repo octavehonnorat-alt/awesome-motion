@@ -19,5 +19,5 @@
 - No automatic test of the keyboard for every element, only of names and native controls.
 
 ## Project
-- Only the site is published. `tachyscope` was free on npm on 25 December 2026; the `@tachyscope` scope has not been reserved or checked.
+- The site and the source are public on GitHub; nothing is on npm. `tachyscope` was free on npm on 25 December 2026; the `@tachyscope` scope has not been reserved or checked.
 - No React, Vue or Svelte adapter yet (M3). No CI yet (M2).
