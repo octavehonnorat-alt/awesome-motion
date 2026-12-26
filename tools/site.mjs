@@ -1,5 +1,6 @@
 // node tools/site.mjs   Builds the site to dist/site, ready for any static host, under any path:
 // the pages (Vite), e/<kind>/<id>.js (modules that share one kit) and one/<id>.js (a single file each, nothing else to load).
+import { writeHeroes } from './hero-files.mjs';
 import { build } from 'esbuild'; import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { gzipSync } from 'node:zlib';
 const out = 'dist/site', src = 'packages/elements/src', url = 'https://octavehonnorat-alt.github.io/awesome-motion/';
 const kinds = fs.readdirSync(src).filter((k) => fs.statSync(`${src}/${k}`).isDirectory()), files = kinds.flatMap((k) => fs.readdirSync(`${src}/${k}`).map((f) => `${src}/${k}/${f}`));
@@ -10,6 +11,7 @@ await Promise.all([
   build({ ...shared, entryPoints: files, outbase: src, outdir: `${out}/e`, splitting: true, chunkNames: 'kit/[hash]' }),
   build({ ...shared, entryPoints: files, outdir: `${out}/one`, entryNames: '[name]' }),
 ]);
+await writeHeroes(out, shared);
 const sizes = Object.fromEntries(fs.readdirSync(`${out}/one`).filter((f) => f.endsWith('.js')).sort().map((f) => [f.slice(0, -3), gzipSync(fs.readFileSync(`${out}/one/${f}`)).length]));
 fs.writeFileSync(`${out}/one/sizes.json`, JSON.stringify(sizes)); fs.copyFileSync('LICENSE', `${out}/licence.txt`); fs.writeFileSync(`${out}/.nojekyll`, '');
 fs.writeFileSync(`${out}/fonts-licence.txt`, ['shrikhand', 'hanken-grotesk'].map((f) => `${f}\n\n${fs.readFileSync(`node_modules/@fontsource/${f}/LICENSE`, 'utf8')}`).join('\n\n----\n\n'));

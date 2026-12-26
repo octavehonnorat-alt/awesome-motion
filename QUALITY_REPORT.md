@@ -43,7 +43,9 @@ Both sites were opened in Chrome and looked at the same day, first screens only.
 
 The round found things worth fixing, so by our own rule another is due. Candidates: depth of field on the far folds, a slower exit for the cloth, optional sound.
 
-## 409 elements, 25 December 2026
+## 609 elements, 26 December 2026
+
+The table was run on 409 elements on 25 December and on the 200 illustrated ones on 26 December, after both were merged. WebKit and the site test were run on all 609 together, the site test with the 15 hero exports.
 
 `tools/check.mjs`, Chrome 159, Apple M5, real GPU (ANGLE Metal). Zero problems in the last run.
 

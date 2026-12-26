@@ -1,9 +1,9 @@
 import { color, element, range, tint } from 'tachyscope';
 
 export default element({
-  id: 'party-popper', kind: 'button', name: 'Party popper', line: 'Paper streamers that uncurl, twist and fall. Never confetti dots.', paper: '#ffd9a0',
+  id: 'party-popper', kind: 'button', name: 'Party popper', line: 'Paper streamers that uncurl, twist and fall. Never confetti dots.', paper: '#bcebd7',
   sample: '<button type="button">Celebrate</button>',
-  params: { face: color('#c3202f', 'Face'), one: color('#25408f', 'Streamer'), two: color('#0b6b62', 'Second streamer'), three: color('#ff8f5c', 'Third streamer'), count: range(16, 4, 40, 'Streamers', 'How many per click.') },
+  params: { face: color('#22212c', 'Face'), one: color('#25408f', 'Streamer'), two: color('#0b6b62', 'Second streamer'), three: color('#ff8f5c', 'Third streamer'), count: range(16, 4, 40, 'Streamers', 'How many per click.') },
   setup(s) {
     s.css('&{color:#fff;font-weight:800;line-height:1;padding:1.35em 2.5em;background:var(--face);border-radius:99em;box-shadow:0 5px 0 color-mix(in srgb,var(--face) 65%,#000);transition:transform .1s,box-shadow .1s}&:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--face) 65%,#000)}');
     interface R { x: number; y: number; vx: number; vy: number; t: number; k: number; col: string; h: number[]; w: number; life: number } const pen = s.pen({ pad: 170 }), live: R[] = [];

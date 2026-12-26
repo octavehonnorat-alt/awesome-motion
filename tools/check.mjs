@@ -1,9 +1,9 @@
 // node tools/check.mjs [base] [part=checks|frames] [ids=a,b] [slice=1/3]   Every element of the registry, in the installed Chrome with its real GPU:
 // life (ten mounts leave nothing behind), errors, no WebGL, less motion, off screen, names for assistive technology, frame times.
 import { chromium } from 'playwright-core'; import fs from 'node:fs';
-const args = process.argv.slice(2), opt = Object.fromEntries(args.filter((a) => a.includes('=') && !a.startsWith('http')).map((a) => a.split('='))), base = args.find((a) => a.startsWith('http')) ?? 'http://localhost:5201', out = {}, bad = [], flags = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'];
+const args = process.argv.slice(2), opt = Object.fromEntries(args.filter((a) => a.includes('=') && !a.startsWith('http')).map((a) => a.split('='))), base = args.find((a) => a.startsWith('http')) ?? 'http://localhost:5201', out = {}, bad = [], flags = [process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=swiftshader', '--enable-gpu', '--ignore-gpu-blocklist'];
 // Chrome halves its frame rate when a laptop battery runs low. Frame times are therefore taken without the cap, and next to those of an empty page.
-let b = await chromium.launch({ channel: 'chrome', headless: true, args: opt.part === 'frames' ? [...flags, '--disable-gpu-vsync', '--disable-frame-rate-limit'] : flags });
+let b = await chromium.launch({ channel: 'chrome', executablePath: process.env.CHROME_PATH, headless: true, args: opt.part === 'frames' ? [...flags, '--disable-gpu-vsync', '--disable-frame-rate-limit'] : flags });
 const page = async (o = {}, init) => { const c = await b.newContext({ viewport: { width: 700, height: 480 }, deviceScaleFactor: 2, ...o }); if (init) await c.addInitScript(init); const p = await c.newPage(); p.now = ''; p.on('pageerror', (e) => bad.push([p.now, 'error', e.message.slice(0, 160)])); p.on('console', (m) => m.type() === 'error' && bad.push([p.now, 'console', m.text().slice(0, 160)])); await p.goto(`${base}/bench/check.html`); await p.waitForFunction(() => window.registry); return p; };
 /** Changes the visitor made on purpose, which must outlive the element: a like stays counted. */
 const KEEPS = ['heart-balloon'];
@@ -29,7 +29,7 @@ if (opt.part !== 'frames') await Promise.all([
     document.querySelector('#box').style.transform = 'translateY(4000px)'; let awake = 1; for (let i = 0; i < 10 && awake; i++) { await new Promise((r) => setTimeout(r, 60)); awake = clock.awake; } document.querySelector('#box').style.transform = ''; h.dispose(); return awake ? { fail: 'awake off screen' } : { ok: 1 };
   }, 'sleep'),
 ]);
-if (!opt.part) { await b.close(); b = await chromium.launch({ channel: 'chrome', headless: true, args: [...flags, '--disable-gpu-vsync', '--disable-frame-rate-limit'] }); }
+if (!opt.part) { await b.close(); b = await chromium.launch({ channel: 'chrome', executablePath: process.env.CHROME_PATH, headless: true, args: [...flags, '--disable-gpu-vsync', '--disable-frame-rate-limit'] }); }
 const t1 = Date.now(); let empty = 0;
 if (opt.part !== 'checks') { const p = await b.newPage(); empty = await p.evaluate(() => new Promise((ok) => { const d = []; let l = performance.now(); const f = (t) => { d.push(t - l); l = t; if (d.length < 50) requestAnimationFrame(f); else ok(+d.slice(5).sort((x, y) => x - y)[22].toFixed(1)); }; requestAnimationFrame(f); })); await p.close(); }
 const frames = async (id) => { // while it is used

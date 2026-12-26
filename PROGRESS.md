@@ -2,12 +2,13 @@
 
 Read this first, then resume at the next action.
 
-**Next action:** next batch of elements. Kinds with the fewest: field 25, slider 25, card 26, cursor 26, menu 26, reveal 26, toggle 26, feedback 27, number 27. The owner wants thousands; 409 exist. On 25 December 2026 the owner asked for no winter or Christmas theme in the batch being written.
+**Next action:** next batch of elements. Kinds with the fewest: field 25, menu 26, feedback 27, number 27. The owner wants thousands; 609 exist. On 25 December 2026 the owner asked for no winter or Christmas theme in the batch being written.
 
-**Where things stand, 25 December 2026**
+**Where things stand, 26 December 2026**
 - M0 and M1 done (hero "Please touch", kept by the owner).
-- 409 elements in one package, `@tachyscope/elements`, one file each. They pass `tools/check.mjs`.
-- Library site rebuilt and published on GitHub Pages from the `gh-pages` branch, at the owner's request. It shows all 409. The source on `main` stops at 283 elements until the last five batches, the new README and `docs/media` are committed and pushed. Check `git status -sb` for commits that are not pushed yet.
+- 609 elements in one package, `@tachyscope/elements`, one file each. They pass `tools/check.mjs`.
+- Two lines of work were merged on `main` on 26 December: 126 elements, the films and the README from this machine; 200 illustrated elements (`prints.ts`, `press.ts`), 15 hero templates (`site/heroes.ts`) and the new gallery, pushed from elsewhere with the owner's account. Fetch before starting: `main` and `gh-pages` can move without this machine.
+- The published site (`gh-pages`) was last written from elsewhere and shows 483 elements. The merged 609 are built and tested but not published.
 - Not on npm. Ask before publishing there, spending, creating accounts or changing scope.
 - Owner's direction: small elements first, heroes assembled from them, immersive experiences last; no questions between batches.
 
@@ -26,8 +27,6 @@ Read this first, then resume at the next action.
 
 **Learned the hard way**
 - On a low battery Chrome halves its frame rate: every page reads 33 ms, even an empty one. `tools/check.mjs` measures without that cap, next to an empty page.
-- The library page packs its own grid (`fill` in `site/library.ts`) and shrinks tall pieces (`fit`), so a room never ends on a hole and a piece never covers its name.
-- Look at the room headings too: they are clipped by the header, so a letter that goes below the line needs room (`--drop` in `site/library.ts`).
 - A covered WebKit window stops drawing: an empty picture is not a bug in the page. `tools/webkit.swift` turns that off.
 - A `loop` must return true to go on. A loader that returns nothing draws one picture and stops; `tools/check.mjs` now fails on that.
 - Text made with `writing()` has its own pointer, `t.x`, `t.y` and `t.near`, in the units of the letters. `s.x` is the element's.
