@@ -31,7 +31,7 @@ const HZ = 200, TRACK = (() => { // everything heavy lags behind on a spring; tw
   S[0][0] = old = goal(0); for (let i = 0; i < N * 2; i++) { const t = i / HZ, th = pull(S[0], goal(t), 420, 27), w = (th - old) * HZ; old = th; pull(S[1], clamp(w * w * 0.05, 0, 0.62), 60, 5.5); pull(S[2], clamp(w * 0.016, -0.11, 0.11), 70, 9); pull(S[3], clamp(Math.abs(w) * 0.16, 0, 1), 50, 12); if (i >= N) out.push([th - 16, S[1][0], S[2][0], S[3][0]]); }
   return out; })();
 
-const stage = document.querySelector<HTMLElement>('#stage')!, world = document.createElement('div'), title = document.querySelector<HTMLElement>('#title')!; world.className = 'world'; stage.append(world); title.querySelector('small')!.textContent = `${registry.length} moving elements for the web`;
+const stage = document.querySelector<HTMLElement>('#stage')!, world = document.createElement('div'), title = document.querySelector<HTMLElement>('#title')!; world.className = 'world'; stage.append(world); title.querySelector('small')!.textContent = 'Hundreds of moving elements for the web';
 await Promise.all(['400 40px Shrikhand', '800 18px "Hanken Grotesk"', '700 18px "Hanken Grotesk"', '500 18px "Hanken Grotesk"', '400 18px "Hanken Grotesk"'].map((f) => document.fonts.load(f)));
 const div = (cls: string, to: HTMLElement) => { const n = document.createElement('div'); n.className = cls; to.append(n); return n; }, dark = (c: string) => { const n = parseInt(c.slice(1), 16); return (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 < 120; };
 interface Card { arm: HTMLElement; el: HTMLElement; again(): void }
@@ -50,7 +50,7 @@ const STEP = (Math.PI * 2) / 8, R = 960, wall = div('ring wall', world), rings =
   LOOSE.map((id, i) => card(rings[3], id, ((i + 0.5) / LOOSE.length) * Math.PI * 2, 1390, [-190, 205, -215, 185][i % 4], 230, 230, { free: true, fit: 1, lift: 0 })),
 ], [main, up, low, loose] = await Promise.all(all.map((l) => Promise.all(l)));
 for (const c of [...up, ...low, ...loose]) c.arm.style.pointerEvents = 'none';
-const words = `${registry.length} moving elements   `; [...words].forEach((ch, i) => { const n = document.createElement('span'); n.textContent = ch; n.style.transform = `rotateY(${Math.PI + (i / words.length) * -Math.PI * 2}rad) translateZ(2300px) rotateY(180deg)`; wall.append(n); });
+const words = `hundreds of moving elements   `; [...words].forEach((ch, i) => { const n = document.createElement('span'); n.textContent = ch; n.style.transform = `rotateY(${Math.PI + (i / words.length) * -Math.PI * 2}rad) translateZ(2300px) rotateY(180deg)`; wall.append(n); });
 
 document.body.insertAdjacentHTML('beforeend', ARROW); const hand = pointer(document.querySelector<SVGElement>('#hand')!, 900, 500);
 stage.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) e.preventDefault(); });
