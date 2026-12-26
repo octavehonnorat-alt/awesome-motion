@@ -2,61 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A library of moving elements for ordinary websites: buttons, loaders, animated type, switches, solid objects, living surfaces. Free in any site.">
-<meta name="theme-color" content="#5b1018"><link rel="icon" href="/icon.svg" type="image/svg+xml">
-<meta property="og:title" content="Tachyscope, a library of moving elements"><meta property="og:description" content="Buttons that crumple, loaders that juggle, headlines made of garden hose. Free in any site."><meta property="og:type" content="website">
-<title>Tachyscope, a library of moving elements</title>
+<meta name="description" content="Explore animated buttons, type, loaders, objects and complete hero templates. Copy the code into any HTML page.">
+<meta name="theme-color" content="#faf9f6"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Tachyscope — Motion library</title>
 <link rel="stylesheet" href="./library.css">
+<link rel="stylesheet" href="./heroes.css">
 </head>
 <body>
-<a class="skip" href="#wall">Skip to the elements</a>
+<a class="skip" href="#wall">Skip to the library</a>
 <header class="top">
-  <h1 class="sr">Tachyscope</h1>
-  <div class="tiles"></div>
-  <div class="strap">
-    <p class="loud"><span class="count">…</span> moving things for the page you already have.</p>
-    <div>
-      <p>Buttons that crumple, loaders that juggle, headlines made of garden hose. Take one file, put it on ordinary HTML, use it in any site for free.</p>
-      <p class="acts"><a class="go" href="#button">Browse them all</a><a href="./please-touch/">See a whole hero made this way</a></p>
-    </div>
-  </div>
+  <a class="brand" href="./"><img src="/icon.svg" width="38" height="38" alt="">Tachyscope</a>
+  <nav aria-label="Library" class="pages">
+    <a href="#elements">Elements</a>
+    <a href="#heroes">Heroes <span class="hero-count"></span></a>
+    <a href="#saved"><i data-icon="save"></i>Saved<span id="saved-count"></span></a>
+  </nav>
+  <a class="github" href="https://github.com/octavehonnorat-alt/awesome-motion" aria-label="GitHub repository"><i data-icon="github"></i><span>GitHub</span><i data-icon="external"></i></a>
 </header>
-<div class="bar">
-  <nav class="kinds" aria-label="Kinds of element"></nav>
-  <div class="tools">
-    <label class="find"><span class="sr">Search</span><input id="find" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
-    <button id="dyes-open" type="button" popovertarget="dyes"><i class="drop" aria-hidden="true"></i><span>Colours</span></button>
-    <button id="play" type="button"></button>
+<main>
+  <section class="banner">
+    <div class="intro">
+      <h1>Make it <em>move.<svg viewBox="0 0 240 19" aria-hidden="true"><path d="M4 15Q98 -2 236 9Q135 5 61 14" stroke="#ff572c" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+      <p><span id="total"></span> interactive elements and <span class="hero-count"></span> hero templates.<br>Free to use, easy to customize. Just copy the code.</p>
+      <div class="actions"><a class="go" href="#heroes">Explore heroes <i data-icon="external"></i></a><a href="#use"><i data-icon="code"></i>How to use</a></div>
+    </div>
+    <div class="garden">
+      <svg viewBox="0 0 560 300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" aria-hidden="true">
+        <defs><path id="glint" fill="#fffdf7" stroke-linejoin="round" d="M0 -21 Q2 -2 16 0 Q2 2 0 21 Q-2 2 -16 0 Q-2 -2 0 -21Z"/></defs>
+        <ellipse cx="273" cy="151" rx="255" ry="76" transform="rotate(-16 273 151)"/>
+        <path stroke-dasharray="6 7" d="M31 70C104 24 164 83 126 116S66 74 188 130S450 297 545 178"/>
+        <use href="#glint" transform="translate(145 48) rotate(-8)"/>
+        <use href="#glint" transform="translate(406 235) rotate(9) scale(1.3)"/>
+        <use href="#glint" transform="translate(439 213) scale(.5)"/>
+        <use href="#glint" transform="translate(43 121) scale(.55)"/>
+        <path d="M30 202L8 198M35 186l-15-9M30 218l-19 4M495 149l18 15M503 137l24 7M488 160l8 14"/>
+        <circle cx="140" cy="262" r="6" fill="#fff"/><circle cx="378" cy="38" r="5" fill="#191919"/>
+      </svg>
+      <button type="button" aria-label="Spin the daisy" data-part="daisy-toy"></button>
+      <button type="button" aria-label="Stretch the star" data-part="nova-toy"></button>
+      <button type="button" aria-label="Bounce Saturn" data-part="saturn-toy"></button>
+    </div>
+  </section>
+  <div id="library">
+    <div class="bar">
+      <div class="row">
+        <h2><span id="title">Elements</span> <span id="count" aria-live="polite"></span></h2>
+        <div class="tools">
+          <label class="find"><i data-icon="search"></i><input id="find" aria-label="Search library" type="search" placeholder="Search elements..." autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+          <button id="dyes-open" type="button" popovertarget="dyes" aria-label="Change colors"><i class="drop"></i><span>Colors</span></button>
+          <button id="shuffle" type="button" title="Shuffle" aria-label="Shuffle"><i data-icon="shuffle"></i></button>
+        </div>
+      </div>
+      <div class="categories">
+        <button id="back" aria-label="Previous categories"><i data-icon="left"></i></button>
+        <nav class="kinds" aria-label="Filter by category"></nav>
+        <button id="forward" aria-label="More categories"><i data-icon="right"></i></button>
+      </div>
+      <div id="dyes" popover><p>Choose a palette for the elements</p><div role="group" aria-label="Palette"></div></div>
+    </div>
+    <div id="wall" tabindex="-1"></div>
+    <p class="none" hidden><span></span> <button type="button">Reset filters</button></p>
   </div>
-  <div id="dyes" popover><p>Repaint the library. Every element takes these colours as options.</p><div role="group" aria-label="Colourway"></div></div>
-</div>
-<main id="wall" tabindex="-1"></main>
-<p class="none" hidden>Nothing by that name. Try a material, like brass, paper or rope.</p>
-<section class="how" id="use">
-  <h2>Put one on your page</h2>
-  <div class="steps">
-    <div><h3>Keep your HTML</h3><p>An element starts from a normal button, heading, input or progress bar. Screen readers, forms and search engines keep working with it.</p></div>
-    <div><h3>Add one file</h3><p>Open any element, copy its few lines, or download the file and host it yourself. No framework, no build step, nothing else to install.</p></div>
-    <div><h3>Change what you like</h3><p>Colours, sizes and speeds are options. They all sleep when they leave the screen and slow down for visitors who ask for less motion.</p></div>
-  </div>
-  <pre class="demo" tabindex="0"><code></code></pre>
-</section>
-<a class="hero" href="./please-touch/"><img src="/poster.webp" alt="" loading="lazy" width="1600" height="900"><span><b>Please touch</b>A complete hero built with the same kit: sequins you can stroke, closed with a zip you can pull.</span></a>
+  <section class="how" id="use">
+    <h2>How to use</h2>
+    <div class="steps">
+      <div><h3>01 &nbsp; Pick an element</h3><p>Try it in the gallery. Select its name to explore the settings, change colors and preview the result.</p></div>
+      <div><h3>02 &nbsp; Copy the code</h3><p>Paste the snippet into your HTML, or download a full hero page. The snippet imports modules from this site. Downloaded heroes also work offline.</p></div>
+      <div><h3>03 &nbsp; Make it yours</h3><p>Change the text and options. To host an element yourself, download its script and update the import path.</p></div>
+    </div>
+    <pre class="demo" tabindex="0"><code></code></pre>
+  </section>
+</main>
 <footer>
-  <p class="loud">Free in any site, paid work included.</p>
-  <p>You may change them, fork them and ship them for clients. You may not sell the elements on their own or as a pack. <a href="./licence.txt">Read the licence</a></p>
-  <p class="small">Tested in Chrome on an Apple M5 computer, and opened in WebKit, the engine inside Safari. Firefox, real phones and slower machines have not been tested yet. Set in <a href="./fonts-licence.txt">Shrikhand and Hanken Grotesk</a>.</p>
+  <a class="brand" href="./"><img src="/icon.svg" width="30" height="30" alt="">Tachyscope</a>
+  <p>Free for personal and commercial sites. No resale as individual elements or packs.</p>
+  <a href="./please-touch/">Please touch</a><a href="./licence.txt">License</a><a href="./fonts-licence.txt">Fonts</a>
 </footer>
 <dialog id="sheet" aria-labelledby="sheet-name">
   <div class="stage"></div>
   <div class="spec">
-    <div class="turn"><button class="prev" type="button">Previous</button><button class="next" type="button">Next</button><button class="close" type="button">Close</button></div>
+    <div class="turn"><button class="prev" type="button">Previous</button><button class="next" type="button">Next</button><button class="close" type="button">Close <i data-icon="close"></i></button></div>
     <h2 id="sheet-name" tabindex="-1" autofocus></h2><p class="line"></p>
-    <div class="ways" role="group" aria-label="Colourway"></div>
+    <div class="ways" role="group" aria-label="Palette"></div>
     <form class="params"></form>
     <div class="code"><div class="tabs" role="tablist"></div><pre tabindex="0"><code></code></pre><button class="copy" type="button">Copy</button></div>
     <p class="file"><a download>Download the file</a><span></span></p>
   </div>
+</dialog>
+<dialog id="preview" aria-labelledby="hero-name">
+  <div class="preview-head">
+    <h2 id="hero-name" tabindex="-1" autofocus></h2>
+    <button class="copy" type="button">Copy HTML</button>
+    <a download>Download HTML</a>
+    <button class="close" aria-label="Close preview"><i data-icon="close"></i></button>
+  </div>
+  <div id="example"></div>
+  <div id="parts"></div>
+  <details><summary>View HTML, CSS and JavaScript</summary><pre><code></code></pre></details>
 </dialog>
 <script type="module" src="./library.ts"></script>
 </body></html>

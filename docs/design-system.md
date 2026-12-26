@@ -1,17 +1,23 @@
 # Design system
 
-**Idea.** Things you could find in a haberdashery, a kitchen drawer or a fairground, that move the way they would. Never abstract shapes, glass cards, or purple to blue gradients.
+The gallery is a workbench for trying real, reusable elements. Let each sample keep its own art direction. Everyday objects, small scenes and illustrations can live together against neutral gallery chrome.
 
 | Role | Colours |
 | --- | --- |
-| Ink | `#4a0811` `#5b1018` |
-| Paper | `#fbeee0` `#fff3df` `#f2b8a4` |
-| Loud | `#c3202f` `#ff8f5c` `#f5cf4a` |
-| Cool | `#0b6b62` `#25408f` `#8fd0ff` `#c9b6e4` |
-| Metal | `#d9a441` `#dfe3ea` |
+| Ink | `#19191c` |
+| Page | `#faf9f6` |
+| Active navigation and mark | `#ff572c` |
+| Masthead | `#cbbfff` |
+| Borders | `#dcdcd7` |
 
-**Type.** Shrikhand for names and titles, Hanken Grotesk for everything else. Elements inherit the page's font.
-**Colourways.** Ten in `site/colourways.ts`. They turn hue and strength and leave lightness alone, so contrast barely moves. They are presets and are never counted as elements.
-**Movement.** Springs for what a hand moves, gravity for what falls. Overshoot is small, rest is complete.
-**Words.** One line per element: what happens, in plain words. Sentence case, no slogans.
-**Site.** Ten letters made by ten elements, then one room per kind with its count as the title. Large cells every seventh place. Colour does the framing; there are no shadows, borders or rounded cards.
+**Type.** Use Hanken Grotesk for the gallery, an italic serif for the masthead accent and system fonts in exported heroes. Elements inherit their host's font.
+
+**Colourways.** Ten in `site/colourways.ts`. They change hue and strength at constant lightness. They are presets and never counted as elements.
+
+**Movement.** Use springs for what a hand moves and gravity for what falls. Respect reduced motion, sleep off screen and always clean up on disposal.
+
+**Gallery.** All categories share a responsive grid. The first items are hand-picked and the remaining kinds are mixed. The sample is interactive. Its caption opens the inspector.
+
+**Illustrations.** Each drawing in `packages/elements/src/prints.ts` has a 100-unit box, a motion path and an animated pose. The ten interactions in `press.ts` use the same print at different scales. Each entry has its own sample HTML, settings and import path.
+
+**Heroes.** Each composition in `site/heroes.ts` combines two or three elements. Use container units in `site/heroes.css` to respond to the width of the host. Preview, copy and download all use the same markup.
