@@ -1,0 +1,17 @@
+import { arc, at, clamp, color, disc, element, pill, poly, ranged, tint, veil, wire } from 'tachyscope';
+
+export default element({
+  id: 'pencil-sharpener', kind: 'slider', name: 'Pencil sharpener', line: 'Turn it down and the pencil is really sharpened away. Turning it up is a small miracle.', paper: '#c9b6e4',
+  sample: '<div><input type="range" aria-label="Lead left" value="80"></div>',
+  params: { pencil: color('#f5cf4a', 'Pencil'), sharpener: color('#0f8a7e', 'Sharpener'), lead: color('#c3202f', 'Lead') },
+  setup(s) {
+    const p = s.picture(330, 200), u = s.spring(0.8, 130, 16), F: { x: number; y: number; vx: number; vy: number; a: number; r: number; n: number }[] = [], LEN = 176; let turn = 0, owed = 0, first = true; const r = ranged(s, p, (x) => (x + 40) / LEN, (v) => { if (first) { u.x = v; first = false; } s.to(u, v); });
+    s.loop((dt, t) => {
+      const c = p.wipe(), L = clamp(u.x, 0, 1.02) * LEN, C = s.p.pencil, y = -22, was = u.v; turn += was * dt * 26; owed += Math.max(0, -was * dt) * 62; while (owed > 1 && !s.calm) { owed--; F.push({ x: -58 + s.rnd() * 8, y: y + 26, vx: -20 + s.rnd() * 50, vy: -20 - s.rnd() * 30, a: s.rnd() * 6, r: 8 + s.rnd() * 6, n: s.rnd() }); if (F.length > 60) F.shift(); }
+      pill(c, 0, 82, 320, 10, 5, '#5b101822'); for (const q of F) { const f = 76 - q.r * 0.55 - (q.n * 14) * Math.min(1, F.length / 30); if (q.y < f) { q.vy += 420 * dt; q.vx *= Math.exp(-dt); q.x = clamp(q.x + q.vx * dt, -150, 130); q.y += q.vy * dt; q.a += q.vx * dt * 0.09; if (q.y > f) q.y = f; } at(c, q.x, q.y, q.a, () => { for (let i = 0; i < 9; i++) { const a = i * 0.46, b = a + 0.5; c.fillStyle = i % 2 ? '#f3d3a4' : '#ffe6c2'; c.beginPath(); c.moveTo(Math.cos(a) * 3, Math.sin(a) * 3); c.lineTo(Math.cos(a) * q.r, Math.sin(a) * q.r); c.lineTo(Math.cos(b) * q.r, Math.sin(b) * q.r); c.lineTo(Math.cos(b) * 3, Math.sin(b) * 3); c.fill(); arc(c, 0, 0, q.r, a, b, C, 2.4); } }); }
+      const x0 = -46, x1 = x0 + 34 + L, wob = Math.sin(turn * 1.5) * Math.min(1.6, Math.abs(was) * 3), W = 15; at(c, 0, y + wob, 0, () => { c.save(); c.beginPath(); c.rect(x0 - 40, -W, x1 - x0 + 40, W * 2); c.clip(); const ph = ((turn % 1) + 1) % 1; for (let i = -1; i < 4; i++) { const a = (i + ph) * (W * 0.75) - W, b = a + W * 0.75; c.fillStyle = tint(C, [-0.02, 0.18, -0.14, -0.3][clamp(Math.round((a + W) / (W * 0.75)), 0, 3)]); c.fillRect(x0 - 40, a, x1 - x0 + 40, b - a + 1); } c.restore(); pill(c, x1 + 7, 0, 18, W * 2 + 1, 2, '#c9ced8'); for (const q of [2, 7, 12]) wire(c, '#8a91a3', 1.6, x1 + q, -W + 2, x1 + q, W - 2); pill(c, x1 + 24, 0, 20, W * 2 - 3, 7, '#ff9aa8'); pill(c, x1 + 23, -7, 13, 4, 2, '#ffffff80'); });
+      const G = s.p.sharpener; at(c, x0 - 14, y, 0, () => { poly(c, tint(G, -0.35), -34, -27, 30, -34, 30, 36, -34, 29); poly(c, G, -34, -30, 30, -37, 30, 32, -34, 25); poly(c, tint(G, 0.2), -34, -30, 30, -37, 30, -32, -34, -25); at(c, -2, -8, 0.13, () => { pill(c, 0, 0, 52, 21, 3, '#8a91a3'); pill(c, 0, -1.4, 52, 19, 3, '#dfe3ea'); wire(c, '#ffffff', 2, -22, -7, 20, -7); disc(c, 0, -1, 5.6, '#8a91a3'); wire(c, '#5a6172', 2, -3.4, -3, 3.4, 1); }); }); const tip = 0; poly(c, '#f3d3a4', x0 - 48, y - 7, x0 - 48, y + 7, x0 - 60 + tip, y + 2.6, x0 - 60 + tip, y - 2.6); poly(c, s.p.lead, x0 - 60, y - 2.8, x0 - 60, y + 2.8, x0 - 70, y); at(c, x1 + 58, y, -0.1 + wob * 0.05, () => { if (!r.held && !s.over) return; for (let i = 0; i < 2; i++) arc(c, -14, 0, 24 + i * 8, -0.5, 0.5, veil('#5b1018', 0.35), 3); }); return F.some((q) => q.y < 60) || (!s.calm && r.held && t > 0);
+    });
+    return r.api;
+  },
+});

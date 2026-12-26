@@ -69,8 +69,18 @@ export class Scope<P = Record<string, unknown>> {
   readonly calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   readonly rnd: () => number;
   w = 0; h = 0;
-  /** Pointer (or keyboard focus) is on the element; it is being pressed; pointer position from -1 to 1. */
-  over = false; down = false; x = 0; y = 0;
+  private readonly hand = { over: false, down: false, x: 0, y: 0 };
+  private followed = false;
+  /** Set once `setup` has run. From then on, an element that reads the pointer without having called `press` gets it followed. */
+  ready = false;
+  private follow() { if (this.ready && !this.followed) this.press(); return this.hand; }
+  /** Pointer (or keyboard focus) is on the element. */
+  get over(): boolean { return this.follow().over; } set over(v: boolean) { this.hand.over = v; }
+  /** It is being pressed. */
+  get down(): boolean { return this.follow().down; } set down(v: boolean) { this.hand.down = v; }
+  /** Pointer position on the element, from -1 to 1. */
+  get x(): number { return this.follow().x; } set x(v: number) { this.hand.x = v; }
+  get y(): number { return this.follow().y; } set y(v: number) { this.hand.y = v; }
   time = 0;
   readonly text: string;
   private readonly undo: (() => void)[] = [];
@@ -164,6 +174,7 @@ export class Scope<P = Record<string, unknown>> {
 
   /** Tracks pointer, touch and keyboard, and wakes the element on every change. `f` gets what just changed. */
   press(f?: (what: 'over' | 'out' | 'down' | 'up' | 'move') => void): void {
+    this.followed = true;
     const say = (w: 'over' | 'out' | 'down' | 'up' | 'move') => { f?.(w); this.wake(); }, at = (e: PointerEvent) => { const r = this.el.getBoundingClientRect(); this.x = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1.5, 1.5); this.y = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1.5, 1.5); };
     this.on<PointerEvent>('pointerenter', (e) => { at(e); if (e.pointerType !== 'touch') { this.over = true; say('over'); } });
     this.on<PointerEvent>('pointermove', (e) => { at(e); say('move'); });
@@ -262,7 +273,7 @@ export function element<const S extends Schema, A extends object = object>(d: De
   const mount = (el: HTMLElement, options?: Partial<Values<S>>): Handle<S> & A => {
     const s = new Scope<Values<S>>(el, resolveParams(d.params, options), d as unknown as Meta);
     if (d.kind === 'loader') { if (!el.hasAttribute('role')) s.attr('role', 'status'); if (!el.hasAttribute('aria-label') && !s.text) s.attr('aria-label', 'Loading'); }
-    const api = d.setup(s) ?? {};
+    const api = d.setup(s) ?? {}; s.ready = true;
     return Object.defineProperties(api, Object.getOwnPropertyDescriptors({
       element: el,
       set(o: Partial<Values<S>>) { s.p = resolveParams(d.params, { ...s.p, ...o }); s.vars(); s.wake(); },

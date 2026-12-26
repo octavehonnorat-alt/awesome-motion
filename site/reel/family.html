@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>One family</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:400 18px/1.45 'Hanken Grotesk',system-ui,sans-serif;color:#4a0811;background:var(--ground)}
+#stage{position:absolute;inset:0 0 36px;perspective:1100px;overflow:hidden}
+#stage :is(.card,.turn){position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.turn{left:0!important;top:0!important}
+.turn>*{position:absolute;left:-222px;top:-144px;width:444px;height:288px;box-sizing:border-box;border-radius:24px;backface-visibility:hidden}
+.slab{background:var(--edge)}.board{background:var(--paper);box-shadow:0 0 0 1px #0000}
+.pop{display:grid;place-items:center;color:var(--ink);overflow:visible}
+.pop.full{overflow:hidden;place-items:stretch}.pop.full .sample,.pop.full .sample>*{width:100%;height:100%}
+.sample h2,.sample p{margin:0;font-size:inherit}
+#name{position:absolute;left:16px;bottom:9px;padding:.32em .62em .24em;border-radius:11px;background:#5b1018;color:#fff3df;font:400 25px/1.1 Shrikhand,Georgia,serif;transform-origin:0 100%;z-index:5}
+#hand{position:absolute;left:0;top:0;width:42px;height:48px;z-index:9;pointer-events:none}
+</style></head><body><div id="stage"></div><div id="name"></div><script type="module" src="./family.ts"></script></body></html>

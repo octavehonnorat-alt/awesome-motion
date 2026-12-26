@@ -1,0 +1,14 @@
+import { TAU, arc, at, clamp, color, disc, easeInOut, element, oval, pill, speed, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'hamster-wheel', kind: 'loader', name: 'Hamster wheel', line: 'Running as fast as it can. Now and then it forgets, and the wheel takes it round.', paper: '#c9b6e4', sample: '<div></div>',
+  params: { wheel: color('#c3202f', 'Wheel'), fur: color('#e8a45c', 'Hamster'), speed },
+  setup(s) {
+    const p = s.picture(200, 200); let rot = 0, run = 0, T = 0, w = 1;
+    s.loop((dt) => {
+      const h = dt * s.p.speed, c = p.wipe(), R = 78, F = s.p.fur; T = (T + h) % 8; const trip = T > 5.6 ? easeInOut(clamp((T - 5.6) / 1.5, 0, 1)) : 0, ride = trip > 0 && trip < 1; w += ((ride ? 0.55 : 1) - w) * Math.min(1, dt * 6); if (!ride) rot += h * 5.2 * w; const spin = rot + trip * TAU; if (T < h) rot += 0; run += h * 21 * (ride ? 0 : 1); oval(c, 0, 94, 62, 5, '#5b3f8433'); for (const q of [-1, 1]) wire(c, '#5b1018', 7, 0, -2, q * 46, 92); pill(c, 0, 92, 112, 7, 3.5, '#5b1018');
+      arc(c, 2, 1, R, 0, TAU, tint(s.p.wheel, -0.4), 9); at(c, 0, -2, spin, () => { for (let i = 0; i < 4; i++) at(c, 0, 0, (i * TAU) / 8, () => wire(c, tint(s.p.wheel, -0.18), 3.4, -R, 0, R, 0)); for (let i = 0; i < 40; i++) at(c, 0, 0, (i * TAU) / 40, () => wire(c, tint(s.p.wheel, 0.35), 2.4, R - 6, 0, R + 5, 0)); }); arc(c, 0, -2, R + 3, 0, TAU, s.p.wheel, 6); arc(c, 0, -2, R + 3, 3.5, 5, '#ffffff70', 2.4);
+      at(c, 0, -2, ride ? trip * TAU : -0.12 + Math.sin(run * 0.5) * 0.03, () => { const b = ride ? 3 : Math.abs(Math.sin(run)) * 3, y = R - 27 - b, D = tint(F, -0.22); at(c, 0, y, ride ? 0.1 : -0.06 + Math.sin(run) * 0.05, () => { for (const [x, k, col] of [[-15, 0, D], [16, 1.9, D], [-11, 3.1, '#ffb3a4'], [20, 5, '#ffb3a4']] as const) { const a = ride ? (x < 0 ? -0.9 : 0.9) : Math.sin(run + k) * 0.95; at(c, x, 11, a, () => pill(c, 0, 7, 6.4, 13, 3.2, col)); } disc(c, -30, 2, 4.6, '#ffb3a4'); oval(c, 0, 0, 31, 19, D); oval(c, 0, -1.4, 30, 18, F); oval(c, 2, 7, 21, 9.4, '#fff3df'); oval(c, 13, -17, 6.6, 7.4, D, 0.3); oval(c, 13, -16, 3.8, 4.6, '#ffb3a4', 0.3); oval(c, 25, 3, 9, 7.4, '#fff3df'); if (ride) { for (const q of [19]) { arc(c, q, -5, 4, 0, TAU, '#17131f', 1.8); arc(c, q, -5, 1.4, 0, TAU, '#17131f', 1.4); } oval(c, 29, 8, 3, 4, '#5b1018'); } else { disc(c, 20, -4.6, 3.4, '#17131f'); disc(c, 21, -5.8, 1.1, '#fff'); } disc(c, 33.4, 0, 2.5, '#ff7d8c'); for (const q of [-1, 0, 1]) wire(c, '#5b101870', 0.9, 30, 3, 40, 2 + q * 4); }); if (!ride) for (const q of [0, 1]) { const e = (run * 0.11 + q * 0.5) % 1; wire(c, `rgba(255,255,255,${(0.8 * (1 - e)).toFixed(2)})`, 2.4, -42 - e * 14, y - 6 + q * 13, -52 - e * 16, y - 8 + q * 13); } }); disc(c, 0, -2, 8, tint(s.p.wheel, -0.35)); disc(c, 0, -3, 6.6, '#d9a441'); disc(c, -1.6, -4.8, 2, '#fff6c8'); return true;
+    });
+  },
+});

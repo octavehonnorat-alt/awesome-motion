@@ -1,4 +1,4 @@
-// node tools/check.mjs [base] [part=checks|frames] [ids=a,b]   Every element of the registry, in the installed Chrome with its real GPU:
+// node tools/check.mjs [base] [part=checks|frames] [ids=a,b] [slice=1/3]   Every element of the registry, in the installed Chrome with its real GPU:
 // life (ten mounts leave nothing behind), errors, no WebGL, less motion, off screen, names for assistive technology, frame times.
 import { chromium } from 'playwright-core'; import fs from 'node:fs';
 const args = process.argv.slice(2), opt = Object.fromEntries(args.filter((a) => a.includes('=') && !a.startsWith('http')).map((a) => a.split('='))), base = args.find((a) => a.startsWith('http')) ?? 'http://localhost:5201', out = {}, bad = [], flags = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'];
@@ -7,7 +7,7 @@ let b = await chromium.launch({ channel: 'chrome', headless: true, args: opt.par
 const page = async (o = {}, init) => { const c = await b.newContext({ viewport: { width: 700, height: 480 }, deviceScaleFactor: 2, ...o }); if (init) await c.addInitScript(init); const p = await c.newPage(); p.now = ''; p.on('pageerror', (e) => bad.push([p.now, 'error', e.message.slice(0, 160)])); p.on('console', (m) => m.type() === 'error' && bad.push([p.now, 'console', m.text().slice(0, 160)])); await p.goto(`${base}/bench/check.html`); await p.waitForFunction(() => window.registry); return p; };
 /** Changes the visitor made on purpose, which must outlive the element: a like stays counted. */
 const KEEPS = ['heart-balloon'];
-const first = await page(), ids = (await first.evaluate(() => registry.map((m) => m.id))).filter((i) => !opt.ids || opt.ids.split(',').includes(i)), gpu = await first.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'none'; });
+const first = await page(), ids = (await first.evaluate(() => registry.map((m) => m.id))).filter((i) => !opt.ids || opt.ids.split(',').includes(i)).filter((_, n) => !opt.slice || n % opt.slice.split('/')[1] === opt.slice.split('/')[0] - 1), gpu = await first.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'none'; });
 /** Runs `f` in several pages at once, one element after the other in each. */
 const each = async (n, make, f, tag) => { const q = [...ids]; await Promise.all(Array.from({ length: n }, async () => { const p = await make(); for (let id; (id = q.shift());) { p.now = `${tag}:${id}`; const r = await p.evaluate(f, id).catch((e) => ({ fail: e.message.slice(0, 200) })); if (r?.fail) bad.push([id, tag, r.fail]); (out[id] ??= {})[tag] = r; } await p.context().close(); })); };
 const t0 = Date.now();
@@ -24,6 +24,8 @@ if (opt.part !== 'frames') await Promise.all([
     // A pointer can really reach every control that shows, and every part that asks for a pointer cursor. (Events sent by a script would not notice.)
     const hits = (n) => { const r = n.getBoundingClientRect(); for (const u of [0.5, 0.25, 0.75, 0.08, 0.92]) for (const v of [0.5, 0.25, 0.75, 0.08, 0.92]) { const x = r.left + r.width * u, y = r.top + r.height * v, q = document.elementFromPoint(x, y); if (q && (n.contains(q) || q.closest('label')?.contains(n))) return true; } return false; };
     const shows = (n) => { const r = n.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight && !n.closest('[inert]') && !n.disabled && n.checkVisibility({ opacityProperty: true, visibilityProperty: true }); }, find = () => [...need.filter((n) => n.matches('a,button,input:not([type=range]),select')), ...[...el.querySelectorAll('.ts-art, .ts-art *')].filter((n) => /pointer|grab/.test(getComputedStyle(n).cursor) && getComputedStyle(n).cursor !== getComputedStyle(n.parentElement).cursor)].filter((n) => shows(n) && !hits(n)); let deaf = find(); for (let i = 0; i < 12 && deaf.length; i++) { await new Promise((r) => setTimeout(r, 120)); deaf = find(); } if (deaf.length) { h.dispose(); return { fail: `out of reach of a pointer: ${deaf.length} × ${deaf[0].outerHTML.slice(0, 110)}` }; }
+    // A loader runs until the page removes it.
+    if (m.kind === 'loader') { await new Promise((r) => setTimeout(r, 300)); if (!clock.awake) { h.dispose(); return { fail: 'a loader that stops by itself' }; } }
     document.querySelector('#box').style.transform = 'translateY(4000px)'; let awake = 1; for (let i = 0; i < 10 && awake; i++) { await new Promise((r) => setTimeout(r, 60)); awake = clock.awake; } document.querySelector('#box').style.transform = ''; h.dispose(); return awake ? { fail: 'awake off screen' } : { ok: 1 };
   }, 'sleep'),
 ]);
@@ -41,5 +43,5 @@ if (opt.part !== 'checks') {
 }
 await b.close();
 const again = Object.entries(out).filter(([, v]) => v.alone), slow = again.filter(([, v]) => [...v.alone].sort((x, y) => x - y)[1] > 20).map(([k, v]) => `${k} ${v.alone.join(' ')}`);
-fs.mkdirSync('captures/tmp', { recursive: true }); fs.writeFileSync(`captures/tmp/check${opt.part ? `-${opt.part}` : ''}.json`, JSON.stringify({ gpu, empty, date: new Date().toISOString(), out, bad }));
+fs.mkdirSync('captures/tmp', { recursive: true }); fs.writeFileSync(`captures/tmp/check${opt.part ? `-${opt.part}` : ''}${opt.slice ? `-${opt.slice[0]}` : ''}.json`, JSON.stringify({ gpu, empty, date: new Date().toISOString(), out, bad }));
 console.log(`${ids.length} elements on ${gpu}\n${((t1 - t0) / 1000).toFixed(0)} s of checks, ${((Date.now() - t1) / 1000).toFixed(0)} s of frames\n${bad.length} problems`); for (const x of bad.slice(0, 60)) console.log(' ', x.join('  ')); if (empty) console.log(`an empty page: ${empty} ms a frame`); if (again.length) console.log(`slow once among four pages, then alone: ${again.map(([k, v]) => `${k} ${v.frames.p95} then ${v.alone.join(' ')}`).join(', ')}`); console.log(`slower than 20 ms at the 95th percentile, alone: ${slow.length}`, slow.join(', '));

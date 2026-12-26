@@ -1,0 +1,15 @@
+import { TAU, at, clamp, color, element, lin, pill, solid, speed, wire } from 'tachyscope';
+
+export default element({
+  id: 'disco-ball', kind: 'object', name: 'Mirror ball', line: 'Six hundred small mirrors. Give it a push and the lights go round the room with it.', paper: '#2b2430',
+  sample: '<button type="button" aria-label="Mirror ball"></button>',
+  params: { mirror: color('#e6e9f2', 'Mirrors'), one: color('#ff8f5c', 'First light'), two: color('#8fd0ff', 'Second light'), pace: speed },
+  setup(s) {
+    let a = 0, v = 0.5, px = 0; s.css('&{overflow:visible}'); const L = Array.from({ length: 64 }, (_, i) => [s.rnd() * TAU, (s.rnd() - 0.5) * 1.9, 0.6 + s.rnd() * 0.8, i % 3]); s.press((w) => { if (w === 'move') { v += clamp((s.x - px) * 5, -1.6, 1.6); v = clamp(v, -9, 9); } if (w === 'down') v += (v < 0 ? -1 : 1) * 5; px = s.x; s.wake(); });
+    solid(s, { reach: 104, perspective: 0.0014, shadow: 0, head: `uniform vec3 uA; uniform vec3 uB; uniform vec3 uC; uniform float uR;`,
+      map: 'p.y += 6.; float neck = puck(vec2(length(p.xz) - 9., abs(p.y - 84.) - 6.), 2.); return min(length(p) - 80., neck);', mat: `p.y += 6.; if (p.y > 78.5) { m.c = vec3(.55, .5, .6); m.metal = 1.; m.rough = .25; } else { vec3 q = normalize(p); q.xz = rot(uR)*q.xz; float N = 17., la = asin(clamp(q.y, -1., 1.))/PI + .5, row = floor(la*N), lat = ((row + .5)/N - .5)*PI, cnt = max(3., floor(cos(lat)*N*2.)), lo = atan(q.z, q.x)/(2.*PI) + .5, col = floor(lo*cnt), an = ((col + .5)/cnt - .5)*2.*PI; vec2 f = vec2(fract(lo*cnt), fract(la*N)), id = vec2(col, row); vec3 k = vec3(cos(lat)*cos(an), sin(lat), cos(lat)*sin(an)); k += (vec3(hash(id), hash(id + 7.3), hash(id + 3.1)) - .5)*.11; k = normalize(k); k.xz = k.xz*rot(uR); n = k; vec2 e = min(f, 1. - f)*vec2(2.*PI*cos(lat)/cnt, PI/N)*80.; float gap = smoothstep(.25, .95, min(e.x, e.y)); vec3 r = reflect(-v, n); float s1 = pow(max(dot(r, normalize(vec3(-.8, .35, .5))), 0.), 26.), s2 = pow(max(dot(r, normalize(vec3(.85, .1, .5))), 0.), 26.), s3 = pow(max(dot(r, normalize(vec3(.1, .8, .6))), 0.), 90.), tw = hash(floor(r.xy*7.)); m.c = uA*(.35 + .65*tw)*gap; m.metal = 1.; m.rough = .06; m.glow = gap*(uB*s1*1.6 + uC*s2*1.6 + vec3(2.2)*s3); }` }, [230, 260], 'radial-gradient(circle at 36% 32%,#fff,#8a8398)', () => ({ uA: lin(s.p.mirror), uB: lin(s.p.one), uC: lin(s.p.two), uR: a }));
+    const room = s.pen({ under: true, box: [330, 320], pad: 50 });
+    s.loop((dt) => { v += (0.5 * Math.sign(v || 1) * s.p.pace - v) * Math.min(1, dt * 0.7); a += v * dt; const c = room.wipe(); for (const [f, y, z, k] of L) { const g = f + a, x = Math.sin(g), d = Math.cos(g); if (d > 0.15) continue; const X = x * 190, Y = y * 88 + 6, e = Math.max(0, Math.min(1, -d * 1.4 + 0.2)) * Math.max(0, 1 - Math.max(Math.abs(X) / 163, Math.abs(Y) / 158) ** 5); c.globalAlpha = e * 0.72; at(c, X, Y, x * 0.7, () => pill(c, 0, 0, 15 * z * (0.5 + 0.5 * Math.abs(d)), 11 * z, 3, k === 0 ? s.p.one : k === 1 ? s.p.two : '#fff3df')); } c.globalAlpha = 1; wire(c, '#8a8398', 2.4, 0, -160, 0, -78); return !s.calm || Math.abs(v) > 0.6; });
+    return { push: (k = 6) => { v += k; s.wake(); } };
+  },
+});

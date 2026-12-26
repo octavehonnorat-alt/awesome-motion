@@ -7,6 +7,6 @@
 | `poster.webp` | Rendered by the hero itself, no headline | Tachyscope License, this project |
 | Cloth, sequins, zip, leather, studio light | Written as code in this repository. No textures, models or HDR files | Tachyscope License, this project |
 
-| All 283 elements | Written as code in this repository. Ideas from everyday objects; Uiverse and 21st.dev were studied for what people look for, no code was copied | Tachyscope License, this project |
+| All 409 elements | Written as code in this repository. Ideas from everyday objects; Uiverse and 21st.dev were studied for what people look for, no code was copied | Tachyscope License, this project |
 
 Fonts are not part of our packages. The site serves them with their licence (`fonts-licence.txt`).

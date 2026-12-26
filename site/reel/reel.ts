@@ -3,9 +3,8 @@
 import '@fontsource/hanken-grotesk/latin-400.css'; import '@fontsource/hanken-grotesk/latin-500.css'; import '@fontsource/hanken-grotesk/latin-700.css'; import '@fontsource/hanken-grotesk/latin-800.css'; import '@fontsource/shrikhand/latin-400.css';
 import { blend, clamp, tint } from 'tachyscope';
 import { load, registry } from '@tachyscope/elements/registry';
+import { ARROW, pick, pointer, smooth, type Move } from './hand';
 
-type Move = [t: number, u: number, v: number, act?: 'down' | 'up' | 'click' | ((el: HTMLElement) => void)];
-const pick = (value: string) => (el: HTMLElement) => { const i = el.querySelector('input')!; i.value = value; i.dispatchEvent(new Event('input', { bubbles: true })); };
 /** The eight that stop in front, in the order of the wheel: size on the card, the ground behind, and what the pointer does. */
 const MAIN: { id: string; fit?: number; ground: string; moves: Move[] }[] = [
   { id: 'octopus', fit: 0.98, ground: '#c3202f', moves: [[0, 0.16, 0.35], [0.45, 0.42, 0.2], [0.85, 0.82, 0.33]] },
@@ -25,14 +24,14 @@ const LOOSE = ['doughnut', 'rubber-duck', 'lucky-die', 'heads-or-tails', 'lollip
 const HOLD = 0.86, OPEN = 1.45, TURNS: [start: number, length: number, cards: number][] = [[-OPEN, 2.8, 9]], STOPS: [at: number, card: number][] = [[2.8 - OPEN, 0]];
 for (const [length, cards] of [[0.58, 1], [0.58, 1], [0.58, 1], [1.15, 3], [0.58, -1], [0.58, -1], [0.95, 3]]) { const [at, n] = STOPS[STOPS.length - 1]; TURNS.push([at + HOLD, length, cards]); STOPS.push([at + HOLD + length, (n + cards + 8) % 8]); }
 const T = STOPS[7][0] + HOLD + OPEN, middle = TURNS[4][0] + TURNS[4][1] / 2, late = TURNS[7][0] + TURNS[7][1] / 2;
-const smooth = (u: number) => { u = clamp(u, 0, 1); return u * u * u * (u * (u * 6 - 15) + 10); }, bump = (t: number, at: number, w: number) => { let d = Math.abs((((t - at) % T) + T * 1.5) % T - T / 2); d = clamp(1 - d / w, 0, 1); return smooth(d); };
+const bump = (t: number, at: number, w: number) => { let d = Math.abs((((t - at) % T) + T * 1.5) % T - T / 2); d = clamp(1 - d / w, 0, 1); return smooth(d); };
 const HZ = 200, TRACK = (() => { // everything heavy lags behind on a spring; two laps are simulated and the second one is kept
   const N = Math.round(T * HZ), out: number[][] = [], S = [0, 0, 0, 0].map(() => [0, 0]), pull = (s: number[], goal: number, k: number, c: number) => { s[1] += ((goal - s[0]) * k - s[1] * c) / HZ; s[0] += s[1] / HZ; return s[0]; }; S[0][0] = 0; let old = 0;
   const goal = (t: number) => { let v = 0; for (let lap = -1; lap < 3; lap++) for (const [a, d, n] of TURNS) v += n * smooth((t - lap * T - a) / d); return v - 9 - 16; };
   S[0][0] = old = goal(0); for (let i = 0; i < N * 2; i++) { const t = i / HZ, th = pull(S[0], goal(t), 420, 27), w = (th - old) * HZ; old = th; pull(S[1], clamp(w * w * 0.05, 0, 0.62), 60, 5.5); pull(S[2], clamp(w * 0.016, -0.11, 0.11), 70, 9); pull(S[3], clamp(Math.abs(w) * 0.16, 0, 1), 50, 12); if (i >= N) out.push([th - 16, S[1][0], S[2][0], S[3][0]]); }
   return out; })();
 
-const stage = document.querySelector<HTMLElement>('#stage')!, world = document.createElement('div'), hand = document.querySelector<HTMLElement>('#hand')!, title = document.querySelector<HTMLElement>('#title')!; world.className = 'world'; stage.append(world); title.querySelector('small')!.textContent = `${registry.length} moving elements for the web`;
+const stage = document.querySelector<HTMLElement>('#stage')!, world = document.createElement('div'), title = document.querySelector<HTMLElement>('#title')!; world.className = 'world'; stage.append(world); title.querySelector('small')!.textContent = `${registry.length} moving elements for the web`;
 await Promise.all(['400 40px Shrikhand', '800 18px "Hanken Grotesk"', '700 18px "Hanken Grotesk"', '500 18px "Hanken Grotesk"', '400 18px "Hanken Grotesk"'].map((f) => document.fonts.load(f)));
 const div = (cls: string, to: HTMLElement) => { const n = document.createElement('div'); n.className = cls; to.append(n); return n; }, dark = (c: string) => { const n = parseInt(c.slice(1), 16); return (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 < 120; };
 interface Card { arm: HTMLElement; el: HTMLElement; again(): void }
@@ -53,10 +52,7 @@ const STEP = (Math.PI * 2) / 8, R = 960, wall = div('ring wall', world), rings =
 for (const c of [...up, ...low, ...loose]) c.arm.style.pointerEvents = 'none';
 const words = `${registry.length} moving elements   `; [...words].forEach((ch, i) => { const n = document.createElement('span'); n.textContent = ch; n.style.transform = `rotateY(${Math.PI + (i / words.length) * -Math.PI * 2}rad) translateZ(2300px) rotateY(180deg)`; wall.append(n); });
 
-/* A pointer made of events, so that nothing but the front card is touched. */
-const mouse = { x: 900, y: 500, vx: 0, vy: 0, on: 0, over: [] as Element[] }, send = (n: Element, type: string, bubbles = true) => n.dispatchEvent(new PointerEvent(type, { clientX: mouse.x, clientY: mouse.y, bubbles, cancelable: true, pointerType: 'mouse', pointerId: 1 }));
-const chain = (n: Element | null) => { const l: Element[] = []; for (; n && n !== document.body; n = n.parentElement) l.push(n); return l; };
-const touch = (n: Element | null) => { const now = chain(n); for (const e of mouse.over) if (!now.includes(e)) send(e, 'pointerleave', false); for (const e of [...now].reverse()) if (!mouse.over.includes(e)) send(e, 'pointerenter', false); mouse.over = now; if (n) send(n, 'pointermove'); };
+document.body.insertAdjacentHTML('beforeend', ARROW); const hand = pointer(document.querySelector<SVGElement>('#hand')!, 900, 500);
 stage.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) e.preventDefault(); });
 
 /** While they are out of sight at the back, the ones that keep what was done to them are put back, so that the loop closes. */
@@ -74,11 +70,7 @@ function seek(t: number, dt: number) {
   const n = ((Math.round(th) % 8) + 8) % 8, near = th - Math.round(th), other = (n + (near > 0 ? 1 : 7)) % 8, g = blend(MAIN[n].ground, MAIN[other].ground, smooth(Math.abs(near)) ), ground = blend(hex(g), '#c3202f', smooth(wide * 1.3)); document.body.style.setProperty('--ground', ground); stage.style.setProperty('--wall', tint(hex(ground), 0.13));
   title.style.transform = `translateY(${((1 - smooth(wide * 1.7)) * 260).toFixed(1)}px) rotate(${((1 - wide) * -3).toFixed(2)}deg)`;
   BACK.forEach(([at, c, undo], j) => { if (t >= at && !done.has(`back${j}`)) { done.add(`back${j}`); undo(main[c].el, main[c]); } });
-  // the pointer
-  const s = STOPS.find(([a]) => t >= a - 0.4 && t < a + HOLD + 0.06), el = s && main[s[1]].el; let gx = innerWidth * 0.86, gy = innerHeight * 1.12; if (s && el) { const M = MAIN[s[1]].moves, l = t - s[0] - 0.02; let a = M[0], b = M[0]; for (const m of M) if (l >= m[0]) a = m; b = M[M.indexOf(a) + 1] ?? a; const q = a === b || l < a[0] ? 0 : smooth((l - a[0]) / (b[0] - a[0])), r = el.getBoundingClientRect(); gx = r.left + r.width * (a[1] + (b[1] - a[1]) * q); gy = r.top + r.height * (a[2] + (b[2] - a[2]) * q); }
-  const stiff = s && t - s[0] > 0 ? 900 : s ? 260 : 90, h = dt / 4; for (let j = 0; j < 4; j++) { mouse.vx += ((gx - mouse.x) * stiff - mouse.vx * Math.sqrt(stiff) * 1.8) * h; mouse.vy += ((gy - mouse.y) * stiff - mouse.vy * Math.sqrt(stiff) * 1.8) * h; mouse.x += mouse.vx * h; mouse.y += mouse.vy * h; }
-  let press = 0; if (s && el && t >= s[0] - 0.1) { const at = document.elementFromPoint(mouse.x, mouse.y), hit = at && el.parentElement!.contains(at) ? at : el; touch(hit); for (const m of MAIN[s[1]].moves) { const key = `${s[1]}:${m[0]}`, l = t - s[0] - 0.02; if (m[3] && l >= m[0] && !done.has(key)) { done.add(key); if (typeof m[3] === 'function') m[3](el); else if (m[3] === 'click') { send(hit, 'pointerdown'); send(hit, 'pointerup'); (hit as HTMLElement).click?.(); } else send(hit, `pointer${m[3]}`); } if (m[3] && Math.abs(l - m[0]) < 0.1) press = 1; } if (MAIN[s[1]].moves.some((m) => m[3] === 'down') && t - s[0] > 0 && t - s[0] < 0.85) press = 1; } else if (mouse.over.length) touch(null);
-  mouse.on += (press - mouse.on) * Math.min(1, dt * 24); hand.style.transform = `translate(${(mouse.x - 8).toFixed(1)}px,${(mouse.y - 5).toFixed(1)}px) scale(${(1 - mouse.on * 0.16).toFixed(3)}) rotate(${clamp(mouse.vx * 0.006, -14, 14).toFixed(1)}deg)`;
+  const s = STOPS.find(([a]) => t >= a - 0.4 && t < a + HOLD + 0.06); hand.step(dt, s ? t - s[0] - 0.02 : 0, s ? main[s[1]].el : null, s ? MAIN[s[1]].moves : [], done, String(s?.[1]));
 }
 const TAU3 = (Math.PI * 2) / T, hex = (c: string) => c.startsWith('#') ? c : `#${c.match(/[\d.]+/g)!.slice(0, 3).map((v) => Math.round(+v).toString(16).padStart(2, '0')).join('')}`;
 Object.assign(window, { reel: { T, seek } });

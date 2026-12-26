@@ -13,7 +13,7 @@
 - If the headline font takes more than 1.2 s, the headline is first written in a fallback font, then rewritten.
 
 ## Elements
-- 283 exist; the target is thousands. Colourways are presets and are not counted.
+- 409 exist; the target is thousands. Colourways are presets and are not counted.
 - Frames were measured one element to a page, four pages at once, on a fast computer. In a full run one or two elements, not the same ones each time, show a single slow frame that does not come back when they are measured alone. Slower machines are unknown.
 - Followers wander by themselves on touch screens; nobody has tried them on a real phone.
 - No automatic test of the keyboard for every element, only of names and native controls.

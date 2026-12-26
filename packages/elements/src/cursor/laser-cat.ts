@@ -1,0 +1,25 @@
+import { at, clamp, color, disc, element, mix, oval, poly, roam, say, tint, veil, wire } from 'tachyscope';
+
+export default element({
+  id: 'laser-cat', kind: 'cursor', name: 'Red dot', line: 'Your pointer is the red dot. The cat knows it is only light, and jumps anyway.', paper: '#e9c9a0', wide: true,
+  sample: '<div></div>',
+  params: { floor: color('#e9c9a0', 'Floor'), rug: color('#0f8a7e', 'Rug'), coat: color('#3a3346', 'Cat'), dot: color('#ff2b3d', 'Dot') },
+  setup(s) {
+    s.css('&{min-height:200px;background:var(--floor);touch-action:pan-y;overflow:hidden}'); const p = s.pen({ under: true }), m = roam(s, 0.34), turn = s.spring(1, 120, 14), sq = s.spring(0, 220, 12); let x = -60, y = 20, z = 0, run = 0, mode = 0, clock = 0, sx = 0, sy = 0, tx = 0, ty = 0, still = 0, dx0 = 0, dy0 = 0;
+    s.press((w) => { if (w === 'down' && mode < 2) { mode = 1; clock = 0.4; s.wake(); } });
+    s.loop((dt, t) => {
+      m.step(dt, t); const c = p.wipe(), dx = m.x - x, dy = m.y - y, d = Math.hypot(dx, dy), v = Math.hypot(m.x - dx0, m.y - dy0) / Math.max(dt, 0.001); dx0 = m.x; dy0 = m.y; still = v < 90 ? still + dt : 0; clock += dt; let go = 0;
+      if (mode === 0) { if (d > 130) { go = Math.min(1, (d - 90) / 160); x += (dx / d) * dt * 270 * go; y += (dy / d) * dt * 270 * go; } else if (d > 26 && still > 0.25) { mode = 1; clock = 0; } if (Math.abs(dx) > 8) s.to(turn, dx > 0 ? 1 : -1); } else if (mode === 1) { if (d > 220) mode = 0; else if (clock > 0.85) { mode = 2; clock = 0; sx = x; sy = y; tx = m.x - Math.sign(dx || 1) * 30; ty = m.y - 4; s.to(sq, 0, -4); } if (Math.abs(dx) > 8) s.to(turn, dx > 0 ? 1 : -1); } else if (mode === 2) { const u = Math.min(1, clock / 0.42); x = mix(sx, tx, u); y = mix(sy, ty, u); z = Math.sin(u * Math.PI) * (24 + Math.hypot(tx - sx, ty - sy) * 0.24); if (u >= 1) { mode = 3; clock = 0; z = 0; s.to(sq, 0, 9); } } else if (clock > 1.1) mode = 0;
+      run += dt * 15 * go; const W = p.w / 2, H = p.h / 2; for (let i = 0; i < p.h / 26 + 1; i++) { const Y = -H + i * 26; c.fillStyle = tint(s.p.floor, -0.1); c.fillRect(-W, Y, W * 2, 1.6); for (let j = 0; j < p.w / 150 + 1; j++) c.fillRect(-W + j * 150 + (i % 3) * 52, Y, 1.6, 26); } oval(c, 0, 8, Math.min(W * 0.72, 330), H * 0.72, tint(s.p.rug, -0.18)); oval(c, 0, 5, Math.min(W * 0.72, 330), H * 0.72, s.p.rug); c.strokeStyle = '#fff3df'; c.lineWidth = 4; c.setLineDash([12, 9]); c.beginPath(); c.ellipse(0, 5, Math.min(W * 0.72, 330) - 14, H * 0.72 - 13, 0, 0, 7); c.stroke(); c.setLineDash([]);
+      const K = s.p.coat, D = tint(K, -0.3), lite = tint(K, 0.2), wig = mode === 1 ? Math.sin(t * 34) * Math.min(1, clock * 2.2) : 0, low = mode === 1 ? Math.min(1, clock * 5) : 0, air = mode === 2 ? 1 : 0, q = sq.x; oval(c, x, y + 23, 44 - z * 0.12, 9 - z * 0.03, '#5b10183a');
+      const dot = () => { const r = 6 + Math.sin(t * 50) * 0.7; disc(c, m.x, m.y + 18, r * 3.4, veil(s.p.dot, 0.16)); disc(c, m.x, m.y + 18, r * 1.9, veil(s.p.dot, 0.34)); disc(c, m.x, m.y + 18, r, s.p.dot); disc(c, m.x, m.y + 18, r * 0.45, '#ffe1e4'); }; dot();
+      at(c, x, y - z, 0, () => {
+        const u = mode === 2 ? Math.min(1, clock / 0.42) : 0, tilt = air ? mix(-0.5, 0.4, u) : low * 0.12, leg = (gx: number, ph: number, back: boolean, col: string) => { const g = go > 0.05 ? Math.sin(run + ph) * 14 * Math.min(1, go * 2) : 0, r = air ? (back ? -16 : 18) : g; wire(c, col, 9, gx, 4 + low * 5, gx + r * 0.5, 13 + low * 5, gx + r, 22 - (go > 0.05 ? Math.max(0, Math.cos(run + ph)) * 6 : 0) + (air ? -4 : 0)); }; at(c, 0, 0, tilt, () => {
+          c.strokeStyle = D; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(-28 + wig * 2, -2); c.bezierCurveTo(-52, -4, -50, -28 + Math.sin(t * 3) * 8, -62 + Math.sin(t * 2.3) * 8, -30 + Math.cos(t * 3) * 9); c.stroke(); leg(-22 + wig * 2, 0.6, true, D); leg(20, 3.6, false, D); oval(c, -14 + wig * 2.6, -4 + low * 5 + q * 2, 23, 17 - q * 2, K); oval(c, 8, -3 + low * 8, 28, 14.5 - q * 2, K); oval(c, -2, -10 + low * 6, 24, 5, lite); leg(-16 + wig * 2, 0, true, K); leg(25, 3, false, K);
+          at(c, 36, -17 + low * 13 + q * 3, clamp(dy / 260, -0.4, 0.5) * (1 - air), () => { for (const g of [-1, 1]) { poly(c, K, g * 4, -9, g * 14, -8, g * 12, -25); poly(c, '#ffb3a4', g * 6.4, -11, g * 11.6, -11, g * 10.8, -19); } oval(c, 0, 0, 17, 14.6, K); const px = clamp((m.x - x - 36) / 60, -1, 1) * 2, py = clamp((m.y - y + 34) / 60, -1, 1) * 2, big = mode === 1 || air ? 4.6 : 2.8; for (const g of [-1, 1]) { oval(c, g * 7, -1, 5.6, 6, '#ffe9a8'); oval(c, g * 7 + px * 0.7, -1 + py, big * 0.8, big, '#17131f'); disc(c, g * 7 + px * 0.7 - 1.2, -2.6 + py, 1.2, '#fff'); } poly(c, '#ffb3a4', -2.4, 5, 2.4, 5, 0, 7.6); for (const g of [-1, 1]) { wire(c, '#ffffff90', 1, g * 9, 6, g * 23, 4); wire(c, '#ffffff90', 1, g * 9, 7.6, g * 22, 9); } });
+        });
+      }, turn.x || 0.01, 1);
+      if (mode === 3 && d < 60) dot(); if (mode === 3 && clock > 0.35 && clock < 1.05) say(c, '?', x + turn.x * 44, y - 62 - (clock - 0.35) * 12, 26, '#5b1018', '400 1px Shrikhand, Georgia, serif'); return !s.calm || mode > 0;
+    });
+  },
+});
