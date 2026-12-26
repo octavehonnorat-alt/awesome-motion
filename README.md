@@ -2,7 +2,7 @@
 
 # Tachyscope
 
-<!-- count -->609<!-- /count --> moving elements and <!-- heroes -->15<!-- /heroes --> responsive hero templates for ordinary web pages. Buttons, loaders, headlines, switches, sliders, cards, solid objects and living surfaces, each in one small file, drawn entirely in code.
+<!-- count -->623<!-- /count --> moving elements and <!-- heroes -->60<!-- /heroes --> responsive hero templates for ordinary web pages. Buttons, loaders, headlines, switches, sliders, cards, solid objects and living surfaces, each in one small file, drawn entirely in code.
 
 **[Try them all in the library](https://octavehonnorat-alt.github.io/awesome-motion/)**
 
@@ -26,7 +26,7 @@ ticket(document.querySelector('button'), { ink: '#25408f' });
 </script>
 ```
 
-For a site in production, press "Download the file" on the element's page and host that one file yourself (8 to 12 KB gzipped, nothing else to load). The packages are not on npm yet.
+For a site in production, press "Download the file" on the element's page and host that one file yourself (8.5 to 14.0 KB gzipped, nothing else to load). The packages are not on npm yet.
 
 ```js
 const t = ticket(el, options);
@@ -38,17 +38,21 @@ t.dispose();               // put the original HTML back
 
 Open [Heroes](https://octavehonnorat-alt.github.io/awesome-motion/#heroes) and select a preview. The links under the design open its individual elements. **Copy HTML** uses modules hosted by the gallery. **Download HTML** includes the CSS and JavaScript for offline use. The original [Please touch](https://octavehonnorat-alt.github.io/awesome-motion/please-touch/) experiment is still available.
 
+[Explore the 3D collection](https://octavehonnorat-alt.github.io/awesome-motion/#3d) or see [how the objects work in a hero](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/3d). Drag an object, turn it with the left and right arrows or press Home to return to the original view. Try different finishes with the swatches. In the element inspector, set a starting angle in degrees to include it in the copied snippet. Each model is built in JavaScript and uses WebGL 2 with a simpler Canvas fallback. There is no separate model or texture file.
+
+Browse [product launches inspired by Apple](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/apple), [software](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/Software) or [editorial designs](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/Editorial). The product names and specifications are illustrative. Company names in the filters refer to design influences.
+
 ## The families
 
 <!-- families -->
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#button"><img src="docs/media/button.webp" width="100%" alt="Buttons: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#button">Buttons</a></b>, 63<br>Things that pay you back for pressing them. All are real buttons or links underneath.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#button"><img src="docs/media/button.webp" width="100%" alt="Buttons: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#button">Buttons</a></b>, 64<br>Things that pay you back for pressing them. All are real buttons or links underneath.</td>
 <td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#loader"><img src="docs/media/loader.webp" width="100%" alt="Loaders: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#loader">Loaders</a></b>, 55<br>Small machines to watch while something else happens.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#type"><img src="docs/media/type.webp" width="100%" alt="Text: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#type">Text</a></b>, 57<br>Your words, written in materials. The text stays text: it can be read out, searched and copied.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#object"><img src="docs/media/object.webp" width="100%" alt="Objects: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#object">Objects</a></b>, 48<br>Solid things in studio light and small illustrated characters. There is no model to download.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#object"><img src="docs/media/object.webp" width="100%" alt="Objects: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#object">Objects</a></b>, 60<br>Solid things in studio light and small illustrated characters. There is no model to download.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#surface"><img src="docs/media/surface.webp" width="100%" alt="Surfaces: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#surface">Surfaces</a></b>, 52<br>Backgrounds that answer the pointer.</td>
@@ -56,7 +60,7 @@ Open [Heroes](https://octavehonnorat-alt.github.io/awesome-motion/#heroes) and s
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#slider"><img src="docs/media/slider.webp" width="100%" alt="Sliders: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#slider">Sliders</a></b>, 45<br>A native range input stays in charge. What it looks like is another matter.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#card"><img src="docs/media/card.webp" width="100%" alt="Cards: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#card">Cards</a></b>, 46<br>Paper, plastic and card stock to put your content on.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#card"><img src="docs/media/card.webp" width="100%" alt="Cards: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#card">Cards</a></b>, 47<br>Paper, plastic and card stock to put your content on.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#cursor"><img src="docs/media/cursor.webp" width="100%" alt="Followers: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#cursor">Followers</a></b>, 46<br>They live in an area of your page and go where the pointer goes.</td>

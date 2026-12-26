@@ -46,7 +46,8 @@ savedCount();
 type View = 'elements' | 'heroes' | 'saved';
 let view: View = 'elements', kind = 'all';
 const isHero = (m: Meta | Hero): m is Hero => !('kind' in m);
-const focused = ['vinyl-toy','party-popper','daisy-lettering','day-night','saturn-chase','butterfly-textile','ticket','rubber-duck',
+const models = new Set(heroes.filter(h=>h.edition?.model).map(h=>h.art));
+const focused = ['studio-headset','party-popper','daisy-lettering','field-watch','rangefinder','vinyl-toy','day-night','liquid-knot','saturn-chase','butterfly-textile','ticket','rubber-duck',
   'bloom-latch','record-player','rocket-badge','long-balloons','koi-dial','jelly','ghost-toy','marbled-paper',
   'garden-hose','sprout-poster','newtons-cradle','nova-flock','matchbox','cable-car','sail-toy','paper-theatre'];
 // Interleave the rest of the collection so related prints aren't grouped together.
@@ -81,7 +82,7 @@ const near = new IntersectionObserver(entries => {
 }, {rootMargin:'260px'});
 
 function fit(box: HTMLElement, target: HTMLElement, m: Meta) {
-  if (isFull(m)) return;
+  if (isFull(m) || box.hasAttribute('data-product')) return;
   const sample = target.parentElement!;
   sample.style.zoom = '';
   const rect = target.getBoundingClientRect();
@@ -125,8 +126,13 @@ function create(meta: Meta | Hero): Cell {
     node.classList.toggle('full',isFull(meta));
     paint(set,meta.paper);
   }
+  if (hero ? meta.edition?.model : models.has(meta.id)) {
+    node.dataset.model='true';
+    if(!hero) node.append(make('span','model-tag','3D'));
+  }
   name.href = '#/' + node.dataset.kind + '/' + meta.id;
   name.append(make('b','',meta.name), make('span','', hero ? meta.category : categories[meta.kind]));
+  if (hero && meta.edition?.model) name.append(make('small','model-tag','3D'));
   name.insertAdjacentHTML('beforeend',icon('external'));
   save.type = 'button'; save.innerHTML = icon('save');
   save.setAttribute('aria-label','Save ' + meta.name);
@@ -146,8 +152,12 @@ function render() {
   const list = view === 'heroes' ? heroes : view === 'saved' ? [...heroes,...collection].filter(m => saved.has(m.id)) : collection;
   const words = find.value.toLowerCase().trim().split(/\s+/);
   visible = list.filter(m => {
-    if (kind !== 'all' && kind !== (isHero(m) ? 'hero' : m.kind)) return false;
-    const text = isHero(m) ? [m.id,m.name,m.category,m.title,m.intro,m.art,m.button,'hero'] : [m.id,m.name,m.line,m.kind,categories[m.kind]];
+    if(kind==='3d') {
+      if(!models.has(isHero(m)?m.art:m.id)) return false;
+    } else if (view==='heroes' && isHero(m)) {
+      if(kind==='apple' ? m.edition?.reference!=='Apple' : kind!=='all' && kind!==(m.edition?.group ?? 'Illustrated')) return false;
+    } else if (kind !== 'all' && kind !== (isHero(m) ? 'hero' : m.kind)) return false;
+    const text = isHero(m) ? [m.id,m.name,m.category,m.title,m.intro,m.art,m.button,'hero',m.edition?.reference,m.edition?.group ?? 'Illustrated',m.edition?.model?'3D product':'' ] : [m.id,m.name,m.line,m.kind,categories[m.kind],models.has(m.id)?'3D product':''];
     const search = text.join(' ').toLowerCase();
     return words.every(w => search.includes(w));
   });
@@ -158,7 +168,7 @@ function render() {
   $('.none span').textContent = view==='saved' && !saved.size ? 'Use the bookmark on an element or hero to save it here.' : 'No matches. Try another name or category.';
   $('.none button').textContent = view==='saved' && !saved.size ? 'Browse elements' : 'Reset filters';
   for (const button of nav.querySelectorAll('button')) button.setAttribute('aria-pressed',String(button.dataset.kind === kind));
-  $('.categories').hidden = view === 'heroes';
+
   const keep = new Set(visible);
   for (const [node,cell] of cells) {
     if (keep.has(cell.meta)) continue;
@@ -177,6 +187,10 @@ const toLibrary = () => {
 };
 function filter(id: string) {
   kind = id;
+  if(view==='heroes' || view==='elements') {
+    const target=view==='heroes' ? (id==='all'?'heroes':'heroes/'+id) : (id==='all'?'elements':id);
+    history.replaceState(null,'','#'+target);
+  }
   render(); toLibrary();
   nav.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 }
@@ -187,12 +201,20 @@ function arrows() {
 $('#back').onclick = () => nav.scrollBy({left:-nav.clientWidth*.68,behavior:'smooth'});
 $('#forward').onclick = () => nav.scrollBy({left:nav.clientWidth*.68,behavior:'smooth'});
 nav.addEventListener('scroll',arrows);
-for (const [key,label] of Object.entries({all:'All',hero:'Heroes',...categories})) {
-  const b = make('button');
-  b.innerHTML = icon(key==='hero' ? 'card' : key) + label;
-  b.dataset.kind = key;
-  b.onclick = () => filter(key);
-  nav.append(b);
+function filters(page:View) {
+  nav.replaceChildren();
+  const choices = page==='heroes' ? [
+    ['all','All','all'],['3d','3D products','object'],['apple','Apple-inspired','toggle'],
+    ['Software','Software','field'],['Editorial','Editorial','type'],['Experimental','Experimental','reveal'],['Illustrated','Illustrated','surface'],
+  ] : [['all','All','all'],['3d','3D','object'],...(page==='saved'?[['hero','Heroes','card']]:[]),
+    ...Object.entries(categories).map(([id,label])=>[id,label,id])];
+  for (const [key,label,glyph] of choices) {
+    const b = make('button');
+    b.innerHTML = icon(glyph) + label;
+    b.dataset.kind = key;
+    b.onclick = () => filter(key);
+    nav.append(b);
+  }
 }
 find.oninput = () => { render(); toLibrary(); };
 $('.none button').onclick = () => {
@@ -213,7 +235,7 @@ addEventListener('keydown', e => {
   }
 });
 function select(page: View, category='all') {
-  view = page;
+  view = page; filters(view);
   kind = category; find.value = ''; shuffled = [];
   document.body.dataset.view = view;
   find.placeholder = view === 'heroes' ? 'Search heroes...' : view === 'saved' ? 'Search saved...' : 'Search elements...';
@@ -251,7 +273,7 @@ async function inspect(): Promise<void> {
   if (!meta) { if (sheet.open) sheet.close(); return; }
   const [m, src] = await Promise.all([load[meta.id](), raw[`../packages/elements/src/${meta.kind}/${meta.id}.ts`]()]);
   if (now !== meta) return;
-  source = src; stage.className = FULL.has(meta.kind) ? 'stage full' : 'stage'; stage.dataset.kind = meta.kind; stage.toggleAttribute('data-wide', !!meta.wide); paint(stage, meta.paper);
+  source = src; stage.className = FULL.has(meta.kind) ? 'stage full' : 'stage'; stage.dataset.kind = meta.kind; stage.toggleAttribute('data-product',models.has(meta.id)); stage.toggleAttribute('data-wide', !!meta.wide); paint(stage, meta.paper);
   $('#sheet-name').textContent = meta.name; $('.spec .line').textContent = meta.line;
   if (!sheet.open) sheet.showModal();
   stage.style.setProperty('--len', String(Math.max(3, meta.sample.replace(/<[^>]+>/g, '').length)));
@@ -312,6 +334,7 @@ function previewHero(h: Hero) {
     a.href = '#/'+m.kind+'/'+m.id;
     return a;
   }));
+  if(h.edition?.model) $('#parts').append(make('span','ed-tip','Drag to rotate · Click to spin · Choose a finish'));
   preview.showModal();
   preview.scrollTop = 0;
   heroJob = new AbortController();
@@ -332,7 +355,7 @@ $('#preview .copy').onclick = async () => {
 };
 
 function restoreHash() {
-  if (location.hash.startsWith('#/')) history.replaceState(null,'',location.pathname+location.search+'#'+view);
+  if (location.hash.startsWith('#/')) history.replaceState(null,'',location.pathname+location.search+'#'+(kind==='all'||view==='saved' ? view : view==='heroes' ? 'heroes/'+kind : kind));
 }
 preview.addEventListener('close', () => {
   if (!preview.open) { endHero(); if (location.hash.startsWith('#/hero/')) restoreHash(); }
@@ -358,7 +381,13 @@ function route(first = false) {
     if (first) select('elements');
     return;
   }
-  const category = Object.hasOwn(categories,hash) ? hash : 'all';
+  if (hash.startsWith('heroes/')) {
+    const id=hash.slice(7);
+    select('heroes',['3d','apple','Software','Editorial','Experimental','Illustrated'].includes(id)?id:'all');
+    scrollTo({top:0,behavior:'instant'});
+    return;
+  }
+  const category = Object.hasOwn(categories,hash) || hash==='3d' ? hash : 'all';
   select(hash === 'heroes' || hash === 'saved' ? hash : 'elements',category);
   if (category !== 'all') $('#library').scrollIntoView();
   else if (!first) scrollTo({top:0,behavior:'instant'});

@@ -1,5 +1,8 @@
 import { load, registry } from '@tachyscope/elements/registry';
 import heroCSS from './heroes.css?inline';
+import studioCSS from './editions.css?inline';
+import { editions, type Edition } from './editions';
+import { artwork } from './artwork';
 
 export interface Hero {
   id: string;
@@ -12,11 +15,13 @@ export interface Hero {
   art: string;
   button: string;
   satellite?: string;
+  edition?: Edition;
   palette: [string, string, string];
   layout: 'split' | 'stage' | 'cover' | 'reverse' | 'ticket';
 }
 
 export const heroes: Hero[] = [
+  ...editions,
   {
     id: 'sunroom', name: 'Sunroom', category: 'Creative studio', layout: 'split',
     title: 'Good things grow here.', intro: 'A small design studio building big identities for independent brands.',
@@ -112,10 +117,44 @@ export const heroes: Hero[] = [
 export const parts = (h: Hero) => [h.art, h.button, ...(h.satellite ? [h.satellite] : [])]
   .map(id => registry.find(m => m.id === id)!);
 
+const finishes = [
+  ['Graphite','#424655'],['Silver','#dadce3'],['Copper','#d78046'],['Cobalt','#275cd1'],
+];
+function options(h: Hero, index: number) {
+  if (!h.edition || index === 0) return h.edition?.options ?? {};
+  const fill = h.edition.trim;
+  const [r,g,b] = fill.slice(1).match(/../g)!.map(x=>parseInt(x,16));
+  const text = .299*r+.587*g+.114*b>145 ? '#101217' : '#ffffff';
+  return {fill,text,radius:['instrument','poster','window','duo'].includes(h.edition.layout)?6:45};
+}
+function study(h: Hero, art: string) {
+  const d=h.edition!, [paper,ink,trim]=h.palette;
+  const visual = h.art==='tilt-frame' ? '<div>'+artwork(h.id)+'</div>' : art;
+  const finish = d.model ? `<div class="ed-finishes" role="group" aria-label="Finish">
+    ${[['Original',String(parts(h)[0].params.finish.default)],...finishes].map(([label,color],i)=>
+      `<button type="button" aria-label="${label}" title="${label}" aria-pressed="${i===0}" data-finish="${color}" style="--finish:${color}"></button>`).join('')}
+  </div>` : '';
+  return `<section class="motion-hero edition" data-design="${h.id}" data-style="${d.layout}" data-group="${d.group}" style="--paper:${paper};--ink:${ink};--trim:${trim}">
+  <div class="ed-inside">
+    <div class="ed-brand"><i aria-hidden="true"></i>${h.name}</div>
+    <div class="ed-caption">${d.caption}</div>
+    <div class="mh-visual">${visual}</div>
+    <div class="mh-copy">
+      <h1>${h.title}</h1>
+      <p>${h.intro}</p>
+      <button type="button" aria-expanded="false">${h.action}</button>
+      <p hidden>${h.detail}</p>
+    </div>
+    ${finish}
+  </div>
+</section>`;
+}
+
 // Gallery, large preview and exported HTML use the very same markup.
 export function markup(h: Hero) {
   const [paper,ink,accent] = h.palette;
   const [art,, small] = parts(h);
+  if(h.edition) return study(h,art.sample);
   return `<section class="motion-hero" data-design="${h.id}" style="--paper:${paper};--ink:${ink};--panel:${accent}">
   <div class="mh-layout mh-${h.layout}">
     <div class="mh-visual">${art.sample}</div>
@@ -134,8 +173,14 @@ const selectors = ['.mh-visual > *', '.mh-copy > button', '.mh-small > *'];
 export async function showHero(h: Hero, root: HTMLElement, signal: AbortSignal) {
   const modules = await Promise.all(parts(h).map(m => load[m.id]()));
   if (signal.aborted) return;
-  const handles = modules.map((m,i) => m.default(root.querySelector(selectors[i])!));
+  const handles = modules.map((m,i) => m.default(root.querySelector(selectors[i])!,options(h,i) as never));
   signal.addEventListener('abort', () => handles.forEach(v => v.dispose()), {once:true});
+  for (const swatch of root.querySelectorAll<HTMLButtonElement>('[data-finish]')) {
+    swatch.addEventListener('click',()=>{
+      handles[0].set({finish:swatch.dataset.finish} as never);
+      for(const b of root.querySelectorAll('[data-finish]')) b.setAttribute('aria-pressed',String(b===swatch));
+    },{signal});
+  }
   const button = root.querySelector<HTMLButtonElement>(selectors[1])!;
   button.addEventListener('click', () => {
     const more = button.nextElementSibling as HTMLElement;
@@ -152,8 +197,8 @@ export function heroFile(h: Hero, base: string) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${h.name}</title>
-<style>body { margin: 0; }
-${heroCSS}</style>
+<style>body { margin: 0; background: ${h.palette[0]}; }
+${h.edition ? studioCSS : heroCSS}</style>
 </head>
 <body>
 ${markup(h)}
@@ -161,7 +206,14 @@ ${markup(h)}
 ${modules.map((m,i) => `import part${i} from '${base}e/${m.kind}/${m.id}.js';`).join('\n')}
 
 const root = document.querySelector('.motion-hero');
-${modules.map((_,i) => `part${i}(root.querySelector('${selectors[i]}'));`).join('\n')}
+${modules.map((_,i) => `const handle${i} = part${i}(root.querySelector('${selectors[i]}'), ${JSON.stringify(options(h,i))});`).join('\n')}
+${h.edition?.model ? `const swatches = root.querySelectorAll('[data-finish]');
+for (const swatch of swatches) {
+  swatch.addEventListener('click', () => {
+    handle0.set({finish:swatch.dataset.finish});
+    for (const other of swatches) other.setAttribute('aria-pressed', String(other === swatch));
+  });
+}` : ''}
 const button = root.querySelector('.mh-copy > button');
 button.addEventListener('click', () => {
   const more = button.nextElementSibling;

@@ -18,7 +18,7 @@ const rooms = [
   ['field', 'Fields', 'Inputs that react to what is typed into them.'],
   ['menu', 'Menus', 'Ways to choose from a few things.'],
 ].map(([kind, name, about]) => ({ kind, name, about, n: new Set([...registry.matchAll(new RegExp(`['"](?:\\./)?${kind}/([\\w-]+)['"]`, 'g'))].map((m) => m[1])).size }));
-const listed = [...registry.matchAll(/^ {2}\{"id":/gm)].length, heroes = [...readFileSync('site/heroes.ts', 'utf8').matchAll(/^ {4}id: '/gm)].length;
+const listed = [...registry.matchAll(/^ {2}\{"id":/gm)].length, heroes = [...readFileSync('site/heroes.ts','utf8').matchAll(/^ {4}id: '/gm)].length + [...readFileSync('site/editions.ts','utf8').matchAll(/^  \['/gm)].length;
 const total = rooms.reduce((s, r) => s + r.n, 0); if (total !== listed || !heroes) throw new Error(`${total} elements in the families, ${listed} in the registry, ${heroes} heroes`);
 const cell = (r) => `<td width="50%" valign="top"><a href="${SITE}#${r.kind}"><img src="docs/media/${r.kind}.webp" width="100%" alt="${r.name}: three of them, being used"></a><br><b><a href="${SITE}#${r.kind}">${r.name}</a></b>, ${r.n}<br>${r.about}</td>`;
 const table = `<table>\n${rooms.reduce((rows, r, i) => (i % 2 ? rows.at(-1).push(r) : rows.push([r]), rows), []).map((row) => `<tr>\n${row.map(cell).join('\n')}\n</tr>`).join('\n')}\n</table>`;

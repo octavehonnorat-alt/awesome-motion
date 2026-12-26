@@ -18,15 +18,16 @@ await probe.close();
 console.log('Renderer:',renderer);
 const open = async (url, tag) => {
   const p = await c.newPage();
-  p.on('pageerror', e => bad.push(`${tag} error ${e.message}`));
+  const label = () => p.testLabel || tag;
+  p.on('pageerror', e => bad.push(`${label()} error ${e.message}`));
   p.on('console', m => {
     if (!['error','warning'].includes(m.type())) return;
-    const message = `${tag} ${m.type()} ${m.text()} ${m.location().url}`;
+    const message = `${label()} ${m.type()} ${m.text()} ${m.location().url}`;
     if (m.type() === 'warning' && /SwiftShader/i.test(renderer) && /GL Driver Message .*GPU stall due to ReadPixels/.test(m.text())) {
       console.warn(message);
     } else bad.push(message);
   });
-  p.on('response', r => r.status() >= 400 && bad.push(`${tag} ${r.status()} ${r.url()}`));
+  p.on('response', r => r.status() >= 400 && bad.push(`${label()} ${r.status()} ${r.url()}`));
   await p.goto(url);
   return p;
 };
@@ -39,6 +40,7 @@ await home.close();
 console.log('Verifying bookmarks and hero templates');
 const gallery = await open(base, 'gallery');
 await gallery.emulateMedia({reducedMotion:'reduce'});
+await gallery.setViewportSize({width:980,height:660});
 await gallery.locator('.kinds [data-kind=button]').click();
 await gallery.fill('#find','ticket');
 await gallery.locator('[data-id=ticket] .save').click();
@@ -51,19 +53,42 @@ await gallery.locator('#sheet .close').click();
 await gallery.locator('.pages [href="#heroes"]').click();
 await gallery.waitForSelector('[data-kind=hero].cell');
 const templates = await gallery.evaluate(() => window.heroes.map(h => h.id));
-if (templates.length !== 15) bad.push('Expected 15 hero templates');
+if (templates.length !== 60 || new Set(templates).size !== 60) bad.push('Expected 60 distinct hero templates');
+for (const [category, expected] of [['3d',12], ['apple',2], ['all',templates.length]]) {
+  await gallery.locator(`.kinds [data-kind="${category}"]`).click();
+  if (await gallery.locator('.cell').count() !== expected) bad.push('Unexpected hero count for '+category);
+}
+// Use a fresh document for every copy and export, reusing one browser tab.
+// Keep WebGL still during layout checks, particularly on software renderers.
+const demo = await open(shop,'demo');
+await demo.emulateMedia({reducedMotion:'reduce'});
+await demo.setViewportSize({width:390,height:900});
+const loadDemo = async (label, html) => {
+  demo.testLabel = label;
+  pasted = html;
+  await demo.goto(shop+'/pasted');
+  await demo.waitForSelector('.mh-visual [data-ts]', {timeout:30000}).catch(e => {
+    throw Error(label + ': ' + (bad.at(-1) ?? e.message));
+  });
+};
 for (const id of templates) {
+  console.log('Testing hero',id);
   await gallery.locator(`[data-id="${id}"] .name`).click();
   await gallery.waitForSelector(`#example [data-design="${id}"] .mh-copy [data-ts]`);
   const exported = await gallery.evaluate(async () => (await fetch(document.querySelector('#preview [download]').href)).text());
   if (/<script [^>]*src=|\bimport .+ from ['"]/.test(exported)) bad.push(id + ' is not standalone');
-  pasted = await gallery.locator('#preview code').textContent();
-  const snippet = await open(shop+'/pasted', 'copied '+id);
-  await snippet.waitForSelector('.mh-visual [data-ts]', {timeout:8000});
-  await snippet.close();
-  pasted = exported;
-  const demo = await open(shop+'/pasted', id);
-  await demo.waitForSelector('.mh-visual [data-ts]', {timeout:8000});
+  const copied = await gallery.locator('#preview code').textContent();
+  await gallery.locator('#preview .close').click();
+  await loadDemo('copied '+id, copied);
+  await loadDemo(id, exported);
+  if (await demo.locator('[data-group="Product"]').count()) {
+    const model = demo.locator('.mh-visual button');
+    await model.press('ArrowRight');
+    await model.press('Home');
+    const finish = demo.locator('[data-finish]').last();
+    await finish.click();
+    if (await finish.getAttribute('aria-pressed') !== 'true' || await demo.locator('[data-finish][aria-pressed=true]').count() !== 1) bad.push(id+' could not select finish');
+  }
   await demo.locator('.mh-copy button').click();
   if (!await demo.isVisible('.mh-copy p:last-child')) bad.push(id+' CTA did not open');
   for (const width of [1440,390]) {
@@ -73,9 +98,8 @@ for (const id of templates) {
       return r.left < 0 || r.right > innerWidth || n.matches('p,h1') && n.scrollWidth > n.clientWidth + 2;
     }))) bad.push(id+' overflow at '+width);
   }
-  await demo.close();
-  await gallery.locator('#preview .close').click();
 }
+await demo.close();
 await gallery.close();
 console.log('Checking Please touch');
 const hero = await open(`${base}please-touch/`, 'hero'); await hero.waitForFunction(() => document.querySelector('[data-tachyscope]')?.dataset.tachyscope === 'live', null, { timeout: 60000, polling: 250 }).catch(async () => bad.push(`hero state: ${await hero.evaluate(() => document.querySelector('[data-tachyscope]')?.dataset.tachyscope)}`));

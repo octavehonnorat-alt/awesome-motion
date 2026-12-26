@@ -20,4 +20,6 @@ The gallery is a workbench for trying real, reusable elements. Let each sample k
 
 **Illustrations.** Each drawing in `packages/elements/src/prints.ts` has a 100-unit box, a motion path and an animated pose. The ten interactions in `press.ts` use the same print at different scales. Each entry has its own sample HTML, settings and import path.
 
-**Heroes.** Each composition in `site/heroes.ts` combines two or three elements. Use container units in `site/heroes.css` to respond to the width of the host. Preview, copy and download all use the same markup.
+**Heroes.** Each composition in `site/heroes.ts` or `site/editions.ts` combines two or three elements. Use container units in `site/heroes.css` and `site/editions.css` to respond to the width of the host. Preview, copy and download all use the same markup. Keep illustrated interfaces and posters in `site/artwork.ts` so standalone exports work offline.
+
+**3D objects.** Use `product` in `packages/elements/src/turntable.ts` to build a mesh around the origin with Y pointing up. Reserve the adjustable finish for the body or a visible accent. Separate rubber, metal and optical glass keep their material when the finish changes. Check the reverse side, top and silhouette during a turn. Allow enough space for the finish controls below the model.

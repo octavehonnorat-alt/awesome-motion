@@ -63,3 +63,11 @@ The table was run on 409 elements on 25 December and on the 200 illustrated ones
 | WebKit | Mounted, drawn and disposed in the WebKit of macOS (`tools/webkit-check.sh`). Pictures looked at for the page and ten elements |
 
 Every element was looked at on contact sheets. **They have not been scored for craft**, and the hero's 91 says nothing about them.
+
+## Interactive product studies and 60 hero templates
+
+The 12 product studies, Arrow shift and Floating frame passed the lifecycle, reduced motion, no-WebGL, name, reach and off-screen checks in `tools/check.mjs part=checks` under Chromium with SwiftShader. The hardware frame timings in the previous section apply only to that earlier collection.
+
+All 45 new templates were reviewed at 1,000 pixels wide. Text bounds were checked across all 60 templates at widths of 320, 390, 640, 641, 768, 1,000 and 1,440 pixels. The product inspector was also checked at 390 and 1,366 pixels, including the starting angle in the copied snippet.
+
+For the product studies, a geometry check compared projected vertices against the canvas edges over a full turn at 25 vertical tilts. This caught a lamp cord, part of the helix and the top of the phone leaving the frame. All 12 fit after adjustment. Six objects sharing a WebGL context were turned through 180 degrees after simulated context loss. All six returned to the original pixels when reset.

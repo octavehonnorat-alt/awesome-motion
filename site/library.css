@@ -108,6 +108,7 @@ body[data-view=heroes] #dyes-open,body:not([data-view=saved]) .kinds [data-kind=
 .cell[data-kind=hero] {grid-column:span 2}
 .cell[data-kind=hero] .set {aspect-ratio:1.96; background:#eee}
 .cell[data-kind=hero] .name::before {inset:0; height:auto}
+.miniature .edition:not([data-style=duo],[data-style=bleed]) .ed-caption {right:17cqw}
 .miniature {position:absolute; width:1000px; top:0; left:0; transform:scale(var(--scale)); transform-origin:top left; pointer-events:none}
 .none {padding:5rem 0;text-align:center}
 .none button,#parts a,.file a {text-decoration:underline}
@@ -211,3 +212,14 @@ summary {cursor:pointer; font-weight:800}
 @media (prefers-reduced-motion:reduce) {
   .save,.brand img {transition:none}
 }
+.model-tag {position:absolute;left:.85rem;top:.85rem;z-index:1;pointer-events:none;padding:.25rem .52rem;font:800 .76rem/1.1 var(--text);background:#ffffffe3;border-radius:20px;letter-spacing:.03em}
+.cell[data-kind=hero] .model-tag {position:static;background:#e6e1ff;color:#4f36ac}
+.ed-tip {color:#625f75;margin-left:auto;font-size:.94rem}
+body[data-view=heroes] .kinds button[data-kind=apple] svg {display:none}
+
+.stage[data-product] {
+  container-type:size;
+  background:radial-gradient(ellipse at 42% 34%,#ffffff24,transparent 58%),linear-gradient(160deg,transparent 58%,#0001),var(--p);
+}
+.stage[data-product] .sample {zoom:1;width:min(91cqw,91cqh);aspect-ratio:1}
+.stage[data-product] .sample button {width:100%;height:100%;filter:drop-shadow(.8cqmin 3cqmin 2.4cqmin #08081d33)}
