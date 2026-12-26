@@ -1,14 +1,14 @@
-<a href="https://octavehonnorat-alt.github.io/awesome-motion/"><img src="docs/media/reel.webp" width="100%" alt="A wheel of moving elements turns in front of you: an octopus menu, a cable car slider, a chameleon colour field, biscuits you can eat, an audience, a drawbridge switch, a jelly and a wall of sequins"></a>
+<a href="https://octavehonnorat-alt.github.io/tachyscope/"><img src="docs/media/reel.webp" width="100%" alt="A wheel of moving elements turns in front of you: an octopus menu, a cable car slider, a chameleon colour field, biscuits you can eat, an audience, a drawbridge switch, a jelly and a wall of sequins"></a>
 
 # Tachyscope
 
 <!-- count -->623<!-- /count --> moving elements and <!-- heroes -->60<!-- /heroes --> responsive hero templates for ordinary web pages. Buttons, loaders, headlines, switches, sliders, cards, solid objects and living surfaces, each in one small file, drawn entirely in code.
 
-**[Try them all in the library](https://octavehonnorat-alt.github.io/awesome-motion/)**
+**[Try them all in the library](https://octavehonnorat-alt.github.io/tachyscope/)**
 
 Everything moving on this page is a recording of the real elements. In the library you can touch them, change their colours and copy the code. Filter by category or press `/` to search, and bookmark what you like: it stays under Saved in your browser.
 
-<a href="https://github.com/octavehonnorat-alt/awesome-motion"><img src="docs/media/star.webp" width="100%" alt="Enjoying the show? Give it a star. It is how other people find it. A sleepy star is pressed, lights up, and the audience applauds."></a>
+<a href="https://github.com/octavehonnorat-alt/tachyscope"><img src="docs/media/star.webp" width="100%" alt="Enjoying the show? Give it a star. It is how other people find it. A sleepy star is pressed, lights up, and the audience applauds."></a>
 
 The star button is at the top right of this page. It costs nothing, it tells us to keep going, and it puts the project in front of the next person who needs a better button.
 
@@ -20,7 +20,7 @@ No framework, no build step. Your HTML stays what it was; the element dresses it
 <button type="button">Book a seat</button>
 
 <script type="module">
-import ticket from 'https://octavehonnorat-alt.github.io/awesome-motion/e/button/ticket.js';
+import ticket from 'https://octavehonnorat-alt.github.io/tachyscope/e/button/ticket.js';
 
 ticket(document.querySelector('button'), { ink: '#25408f' });
 </script>
@@ -36,43 +36,43 @@ t.dispose();               // put the original HTML back
 
 ## Start with a hero
 
-Open [Heroes](https://octavehonnorat-alt.github.io/awesome-motion/#heroes) and select a preview. The links under the design open its individual elements. **Copy HTML** uses modules hosted by the gallery. **Download HTML** includes the CSS and JavaScript for offline use. The original [Please touch](https://octavehonnorat-alt.github.io/awesome-motion/please-touch/) experiment is still available.
+Open [Heroes](https://octavehonnorat-alt.github.io/tachyscope/#heroes) and select a preview. The links under the design open its individual elements. **Copy HTML** uses modules hosted by the gallery. **Download HTML** includes the CSS and JavaScript for offline use. The original [Please touch](https://octavehonnorat-alt.github.io/tachyscope/please-touch/) experiment is still available.
 
-[Explore the 3D collection](https://octavehonnorat-alt.github.io/awesome-motion/#3d) or see [how the objects work in a hero](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/3d). Drag an object, turn it with the left and right arrows or press Home to return to the original view. Try different finishes with the swatches. In the element inspector, set a starting angle in degrees to include it in the copied snippet. Each model is built in JavaScript and uses WebGL 2 with a simpler Canvas fallback. There is no separate model or texture file.
+[Explore the 3D collection](https://octavehonnorat-alt.github.io/tachyscope/#3d) or see [how the objects work in a hero](https://octavehonnorat-alt.github.io/tachyscope/#heroes/3d). Drag an object, turn it with the left and right arrows or press Home to return to the original view. Try different finishes with the swatches. In the element inspector, set a starting angle in degrees to include it in the copied snippet. Each model is built in JavaScript and uses WebGL 2 with a simpler Canvas fallback. There is no separate model or texture file.
 
-Browse [product launches inspired by Apple](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/apple), [software](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/Software) or [editorial designs](https://octavehonnorat-alt.github.io/awesome-motion/#heroes/Editorial). The product names and specifications are illustrative. Company names in the filters refer to design influences.
+Browse [product launches inspired by Apple](https://octavehonnorat-alt.github.io/tachyscope/#heroes/apple), [software](https://octavehonnorat-alt.github.io/tachyscope/#heroes/Software) or [editorial designs](https://octavehonnorat-alt.github.io/tachyscope/#heroes/Editorial). The product names and specifications are illustrative. Company names in the filters refer to design influences.
 
 ## The families
 
 <!-- families -->
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#button"><img src="docs/media/button.webp" width="100%" alt="Buttons: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#button">Buttons</a></b>, 64<br>Things that pay you back for pressing them. All are real buttons or links underneath.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#loader"><img src="docs/media/loader.webp" width="100%" alt="Loaders: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#loader">Loaders</a></b>, 55<br>Small machines to watch while something else happens.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#button"><img src="docs/media/button.webp" width="100%" alt="Buttons: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#button">Buttons</a></b>, 64<br>Things that pay you back for pressing them. All are real buttons or links underneath.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#loader"><img src="docs/media/loader.webp" width="100%" alt="Loaders: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#loader">Loaders</a></b>, 55<br>Small machines to watch while something else happens.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#type"><img src="docs/media/type.webp" width="100%" alt="Text: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#type">Text</a></b>, 57<br>Your words, written in materials. The text stays text: it can be read out, searched and copied.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#object"><img src="docs/media/object.webp" width="100%" alt="Objects: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#object">Objects</a></b>, 60<br>Solid things in studio light and small illustrated characters. There is no model to download.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#type"><img src="docs/media/type.webp" width="100%" alt="Text: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#type">Text</a></b>, 57<br>Your words, written in materials. The text stays text: it can be read out, searched and copied.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#object"><img src="docs/media/object.webp" width="100%" alt="Objects: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#object">Objects</a></b>, 60<br>Solid things in studio light and small illustrated characters. There is no model to download.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#surface"><img src="docs/media/surface.webp" width="100%" alt="Surfaces: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#surface">Surfaces</a></b>, 52<br>Backgrounds that answer the pointer.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#toggle"><img src="docs/media/toggle.webp" width="100%" alt="Switches: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#toggle">Switches</a></b>, 46<br>On and off, with consequences. Each one answers to the space bar.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#surface"><img src="docs/media/surface.webp" width="100%" alt="Surfaces: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#surface">Surfaces</a></b>, 52<br>Backgrounds that answer the pointer.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#toggle"><img src="docs/media/toggle.webp" width="100%" alt="Switches: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#toggle">Switches</a></b>, 46<br>On and off, with consequences. Each one answers to the space bar.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#slider"><img src="docs/media/slider.webp" width="100%" alt="Sliders: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#slider">Sliders</a></b>, 45<br>A native range input stays in charge. What it looks like is another matter.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#card"><img src="docs/media/card.webp" width="100%" alt="Cards: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#card">Cards</a></b>, 47<br>Paper, plastic and card stock to put your content on.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#slider"><img src="docs/media/slider.webp" width="100%" alt="Sliders: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#slider">Sliders</a></b>, 45<br>A native range input stays in charge. What it looks like is another matter.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#card"><img src="docs/media/card.webp" width="100%" alt="Cards: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#card">Cards</a></b>, 47<br>Paper, plastic and card stock to put your content on.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#cursor"><img src="docs/media/cursor.webp" width="100%" alt="Followers: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#cursor">Followers</a></b>, 46<br>They live in an area of your page and go where the pointer goes.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#reveal"><img src="docs/media/reveal.webp" width="100%" alt="Reveals: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#reveal">Reveals</a></b>, 46<br>Something in front of your content, and a good reason for it to leave.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#cursor"><img src="docs/media/cursor.webp" width="100%" alt="Followers: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#cursor">Followers</a></b>, 46<br>They live in an area of your page and go where the pointer goes.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#reveal"><img src="docs/media/reveal.webp" width="100%" alt="Reveals: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#reveal">Reveals</a></b>, 46<br>Something in front of your content, and a good reason for it to leave.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#number"><img src="docs/media/number.webp" width="100%" alt="Numbers: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#number">Numbers</a></b>, 27<br>Figures and charts with some weight to them.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#feedback"><img src="docs/media/feedback.webp" width="100%" alt="Feedback: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#feedback">Feedback</a></b>, 27<br>Messages, progress and alerts that get noticed.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#number"><img src="docs/media/number.webp" width="100%" alt="Numbers: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#number">Numbers</a></b>, 27<br>Figures and charts with some weight to them.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#feedback"><img src="docs/media/feedback.webp" width="100%" alt="Feedback: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#feedback">Feedback</a></b>, 27<br>Messages, progress and alerts that get noticed.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#field"><img src="docs/media/field.webp" width="100%" alt="Fields: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#field">Fields</a></b>, 25<br>Inputs that react to what is typed into them.</td>
-<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/awesome-motion/#menu"><img src="docs/media/menu.webp" width="100%" alt="Menus: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/awesome-motion/#menu">Menus</a></b>, 26<br>Ways to choose from a few things.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#field"><img src="docs/media/field.webp" width="100%" alt="Fields: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#field">Fields</a></b>, 25<br>Inputs that react to what is typed into them.</td>
+<td width="50%" valign="top"><a href="https://octavehonnorat-alt.github.io/tachyscope/#menu"><img src="docs/media/menu.webp" width="100%" alt="Menus: three of them, being used"></a><br><b><a href="https://octavehonnorat-alt.github.io/tachyscope/#menu">Menus</a></b>, 26<br>Ways to choose from a few things.</td>
 </tr>
 </table>
 <!-- /families -->
@@ -98,4 +98,4 @@ Run `npm ci`, then `npm run dev`. To test the downloadable files, run `npm run s
 
 Run `npm run typecheck`, `npm run build` and `node tools/site-test.mjs` after building the site. On Linux, set `CHROME_PATH` to a Chromium executable for the browser checks.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add an element, [ARCHITECTURE.md](ARCHITECTURE.md) explains the kit. Got an idea for an element, or found one that misbehaves? [Open an issue](https://github.com/octavehonnorat-alt/awesome-motion/issues).
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add an element, [ARCHITECTURE.md](ARCHITECTURE.md) explains the kit. Got an idea for an element, or found one that misbehaves? [Open an issue](https://github.com/octavehonnorat-alt/tachyscope/issues).

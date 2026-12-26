@@ -1,6 +1,6 @@
 // node tools/readme.mjs   Writes the parts of README.md that depend on the catalogue: the count and the table of families. The rest is written by hand.
 import { readFileSync, writeFileSync } from 'node:fs';
-const SITE = 'https://octavehonnorat-alt.github.io/awesome-motion/', registry = readFileSync('packages/elements/src/registry.ts', 'utf8');
+const SITE = 'https://octavehonnorat-alt.github.io/tachyscope/', registry = readFileSync('packages/elements/src/registry.ts', 'utf8');
 /** The names are those of the filters in the gallery. */
 const rooms = [
   ['button', 'Buttons', 'Things that pay you back for pressing them. All are real buttons or links underneath.'],
