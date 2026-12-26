@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,v as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sprout-curtain`,kind:`reveal`,name:`Seedling iris`,line:`The plant leads an iris reveal. Click to replay.`,paper:`#e2f0be`,sample:`<button type="button">Grow one ↻</button>`,params:n(`#49c971`,`#dcf047`),setup(r){return t(r,e,`circle`)}});export{i as default};

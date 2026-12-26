@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,o as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cloud-chase`,kind:`loader`,name:`Drizzle orbit`,line:`Dots circle a moving cloud.`,paper:`#b9e8ff`,sample:`<div></div>`,params:t(`#5894ff`,`#ffe139`),setup(r){return n(r,e,`orbit`)}});export{i as default};

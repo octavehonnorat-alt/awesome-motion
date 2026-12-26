@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,v as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sprout-badge`,kind:`button`,name:`Seedling tag`,line:`Press the tag to set the plant in motion.`,paper:`#e2f0be`,sample:`<button type="button">Grow one</button>`,params:t(`#49c971`,`#dcf047`),setup(r){return e(r,n,`tag`)}});export{i as default};

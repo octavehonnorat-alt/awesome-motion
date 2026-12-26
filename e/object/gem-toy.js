@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as a,w as m}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var r=t({id:"gem-toy",kind:"object",name:"Crystal jumps",line:"Light skips across shifting facets. Click and the diamond jumps.",paper:"#ffdee4",sample:'<button type="button" aria-label="Animate the diamond"></button>',params:e("#96aaff","#ff91ca"),setup(i){return a(i,m,"jump")}});export{r as default};

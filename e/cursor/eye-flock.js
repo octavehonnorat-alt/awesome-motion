@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as i,g as r,y as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"eye-flock",kind:"cursor",name:"Blink chain",line:"Move the pointer to lead a chain of eye prints.",paper:"#f8aac9",sample:"<div></div>",params:i("#6c69ff","#ffb426"),setup(o){return r(o,a,"chain")}});export{p as default};

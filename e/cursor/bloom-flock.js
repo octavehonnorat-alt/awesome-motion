@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as e,a as r,g as m}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as o}from"../kit/53RWP2MC.js";var l=o({id:"bloom-flock",kind:"cursor",name:"Dahlia mirrors",line:"Four copies of the blossom mirror your movements.",paper:"#f9c4df",sample:"<div></div>",params:r("#ff66b7","#ffbd43"),setup(i){return m(i,e,"mirror")}});export{l as default};

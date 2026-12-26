@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as o,a as t,c as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"ghost-chase",kind:"loader",name:"Phantom duet",line:"Two prints of a ghost pull each other along a dotted path.",paper:"#b99cff",sample:"<div></div>",params:t("#fffefa","#ff87bc"),setup(r){return a(r,o,"pair")}});export{m as default};

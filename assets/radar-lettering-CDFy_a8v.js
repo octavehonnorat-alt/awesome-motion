@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,m as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-lettering`,kind:`type`,name:`Sonar fan type`,line:`A radar rides above the letters as they fan.`,paper:`#a9e3ce`,sample:`<h2>Echo</h2>`,params:n(`#66f4ae`,`#ffff54`),setup(r){return t(r,e,`fan`)}});export{i as default};

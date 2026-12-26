@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as i,t as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"koi-dial",kind:"slider",name:"Koi wave",line:"Drag the fish along the wave, or use the arrow keys.",paper:"#89e2e4",sample:'<div><input type="range" value="44" aria-label="Koi level"></div>',params:a("#ff6935","#ffeab2"),setup(o){return i(o,r,"wave")}});export{m as default};

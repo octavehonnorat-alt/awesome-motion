@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as e,n}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-chase`,kind:`loader`,name:`Voltage orbit`,line:`Dots circle a moving bolt.`,paper:`#bdb6fa`,sample:`<div></div>`,params:t(`#ffdc27`,`#ffffff`),setup(r){return e(r,n,`orbit`)}});export{i as default};

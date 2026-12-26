@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,i as a,x as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"radar-poster",kind:"card",name:"Sonar snapshot",line:"Tilt the snapshot to bring the radar to life.",paper:"#a9e3ce",sample:'<button type="button">Sonar No. 13</button>',params:r("#66f4ae","#ffff54"),setup(e){return a(e,o,"polaroid")}});export{f as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,j as t,w as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"gem-curtain",kind:"reveal",name:"Crystal iris",line:"The diamond leads an iris reveal. Click to replay.",paper:"#ffdee4",sample:'<button type="button">Polish \u21BB</button>',params:r("#96aaff","#ff91ca"),setup(i){return t(i,a,"circle")}});export{l as default};

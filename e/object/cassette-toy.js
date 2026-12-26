@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as a,z as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"cassette-toy",kind:"object",name:"Mixtape swings",line:"Two spools turn under a bouncing meter. Click and the tape swings.",paper:"#cfc4ff",sample:'<button type="button" aria-label="Animate the tape"></button>',params:e("#fa80bd","#fce654"),setup(o){return a(o,n,"swing")}});export{s as default};

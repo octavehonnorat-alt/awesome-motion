@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,v as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sprout-flock`,kind:`cursor`,name:`Seedling mirrors`,line:`Four copies of the plant mirror your movements.`,paper:`#e2f0be`,sample:`<div></div>`,params:t(`#49c971`,`#dcf047`),setup(r){return n(r,e,`mirror`)}});export{i as default};

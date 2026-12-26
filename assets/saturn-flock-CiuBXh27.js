@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,_ as e}from"./prints-bl4IFNdQ.js";var i=r({id:`saturn-flock`,kind:`cursor`,name:`Saturn fan`,line:`Move the pointer to lead a fan of planet prints.`,paper:`#bce8ff`,sample:`<div></div>`,params:t(`#799aff`,`#ffc957`),setup(r){return n(r,e,`fan`)}});export{i as default};

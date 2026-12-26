@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as m,r as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var u=t({id:"summit-badge",kind:"button",name:"Alpine key",line:"Press the key to set the mountain in motion.",paper:"#d4e5ff",sample:'<button type="button">Hike up</button>',params:e("#6186f7","#ff8021"),setup(o){return m(o,n,"key")}});export{u as default};

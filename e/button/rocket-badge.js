@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as r,a as e,d as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"rocket-badge",kind:"button",name:"Liftoff tag",line:"Press the tag to set the rocket in motion.",paper:"#b6c4ff",sample:'<button type="button">Launch</button>',params:e("#ff543b","#86d6ff"),setup(a){return o(a,r,"tag")}});export{p as default};

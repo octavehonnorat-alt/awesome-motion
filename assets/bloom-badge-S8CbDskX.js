@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as n,t,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-badge`,kind:`button`,name:`Dahlia pin`,line:`Press the pin to set the blossom in motion.`,paper:`#f9c4df`,sample:`<button type="button">Bloom</button>`,params:n(`#ff66b7`,`#ffbd43`),setup(r){return e(r,t,`pin`)}});export{i as default};

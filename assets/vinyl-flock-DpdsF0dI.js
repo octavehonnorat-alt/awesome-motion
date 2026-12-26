@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,b as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-flock`,kind:`cursor`,name:`Vinyl chain`,line:`Move the pointer to lead a chain of record prints.`,paper:`#ffcaa9`,sample:`<div></div>`,params:t(`#ff6838`,`#ffe557`),setup(r){return n(r,e,`chain`)}});export{i as default};

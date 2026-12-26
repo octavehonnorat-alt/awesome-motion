@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{C as o,a as r,e as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"cherry-latch",kind:"toggle",name:"Cherry roll",line:"The knob rolls to the other side as the cherry changes sides.",paper:"#ffd2e6",sample:'<button type="button" aria-label="Enable Cherry"></button>',params:r("#ff4860","#7acf5c"),setup(a){return t(a,o,"roll")}});export{p as default};

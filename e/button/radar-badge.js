@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,d as e,x as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"radar-badge",kind:"button",name:"Sonar tag",line:"Press the tag to set the radar in motion.",paper:"#a9e3ce",sample:'<button type="button">Scan now</button>',params:a("#66f4ae","#ffff54"),setup(o){return e(o,r,"tag")}});export{f as default};

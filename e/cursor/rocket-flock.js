@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as t,a as e,g as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as o}from"../kit/53RWP2MC.js";var l=o({id:"rocket-flock",kind:"cursor",name:"Liftoff halo",line:"Move the pointer to lead a halo of rocket prints.",paper:"#b6c4ff",sample:"<div></div>",params:e("#ff543b","#86d6ff"),setup(f){return r(f,t,"halo")}});export{l as default};

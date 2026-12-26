@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,c as t,v as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"bolt-chase",kind:"loader",name:"Voltage orbit",line:"Dots circle a moving bolt.",paper:"#bdb6fa",sample:"<div></div>",params:o("#ffdc27","#ffffff"),setup(a){return t(a,r,"orbit")}});export{l as default};

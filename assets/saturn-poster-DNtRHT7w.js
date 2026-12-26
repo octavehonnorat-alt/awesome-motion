@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,_ as n,k as e}from"./prints-bl4IFNdQ.js";var i=r({id:`saturn-poster`,kind:`card`,name:`Saturn pass`,line:`Tilt the pass to bring the planet to life.`,paper:`#bce8ff`,sample:`<button type="button">Saturn No. 02</button>`,params:t(`#799aff`,`#ffc957`),setup(r){return e(r,n,`pass`)}});export{i as default};

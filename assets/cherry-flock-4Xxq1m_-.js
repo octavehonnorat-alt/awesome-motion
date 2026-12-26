@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,a as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cherry-flock`,kind:`cursor`,name:`Cherry swarm`,line:`Move the pointer to lead a swarm of cherry prints.`,paper:`#ffd2e6`,sample:`<div></div>`,params:t(`#ff4860`,`#7acf5c`),setup(r){return n(r,e,`swarm`)}});export{i as default};

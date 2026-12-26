@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,l as e}from"./prints-bl4IFNdQ.js";var i=r({id:`gem-lettering`,kind:`type`,name:`Crystal stretch type`,line:`A diamond rides above the letters as they stretch.`,paper:`#ffdee4`,sample:`<h2>Shine</h2>`,params:n(`#96aaff`,`#ff91ca`),setup(r){return t(r,e,`stretch`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,l as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"daisy-lettering",kind:"type",name:"Daisy float type",line:"A flower rides above the letters as they float.",paper:"#d6ccff",sample:"<h2>Hello</h2>",params:t("#ff632d","#ffe657"),setup(f){return r(f,a,"float")}});export{p as default};

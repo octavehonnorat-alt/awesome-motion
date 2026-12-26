@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,v as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"bolt-lettering",kind:"type",name:"Voltage slant type",line:"A bolt rides above the letters as they slant.",paper:"#bdb6fa",sample:"<h2>Zap!</h2>",params:t("#ffdc27","#ffffff"),setup(f){return r(f,a,"bend")}});export{n as default};

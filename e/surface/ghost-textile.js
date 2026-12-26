@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as r,a as e,h as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"ghost-textile",kind:"surface",name:"Phantom compass",line:"Each ghost turns to face your pointer.",paper:"#b99cff",sample:"<div></div>",params:e("#fffefa","#ff87bc"),setup(f){return o(f,r,"tilt")}});export{p as default};

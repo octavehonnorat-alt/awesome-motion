@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,i as e,t as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"koi-poster",kind:"card",name:"Koi postcard",line:"Tilt the postcard to bring the fish to life.",paper:"#89e2e4",sample:'<button type="button">Koi No. 09</button>',params:o("#ff6935","#ffeab2"),setup(p){return e(p,r,"postage")}});export{m as default};

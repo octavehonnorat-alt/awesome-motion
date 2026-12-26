@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as i,b as e,t as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var n=t({id:"koi-toy",kind:"object",name:"Koi flips",line:"A fish flicks its tail and blows a bubble. Click and the fish flips.",paper:"#89e2e4",sample:'<button type="button" aria-label="Animate the fish"></button>',params:i("#ff6935","#ffeab2"),setup(a){return e(a,o,"flip")}});export{n as default};

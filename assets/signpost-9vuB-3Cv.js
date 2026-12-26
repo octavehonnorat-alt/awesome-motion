@@ -1,0 +1,16 @@
+var e=`import { at, clamp, color, disc, element, oval, pill, poly, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'signpost', kind: 'menu', name: 'Signpost', line: 'Boards nailed to a post by somebody in a hurry. Point at one and it swings round.', paper: '#8fd0ff',
+  sample: '<nav><a href="#top">Beach</a><a href="#top">Village</a><a href="#top">Lighthouse</a><a href="#top">Ice cream</a></nav>',
+  params: { wood: color('#c98a4b', 'Boards'), post: color('#7c4f27', 'Post'), paint: color('#fffaf0', 'Lettering') },
+  setup(s) {
+    s.css('&{width:280px;height:292px;perspective:700px}& a{position:absolute;left:50%;height:42px;box-sizing:border-box;padding:0 30px 0 22px;display:flex;align-items:center;white-space:nowrap;text-decoration:none;color:var(--paint);font-weight:800;font-size:18px;text-shadow:0 1.6px 0 #0005;background:linear-gradient(#ffffff40 0 3px,#fff0 3px 38px,#0003 38px),repeating-linear-gradient(2deg,#0000 0 7px,#00000016 7px 8.4px),var(--wood);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%);transform-origin:22px 50%;margin-left:-22px;will-change:transform}& a.ts-left{left:auto;right:50%;margin:0 -22px 0 0;padding:0 22px 0 30px;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 50%);transform-origin:calc(100% - 22px) 50%}& a::after{content:"";position:absolute;left:18px;top:17px;width:8px;height:8px;border-radius:50%;background:#dfe3ea;box-shadow:inset -1px -1px 0 #7f8797;opacity:.0}& a:focus-visible{background-color:#c3202f}');
+    const A = [...s.el.querySelectorAll('a')], n = A.length, p = s.pen({ under: true, box: [300, 312], pad: 10 }), K = A.map(() => s.spring(0, 90, 5)), tilt = A.map(() => (s.rnd() - 0.5) * 9), bird = s.spring(0, 260, 10); let look = 1; A.forEach((a, i) => { a.style.top = \`\${36 + (i * 190) / Math.max(n, 1)}px\`; if (i % 2) s.attr('class', \`\${a.className} ts-left\`.trim(), a); const go = () => { look = i % 2 ? -1 : 1; s.to(K[i], 0, 7); s.to(bird, 0, 34); }; s.on('pointerenter', go, a); s.on('pointerdown', go, a); s.on('focus', () => { if (a.matches(':focus-visible')) go(); }, a); });
+    s.loop((_, t) => {
+      A.forEach((a, i) => { const q = i % 2 ? -1 : 1; a.style.transform = \`rotateY(\${(clamp(K[i].x, -1.4, 1.4) * 38 * q).toFixed(2)}deg) rotate(\${(tilt[i] + K[i].x * 3 * q).toFixed(2)}deg)\`; }); const c = p.wipe(); oval(c, 0, 142, 62, 9, '#4f9a5a'); for (let i = 0; i < 9; i++) wire(c, '#2f8f5b', 3, -44 + i * 11, 142, -46 + i * 11 + Math.sin(t * 1.4 + i) * 2, 128 - (i % 3) * 5); const P = s.p.post; pill(c, 0, 20, 21, 246, 5, tint(P, -0.25)); pill(c, -2.6, 20, 14, 244, 4, P); for (let i = 0; i < 5; i++) wire(c, tint(P, -0.2), 1.4, -5 + (i % 3) * 3, -90 + i * 48, -4 + (i % 2) * 4, -66 + i * 48); poly(c, tint(P, -0.35), -11, -102, 0, -112, 11, -102);
+      at(c, 0, -118 - Math.abs(bird.x), 0, () => { c.scale(look, 1); for (const q of [-3, 3]) wire(c, '#e07a1f', 2, q, 2, q, 7); poly(c, '#9fb0c8', -14, -4, -29, 1, -26, -7); oval(c, 0, -6, 15, 11, '#fff'); oval(c, -4, -7, 10, 6, '#c4cfdf', 0.2 + bird.x * 0.05); disc(c, 9, -15, 8, '#fff'); poly(c, '#ff8f3c', 15, -17, 25, -14, 15, -11); disc(c, 11, -17, 1.7, '#17131f'); }); return s.over && !s.calm;
+    });
+  },
+});
+`;export{e as default};

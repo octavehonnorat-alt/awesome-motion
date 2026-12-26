@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,i}from"./prints-bl4IFNdQ.js";var e=r({id:`cassette-curtain`,kind:`reveal`,name:`Mixtape fold`,line:`The tape leads a fold reveal. Click to replay.`,paper:`#cfc4ff`,sample:`<button type="button">Rewind ↻</button>`,params:n(`#fa80bd`,`#fce654`),setup(r){return t(r,i,`fold`)}});export{e as default};

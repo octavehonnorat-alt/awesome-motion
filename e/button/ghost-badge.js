@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as m,a as o,d as e}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"ghost-badge",kind:"button",name:"Phantom stamp",line:"Press the stamp to set the ghost in motion.",paper:"#b99cff",sample:'<button type="button">Boo!</button>',params:o("#fffefa","#ff87bc"),setup(a){return e(a,m,"stamp")}});export{f as default};

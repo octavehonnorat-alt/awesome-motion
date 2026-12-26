@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,w as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"gem-lettering",kind:"type",name:"Crystal stretch type",line:"A diamond rides above the letters as they stretch.",paper:"#ffdee4",sample:"<h2>Shine</h2>",params:t("#96aaff","#ff91ca"),setup(m){return r(m,a,"stretch")}});export{f as default};

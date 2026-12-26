@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,i as a,q as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"sail-poster",kind:"card",name:"Regatta deck",line:"Tilt the deck to bring the boat to life.",paper:"#b0eaff",sample:'<button type="button">Regatta No. 06</button>',params:e("#3182ff","#ff6038"),setup(r){return a(r,o,"deck")}});export{m as default};

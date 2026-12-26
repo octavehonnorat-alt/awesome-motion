@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,d as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-chase`,kind:`loader`,name:`Koi echoes`,line:`Two smaller copies chase the fish.`,paper:`#89e2e4`,sample:`<div></div>`,params:t(`#ff6935`,`#ffeab2`),setup(r){return n(r,e,`echo`)}});export{i as default};

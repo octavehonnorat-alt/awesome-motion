@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,j as e,x as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var p=a({id:"radar-curtain",kind:"reveal",name:"Sonar blinds",line:"The radar leads a blinds reveal. Click to replay.",paper:"#a9e3ce",sample:'<button type="button">Scan now \u21BB</button>',params:r("#66f4ae","#ffff54"),setup(n){return e(n,t,"blinds")}});export{p as default};

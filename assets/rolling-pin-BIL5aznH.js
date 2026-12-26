@@ -1,0 +1,17 @@
+var e=`import { TAU, arc, at, clamp, color, disc, element, oval, pill, ranged, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'rolling-pin', kind: 'slider', name: 'Rolling pin', line: 'What is behind the pin is flat. What is left in front is the rest of the dough, to the gram.', paper: '#c3202f', wide: true,
+  sample: '<div><input type="range" aria-label="Rolled out" value="45"></div>',
+  params: { dough: color('#ffe2b0', 'Dough'), wood: color('#c98a4b', 'Pin'), board: color('#7c3f1d', 'Board') },
+  setup(s) {
+    const p = s.picture(360, 170), x = s.spring(0, 120, 16), r = ranged(s, p, (X) => (X + 116) / 232, (u) => s.to(x, u)); x.x = x.target; const F = Array.from({ length: 34 }, () => [s.rnd() * 320 - 160, s.rnd() * 13, 0.6 + s.rnd() * 1.6]); const D: { x: number; y: number; u: number; v: number; t: number }[] = []; let last = 0;
+    s.loop((dt, t) => {
+      const c = p.wipe(), u = clamp(x.x, 0, 1), base = 44, thin = 8, X = -116 + u * 232, L = -150, lump = Math.max(0, (1 - u) * 2300 + 60), h = Math.min(52, Math.sqrt(lump * 1.35)), w = (lump * 1.36) / h, G = s.p.dough, sp = Math.abs(x.v); pill(c, 0, base + 15, 344, 30, 7, tint(s.p.board, -0.25)); pill(c, 0, base + 11, 344, 24, 7, s.p.board); for (const q of [4, 13]) wire(c, tint(s.p.board, 0.12), 1.4, -160, base + q, 150, base + q + 1); for (const [a, b, z] of F) disc(c, a, base + b, z, '#fff3dfb0');
+      if (sp > 0.25 && Math.abs(X - last) > 7) { last = X; for (let i = 0; i < 3; i++) D.push({ x: X, y: base - 6, u: (s.rnd() - 0.5) * 70, v: -30 - s.rnd() * 60, t: 0 }); } const path = (o: number) => { c.beginPath(); c.moveTo(L + 5, base + o); c.quadraticCurveTo(L - 3, base + o, L, base - thin * 0.55 + o); c.quadraticCurveTo(L + 3, base - thin + o, L + 12, base - thin + o); c.lineTo(X, base - thin + o); c.bezierCurveTo(X + 11, base - thin + o, X + 10, base - h - 3 + o, X + 15 + w * 0.4, base - h + o); c.bezierCurveTo(X + 13 + w * 1.02, base - h + o, X + 15 + w * 1.05, base + o, X + 8 + w * 0.9, base + o); c.closePath(); }; path(0); c.fillStyle = tint(G, -0.16); c.fill(); c.save(); c.clip(); path(-3.4); c.fillStyle = G; c.fill(); oval(c, X + 14 + w * 0.32, base - h + 9, w * 0.18, 4.6, '#ffffffa0', -0.2); c.restore(); if (w > 26) { disc(c, X + 15 + w * 0.52, base - h * 0.55, 2.2, '#5b1018'); disc(c, X + 15 + w * 0.72, base - h * 0.55, 2.2, '#5b1018'); arc(c, X + 15 + w * 0.62, base - h * 0.46, 4, sp > 0.3 ? Math.PI + 0.3 : 0.3, sp > 0.3 ? TAU - 0.3 : 2.84, '#5b1018', 2); }
+      const R = 27, cy = base - thin - R, a = X / R; oval(c, X, base - thin + 1, 14, 3, '#5b101840'); disc(c, X, cy, R, tint(s.p.wood, -0.3)); disc(c, X - 1.4, cy - 1.6, R - 2.4, s.p.wood); at(c, X, cy, a, () => { for (const q of [9, 15, 20.5]) { c.strokeStyle = tint(s.p.wood, -0.2); c.lineWidth = 1.5; c.beginPath(); c.ellipse(1, 0.6, q, q * 0.93, 0.4, 0, TAU); c.stroke(); } wire(c, tint(s.p.wood, -0.28), 1.6, 10, 2, 23, 5); }); disc(c, X, cy, 11, tint(s.p.wood, -0.45)); disc(c, X, cy, 9.4, '#25408f'); at(c, X, cy, a, () => { wire(c, '#ffffff70', 2, -4, 0, 4, 0); wire(c, '#ffffff70', 2, 0, -4, 0, 4); }); oval(c, X - 11, cy - 15, 7, 3.4, '#ffffff70', -0.6); for (let i = D.length; i--;) { const q = D[i]; q.t += dt; if (q.t > 0.7) { D.splice(i, 1); continue; } q.v += 120 * dt; q.x += q.u * dt; q.y += q.v * dt; disc(c, q.x, q.y, 1.4 + q.t * 5, \`rgba(255,243,223,\${0.6 * (1 - q.t / 0.7)})\`); } return D.length > 0 && t > 0;
+    });
+    return r.api;
+  },
+});
+`;export{e as default};

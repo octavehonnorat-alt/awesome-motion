@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as f,a as t,g as e}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as o}from"../kit/53RWP2MC.js";var p=o({id:"ghost-flock",kind:"cursor",name:"Phantom chain",line:"Move the pointer to lead a chain of ghost prints.",paper:"#b99cff",sample:"<div></div>",params:t("#fffefa","#ff87bc"),setup(r){return e(r,f,"chain")}});export{p as default};

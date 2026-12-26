@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as i,h as r,o as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"vinyl-textile",kind:"surface",name:"Vinyl weave",line:"Move through undulating columns of record prints.",paper:"#ffcaa9",sample:"<div></div>",params:i("#ff6838","#ffe557"),setup(a){return r(a,t,"weave")}});export{l as default};

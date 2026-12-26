@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,m as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-flock`,kind:`cursor`,name:`Sonar swarm`,line:`Move the pointer to lead a swarm of radar prints.`,paper:`#a9e3ce`,sample:`<div></div>`,params:t(`#66f4ae`,`#ffff54`),setup(r){return n(r,e,`swarm`)}});export{i as default};

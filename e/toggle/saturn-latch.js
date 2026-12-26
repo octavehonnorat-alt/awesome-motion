@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,e as a,m as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"saturn-latch",kind:"toggle",name:"Saturn roll",line:"The knob rolls to the other side as the planet changes sides.",paper:"#bce8ff",sample:'<button type="button" aria-label="Enable Saturn"></button>',params:e("#799aff","#ffc957"),setup(l){return a(l,r,"roll")}});export{s as default};

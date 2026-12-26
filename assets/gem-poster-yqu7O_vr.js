@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,l as e}from"./prints-bl4IFNdQ.js";var i=r({id:`gem-poster`,kind:`card`,name:`Crystal deck`,line:`Tilt the deck to bring the diamond to life.`,paper:`#ffdee4`,sample:`<button type="button">Crystal No. 12</button>`,params:t(`#96aaff`,`#ff91ca`),setup(r){return n(r,e,`deck`)}});export{i as default};

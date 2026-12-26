@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,c as t,z as s}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"cassette-chase",kind:"loader",name:"Mixtape echoes",line:"Two smaller copies chase the tape.",paper:"#cfc4ff",sample:"<div></div>",params:a("#fa80bd","#fce654"),setup(p){return t(p,s,"echo")}});export{i as default};

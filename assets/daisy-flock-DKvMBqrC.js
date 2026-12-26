@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,s as e}from"./prints-bl4IFNdQ.js";var i=r({id:`daisy-flock`,kind:`cursor`,name:`Daisy halo`,line:`Move the pointer to lead a halo of flower prints.`,paper:`#d6ccff`,sample:`<div></div>`,params:t(`#ff632d`,`#ffe657`),setup(r){return n(r,e,`halo`)}});export{i as default};

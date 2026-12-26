@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,d as n,w as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-dial`,kind:`slider`,name:`Koi wave`,line:`Drag the fish along the wave, or use the arrow keys.`,paper:`#89e2e4`,sample:`<div><input type="range" value="44" aria-label="Koi level"></div>`,params:t(`#ff6935`,`#ffeab2`),setup(r){return e(r,n,`wave`)}});export{i as default};

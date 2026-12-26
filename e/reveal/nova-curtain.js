@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,j as r,n as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var f=a({id:"nova-curtain",kind:"reveal",name:"Novan iris",line:"The star leads an iris reveal. Click to replay.",paper:"#ffb2ca",sample:'<button type="button">Spark it \u21BB</button>',params:e("#e9ff59","#ff916a"),setup(i){return r(i,t,"circle")}});export{f as default};

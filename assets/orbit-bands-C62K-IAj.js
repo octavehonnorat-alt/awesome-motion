@@ -1,0 +1,1 @@
+import{n,r as t}from"./turntable-CQ0QyW1J.js";var e=t(`orbit-bands`,`Orbit bands`,`#ece0d6`,`#eab970`,[.75,.28,-.38],.93,t=>{for(let e of[-1,1])t.group([e*.192,0,0],[e*.48,e*.41,0],()=>{t.ring(0,0,0,.67,.092,e===1?n:-1,1),t.ring(0,0,.129,.678,.034,-1,1)})});export{e as default};

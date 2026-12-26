@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,d as n,k as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-poster`,kind:`card`,name:`Koi postcard`,line:`Tilt the postcard to bring the fish to life.`,paper:`#89e2e4`,sample:`<button type="button">Koi No. 09</button>`,params:t(`#ff6935`,`#ffeab2`),setup(r){return e(r,n,`postage`)}});export{i as default};

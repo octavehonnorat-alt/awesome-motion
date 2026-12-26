@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,_ as e}from"./prints-bl4IFNdQ.js";var i=r({id:`saturn-lettering`,kind:`type`,name:`Saturn wave type`,line:`A planet rides above the letters as they wave.`,paper:`#bce8ff`,sample:`<h2>Orbit</h2>`,params:n(`#799aff`,`#ffc957`),setup(r){return t(r,e,`wave`)}});export{i as default};

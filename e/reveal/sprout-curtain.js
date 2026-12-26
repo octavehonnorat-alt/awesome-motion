@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,j as t,u as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"sprout-curtain",kind:"reveal",name:"Seedling iris",line:"The plant leads an iris reveal. Click to replay.",paper:"#e2f0be",sample:'<button type="button">Grow one \u21BB</button>',params:r("#49c971","#dcf047"),setup(a){return t(a,i,"circle")}});export{l as default};

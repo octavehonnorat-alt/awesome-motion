@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,b as n,k as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-poster`,kind:`card`,name:`Vinyl sleeve`,line:`Tilt the sleeve to bring the record to life.`,paper:`#ffcaa9`,sample:`<button type="button">Vinyl No. 04</button>`,params:t(`#ff6838`,`#ffe557`),setup(r){return e(r,n,`cover`)}});export{i as default};

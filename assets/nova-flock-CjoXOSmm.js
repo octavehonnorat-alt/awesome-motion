@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,f as e}from"./prints-bl4IFNdQ.js";var i=r({id:`nova-flock`,kind:`cursor`,name:`Nova swarm`,line:`Move the pointer to lead a swarm of star prints.`,paper:`#ffb2ca`,sample:`<div></div>`,params:t(`#e9ff59`,`#ff916a`),setup(r){return n(r,e,`swarm`)}});export{i as default};

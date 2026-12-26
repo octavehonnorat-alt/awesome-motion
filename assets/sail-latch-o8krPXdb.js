@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{E as t,O as n,g as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sail-latch`,kind:`toggle`,name:`Regatta step`,line:`The knob eases into place as the boat changes sides.`,paper:`#b0eaff`,sample:`<button type="button" aria-label="Enable Regatta"></button>`,params:n(`#3182ff`,`#ff6038`),setup(r){return t(r,e,`step`)}});export{i as default};

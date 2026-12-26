@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,o as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cloud-curtain`,kind:`reveal`,name:`Drizzle fold`,line:`The cloud leads a fold reveal. Click to replay.`,paper:`#b9e8ff`,sample:`<button type="button">Forecast ↻</button>`,params:n(`#5894ff`,`#ffe139`),setup(r){return t(r,e,`fold`)}});export{i as default};

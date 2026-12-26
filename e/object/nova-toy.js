@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as a,n as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"nova-toy",kind:"object",name:"Nova stretches",line:"A star stretches its points. Click and the star stretches.",paper:"#ffb2ca",sample:'<button type="button" aria-label="Animate the star"></button>',params:e("#e9ff59","#ff916a"),setup(o){return a(o,r,"stretch")}});export{p as default};

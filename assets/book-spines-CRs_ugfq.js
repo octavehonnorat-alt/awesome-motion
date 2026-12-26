@@ -1,0 +1,14 @@
+var e=`import { color, element } from 'tachyscope';
+
+export default element({
+  id: 'book-spines', kind: 'menu', name: 'Book spines', line: 'Links standing on a shelf. The one you want slides up, and its neighbours lean into the gap.', paper: '#0b6b62', wide: true,
+  sample: '<nav><a href="#top" aria-current="page">Novels</a><a href="#top">Poems</a><a href="#top">Cookery</a><a href="#top">Travel</a><a href="#top">Letters</a><a href="#top">Crime</a></nav>',
+  params: { one: color('#c3202f', 'First cover'), two: color('#25408f', 'Second cover'), three: color('#f5cf4a', 'Third cover'), shelf: color('#8d5a2b', 'Shelf') },
+  setup(s) {
+    s.css('&{display:flex;align-items:flex-end;height:236px;padding:0 26px 22px;box-sizing:border-box}&::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;border-radius:4px;background:linear-gradient(#ffffff40 0 3px,#fff0 3px 15px,#0005 15px),var(--shelf);box-shadow:0 7px 0 #04433d88}& a{--c:var(--one);position:relative;writing-mode:vertical-rl;box-sizing:border-box;width:52px;height:196px;padding:30px 0 0;display:flex;align-items:center;text-decoration:none;font:400 23px/1 Shrikhand,Georgia,serif;color:#fff3df;background:linear-gradient(90deg,#0004,#fff0 14%,#ffffff38 26%,#fff0 40% 82%,#0004),linear-gradient(#fff0 13px,#ffe2b0 13px 16px,#fff0 16px 20px,#ffe2b0 20px 21.5px,#fff0 21.5px calc(100% - 22px),#ffe2b0 calc(100% - 22px) calc(100% - 19px),#fff0 calc(100% - 19px)),var(--c);border-radius:4px 4px 1px 1px;transform-origin:50% 100%;will-change:transform}& a:nth-of-type(3n+2){--c:var(--two);height:178px;width:46px}& a:nth-of-type(3n){--c:var(--three);height:207px;width:58px;color:#5b1018}& a:focus-visible{outline:4px solid #ffd45c;outline-offset:2px;z-index:2}& a[aria-current]::before{content:"";position:absolute;right:11px;top:-13px;width:12px;height:30px;background:#ffd45c;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transform:rotate(180deg)}');
+    const A = [...s.el.querySelectorAll('a')], K = A.map(() => s.spring(0, 210, 15)), L = A.map(() => s.spring(0, 120, 9)); let on = -1; const set = (i: number) => { if (i === on) return; on = i; A.forEach((_, j) => { s.to(K[j], j === i ? 1 : 0); s.to(L[j], i < 0 || j === i ? 0 : j === i - 1 ? 1 : j === i + 1 ? -1 : j < i ? 0.35 : -0.35); }); };
+    A.forEach((a, i) => { s.on('pointerenter', () => set(i), a); s.on('focus', () => { if (a.matches(':focus-visible')) set(i); }, a); s.on('blur', () => set(-1), a); s.on('pointerdown', () => s.to(K[i], 0.72), a); s.on('pointerup', () => s.to(K[i], 1), a); }); s.on('pointerleave', () => set(-1));
+    s.loop(() => { A.forEach((a, i) => { a.style.transform = \`translateY(\${(-26 * K[i].x).toFixed(2)}px) rotate(\${(L[i].x * 5 - K[i].x * 2).toFixed(2)}deg) scale(\${(1 + K[i].x * 0.035).toFixed(3)})\`; }); });
+  },
+});
+`;export{e as default};

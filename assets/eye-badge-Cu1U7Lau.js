@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,c as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`eye-badge`,kind:`button`,name:`Blink bubble`,line:`Press the bubble to set the eye in motion.`,paper:`#f8aac9`,sample:`<button type="button">Peek in</button>`,params:t(`#6c69ff`,`#ffb426`),setup(r){return e(r,n,`bubble`)}});export{i as default};

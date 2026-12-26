@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as r,s as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var l=t({id:"butterfly-toy",kind:"object",name:"Monarch stretches",line:"Two pairs of wings fold together. Click and the butterfly stretches.",paper:"#b4efce",sample:'<button type="button" aria-label="Animate the butterfly"></button>',params:e("#ff8a24","#ffcded"),setup(a){return r(a,o,"stretch")}});export{l as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,h as a,w as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"gem-textile",kind:"surface",name:"Crystal weave",line:"Move through undulating columns of diamond prints.",paper:"#ffdee4",sample:"<div></div>",params:t("#96aaff","#ff91ca"),setup(i){return a(i,r,"weave")}});export{n as default};

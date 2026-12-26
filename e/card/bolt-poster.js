@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,i as o,v as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var i=t({id:"bolt-poster",kind:"card",name:"Voltage sleeve",line:"Tilt the sleeve to bring the bolt to life.",paper:"#bdb6fa",sample:'<button type="button">Voltage No. 11</button>',params:e("#ffdc27","#ffffff"),setup(f){return o(f,r,"cover")}});export{i as default};

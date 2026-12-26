@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,h as a,x as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var m=r({id:"radar-textile",kind:"surface",name:"Sonar scatter",line:"Stir a loose pattern of radar prints.",paper:"#a9e3ce",sample:"<div></div>",params:e("#66f4ae","#ffff54"),setup(i){return a(i,t,"scatter")}});export{m as default};

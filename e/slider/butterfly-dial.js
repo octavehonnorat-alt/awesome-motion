@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,f as a,s as l}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var o=e({id:"butterfly-dial",kind:"slider",name:"Monarch valley",line:"Drag the butterfly along the valley, or use the arrow keys.",paper:"#b4efce",sample:'<div><input type="range" value="44" aria-label="Monarch level"></div>',params:r("#ff8a24","#ffcded"),setup(t){return a(t,l,"dip")}});export{o as default};

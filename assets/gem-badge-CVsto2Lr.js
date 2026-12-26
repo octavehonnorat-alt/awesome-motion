@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,l as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`gem-badge`,kind:`button`,name:`Crystal pin`,line:`Press the pin to set the diamond in motion.`,paper:`#ffdee4`,sample:`<button type="button">Polish</button>`,params:t(`#96aaff`,`#ff91ca`),setup(r){return e(r,n,`pin`)}});export{i as default};

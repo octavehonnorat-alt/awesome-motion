@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,o as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cloud-lettering`,kind:`type`,name:`Drizzle fan type`,line:`A cloud rides above the letters as they fan.`,paper:`#b9e8ff`,sample:`<h2>Rain</h2>`,params:n(`#5894ff`,`#ffe139`),setup(r){return t(r,e,`fan`)}});export{i as default};

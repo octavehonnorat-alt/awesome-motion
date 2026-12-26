@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,e as i}from"../kit/Y3PS2HWE.js";import"../kit/53RWP2MC.js";var s=i("liquid-knot","Liquid knot","#232332","#a892ff",[.36,-.46,.34],.865,r=>{r.tube(u=>{let t=a*u,o=.624+.238*Math.cos(3*t);return[o*Math.cos(2*t),o*Math.sin(2*t),.323*Math.sin(3*t)]},.196,-1,.98,220)});export{s as default};

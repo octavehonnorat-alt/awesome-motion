@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as e,k as n,t}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-poster`,kind:`card`,name:`Dahlia pass`,line:`Tilt the pass to bring the blossom to life.`,paper:`#f9c4df`,sample:`<button type="button">Dahlia No. 20</button>`,params:e(`#ff66b7`,`#ffbd43`),setup(r){return n(r,t,`pass`)}});export{i as default};

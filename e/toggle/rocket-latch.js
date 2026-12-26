@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as f,a as t,e as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var b=e({id:"rocket-latch",kind:"toggle",name:"Liftoff bounce",line:"The knob bounces twice as the rocket changes sides.",paper:"#b6c4ff",sample:'<button type="button" aria-label="Enable Liftoff"></button>',params:t("#ff543b","#86d6ff"),setup(a){return o(a,f,"bounce")}});export{b as default};

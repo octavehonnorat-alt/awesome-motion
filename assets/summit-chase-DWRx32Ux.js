@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,y as e}from"./prints-bl4IFNdQ.js";var i=r({id:`summit-chase`,kind:`loader`,name:`Alpine duet`,line:`Two prints of a mountain pull each other along a dotted path.`,paper:`#d4e5ff`,sample:`<div></div>`,params:t(`#6186f7`,`#ff8021`),setup(r){return n(r,e,`pair`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,g as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sail-lettering`,kind:`type`,name:`Regatta wave type`,line:`A boat rides above the letters as they wave.`,paper:`#b0eaff`,sample:`<h2>Tide</h2>`,params:n(`#3182ff`,`#ff6038`),setup(r){return t(r,e,`wave`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,e as a,y as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"eye-latch",kind:"toggle",name:"Blink bounce",line:"The knob bounces twice as the eye changes sides.",paper:"#f8aac9",sample:'<button type="button" aria-label="Enable Blink"></button>',params:t("#6c69ff","#ffb426"),setup(o){return a(o,n,"bounce")}});export{p as default};

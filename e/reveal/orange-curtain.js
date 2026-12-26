@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as r,p as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var o=e({id:"orange-curtain",kind:"reveal",name:"Citrus split",line:"The slice leads a split reveal. Click to replay.",paper:"#fff0a3",sample:'<button type="button">Squeeze \u21BB</button>',params:t("#ff8524","#ffc341"),setup(i){return r(i,a,"split")}});export{o as default};

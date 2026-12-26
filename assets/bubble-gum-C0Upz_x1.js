@@ -1,0 +1,19 @@
+var e=`import { TAU, arc, clamp, color, disc, element, mix, oval, pill, random, range, tint, veil } from 'tachyscope';
+
+export default element({
+  id: 'bubble-gum', kind: 'button', name: 'Bubble gum', line: 'Keep it pressed and it blows a bubble. Keep it pressed too long and you know what happens.', paper: '#8fc9c0',
+  sample: '<button type="button">Blow</button>',
+  params: { gum: color('#ff8fae', 'Gum'), ink: color('#5b1018', 'Label'), breath: range(1.3, 0.5, 4, 'Breath', 'Time before it pops.', 's') },
+  setup(s) {
+    s.css('&{color:var(--ink);font-weight:800;font-size:21px;padding:20px 40px 21px}& .ts-label{display:inline-block;will-change:transform}&:focus-visible{outline:3px solid #5b1018;outline-offset:6px;border-radius:99px}'); const l = s.label(), p = s.pen({ under: true, pad: 74 }), g = s.spring(0, 90, 8), dent = s.spring(0, 380, 11), D: number[][] = []; let held = 0, down = false, mess = 0, shape = random(1);
+    s.press((w) => { if (w === 'down') { down = true; held = 0; s.to(dent, 0, -3); } if (w === 'up' || w === 'out') { if (down) { down = false; s.to(g, 0, 3); } } s.wake(); }); s.on('click', () => { if (g.x < 0.12 && !mess) { s.to(g, 0.34); s.after(190, () => { if (!down) s.to(g, 0); }); } });
+    s.loop((dt, t) => {
+      if (down) { held += dt; s.to(g, Math.min(1, held / s.p.breath)); if (held > s.p.breath + 0.12) { down = false; mess = 1; shape = random(Math.floor(t * 100)); g.x = 0; g.v = 0; s.to(g, 0); s.to(dent, 0, 9); for (let i = 0; i < 18; i++) { const a = (i * TAU) / 18; D.push([Math.cos(a) * 60, Math.sin(a) * 50, Math.cos(a) * (120 + s.rnd() * 160), Math.sin(a) * 160 - 90, 3 + s.rnd() * 6, 0]); } s.fire('pop'); } }
+      const c = p.wipe(), W = s.w / 2, H = s.h / 2, k = clamp(g.x, -0.12, 1.1), C = s.p.gum, R = 74, w = mix(W, R, k) * (1 + dent.x * 0.03), h = mix(H, R, k) * (1 - dent.x * 0.05), shiver = down ? k * Math.sin(t * 46) * 0.9 : 0;
+      if (mess > 0) { mess = Math.max(0, mess - dt * 0.75); const q = Math.min(1, mess * 2.4); c.fillStyle = veil(C, 0.82); c.beginPath(); const n = 26; for (let i = 0; i <= n; i++) { const a = (i * TAU) / n, r = 1 + (i % 2 ? 0.62 : 0.12) * q * (0.6 + shape() * 0.7), x = Math.cos(a) * (W + 4) * r, y = Math.sin(a) * (H + 4) * r + (i % 2 ? (1 - mess) * 20 * Math.max(0, Math.sin(a)) : 0); if (i) c.quadraticCurveTo(Math.cos(a - TAU / n / 2) * W * 0.98, Math.sin(a - TAU / n / 2) * H * 1.04, x, y); else c.moveTo(x, y); } c.fill(); shape = random(7); }
+      pill(c, shiver, 5 - k * 2, w * 2, h * 2, Math.min(w, h), veil(tint(C, -0.35), 1 - k * 0.6)); c.save(); c.globalAlpha = 1 - k * 0.24; pill(c, shiver, -k * 3, w * 2, h * 2, Math.min(w, h), C); c.globalAlpha = 1; c.beginPath(); c.roundRect(shiver - w, -h - k * 3, w * 2, h * 2, Math.min(w, h)); c.clip(); const G = c.createRadialGradient(-w * 0.2, -h * 0.3, h * 0.3, 0, 0, Math.max(w, h) * 1.05); G.addColorStop(0, \`rgba(255,255,255,\${0.3 * k})\`); G.addColorStop(0.8, 'rgba(255,255,255,0)'); G.addColorStop(1, \`rgba(120,10,50,\${0.14 + 0.16 * k})\`); c.fillStyle = G; c.fillRect(-w - 9, -h - 9, w * 2 + 18, h * 2 + 18); c.restore(); if (k > 0.3) { arc(c, shiver, -k * 3, h * 0.8, 3.5, 4.35, veil('#ffffff', 0.85), 6 * k); disc(c, shiver + h * 0.42, h * 0.5, 4 * k, '#ffffff90'); } else pill(c, -W * 0.1, -H * 0.62, W * 1.3, 5, 2.5, '#ffffff70');
+      for (let i = D.length; i--;) { const q = D[i]; q[5] += dt * 1.6; if (q[5] > 1) { D.splice(i, 1); continue; } q[3] += 700 * dt; q[0] += q[2] * dt; q[1] += q[3] * dt; oval(c, q[0], q[1], q[4] * (1 - q[5] * 0.6), q[4] * (1.2 - q[5] * 0.4), C, Math.atan2(q[3], q[2])); } l.style.transform = \`translate(\${shiver.toFixed(1)}px,\${(-k * 3).toFixed(1)}px) scale(\${(1 + k * 0.5).toFixed(3)},\${(1 + k * 0.62).toFixed(3)})\`; return down || mess > 0 || D.length > 0;
+    });
+  },
+});
+`;export{e as default};

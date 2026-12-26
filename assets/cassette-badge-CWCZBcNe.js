@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,i,x as e}from"./prints-bl4IFNdQ.js";var n=r({id:`cassette-badge`,kind:`button`,name:`Mixtape key`,line:`Press the key to set the tape in motion.`,paper:`#cfc4ff`,sample:`<button type="button">Rewind</button>`,params:t(`#fa80bd`,`#fce654`),setup(r){return e(r,i,`key`)}});export{n as default};

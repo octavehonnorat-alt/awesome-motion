@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as a,y as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var o=e({id:"eye-curtain",kind:"reveal",name:"Blink split",line:"The eye leads a split reveal. Click to replay.",paper:"#f8aac9",sample:'<button type="button">Peek in \u21BB</button>',params:t("#6c69ff","#ffb426"),setup(i){return a(i,r,"split")}});export{o as default};

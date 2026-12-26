@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as i,g as o,t as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"koi-flock",kind:"cursor",name:"Koi chain",line:"Move the pointer to lead a chain of fish prints.",paper:"#89e2e4",sample:"<div></div>",params:i("#ff6935","#ffeab2"),setup(a){return o(a,r,"chain")}});export{n as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as f,a as t,h as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"rocket-textile",kind:"surface",name:"Liftoff weave",line:"Move through undulating columns of rocket prints.",paper:"#b6c4ff",sample:"<div></div>",params:t("#ff543b","#86d6ff"),setup(o){return r(o,f,"weave")}});export{p as default};

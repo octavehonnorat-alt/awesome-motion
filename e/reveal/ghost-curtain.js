@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as o,a as e,j as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"ghost-curtain",kind:"reveal",name:"Phantom iris",line:"The ghost leads an iris reveal. Click to replay.",paper:"#b99cff",sample:'<button type="button">Boo! \u21BB</button>',params:e("#fffefa","#ff87bc"),setup(a){return r(a,o,"circle")}});export{p as default};

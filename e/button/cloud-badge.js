@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as b,a as t,d as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"cloud-badge",kind:"button",name:"Drizzle bubble",line:"Press the bubble to set the cloud in motion.",paper:"#b9e8ff",sample:'<button type="button">Forecast</button>',params:t("#5894ff","#ffe139"),setup(r){return o(r,b,"bubble")}});export{m as default};

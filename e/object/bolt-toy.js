@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,b as e,v as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"bolt-toy",kind:"object",name:"Voltage spins",line:"A lightning bolt shakes out sparks. Click and the bolt spins.",paper:"#bdb6fa",sample:'<button type="button" aria-label="Animate the bolt"></button>',params:o("#ffdc27","#ffffff"),setup(n){return e(n,a,"spin")}});export{f as default};

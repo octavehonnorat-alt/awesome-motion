@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,g as n,k as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sail-poster`,kind:`card`,name:`Regatta deck`,line:`Tilt the deck to bring the boat to life.`,paper:`#b0eaff`,sample:`<button type="button">Regatta No. 06</button>`,params:t(`#3182ff`,`#ff6038`),setup(r){return e(r,n,`deck`)}});export{i as default};

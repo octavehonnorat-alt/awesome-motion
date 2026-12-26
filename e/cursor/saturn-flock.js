@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,g as e,m as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var i=r({id:"saturn-flock",kind:"cursor",name:"Saturn fan",line:"Move the pointer to lead a fan of planet prints.",paper:"#bce8ff",sample:"<div></div>",params:a("#799aff","#ffc957"),setup(f){return e(f,t,"fan")}});export{i as default};

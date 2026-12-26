@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as o,a as t,k as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"bloom-lettering",kind:"type",name:"Dahlia slant type",line:"A blossom rides above the letters as they slant.",paper:"#f9c4df",sample:"<h2>Flora</h2>",params:t("#ff66b7","#ffbd43"),setup(a){return r(a,o,"bend")}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as r,m as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var u=e({id:"saturn-curtain",kind:"reveal",name:"Saturn sweep",line:"The planet leads a sweep reveal. Click to replay.",paper:"#bce8ff",sample:'<button type="button">Explore \u21BB</button>',params:t("#799aff","#ffc957"),setup(p){return r(p,a,"sweep")}});export{u as default};

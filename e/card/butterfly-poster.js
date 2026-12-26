@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,i as r,s as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"butterfly-poster",kind:"card",name:"Monarch pass",line:"Tilt the pass to bring the butterfly to life.",paper:"#b4efce",sample:'<button type="button">Monarch No. 08</button>',params:e("#ff8a24","#ffcded"),setup(p){return r(p,o,"pass")}});export{s as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,f as a,z as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"cassette-dial",kind:"slider",name:"Mixtape steps",line:"Drag the tape along the steps, or use the arrow keys.",paper:"#cfc4ff",sample:'<div><input type="range" value="44" aria-label="Mixtape level"></div>',params:t("#fa80bd","#fce654"),setup(r){return a(r,p,"steps")}});export{m as default};

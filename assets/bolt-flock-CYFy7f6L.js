@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as e,n}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-flock`,kind:`cursor`,name:`Voltage halo`,line:`Move the pointer to lead a halo of bolt prints.`,paper:`#bdb6fa`,sample:`<div></div>`,params:t(`#ffdc27`,`#ffffff`),setup(r){return e(r,n,`halo`)}});export{i as default};

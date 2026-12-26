@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,e as a,p as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"orange-latch",kind:"toggle",name:"Citrus bounce",line:"The knob bounces twice as the slice changes sides.",paper:"#fff0a3",sample:'<button type="button" aria-label="Enable Citrus"></button>',params:t("#ff8524","#ffc341"),setup(o){return a(o,n,"bounce")}});export{f as default};

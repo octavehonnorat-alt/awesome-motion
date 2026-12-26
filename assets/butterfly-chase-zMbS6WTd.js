@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,r as e}from"./prints-bl4IFNdQ.js";var i=r({id:`butterfly-chase`,kind:`loader`,name:`Monarch trail`,line:`A butterfly leaves a dotted tail behind.`,paper:`#b4efce`,sample:`<div></div>`,params:t(`#ff8a24`,`#ffcded`),setup(r){return n(r,e,`tail`)}});export{i as default};

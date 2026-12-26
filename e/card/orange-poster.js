@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,i as r,p as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var a=t({id:"orange-poster",kind:"card",name:"Citrus deck",line:"Tilt the deck to bring the slice to life.",paper:"#fff0a3",sample:'<button type="button">Citrus No. 05</button>',params:e("#ff8524","#ffc341"),setup(i){return r(i,o,"deck")}});export{a as default};

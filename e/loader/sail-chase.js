@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,c as r,q as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var l=a({id:"sail-chase",kind:"loader",name:"Regatta relay",line:"Two boats trade places and sizes.",paper:"#b0eaff",sample:"<div></div>",params:e("#3182ff","#ff6038"),setup(i){return r(i,t,"relay")}});export{l as default};

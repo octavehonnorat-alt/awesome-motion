@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,y as e}from"./prints-bl4IFNdQ.js";var i=r({id:`summit-flock`,kind:`cursor`,name:`Alpine fan`,line:`Move the pointer to lead a fan of mountain prints.`,paper:`#d4e5ff`,sample:`<div></div>`,params:t(`#6186f7`,`#ff8021`),setup(r){return n(r,e,`fan`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,c as o,n as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"nova-chase",kind:"loader",name:"Nova echoes",line:"Two smaller copies chase the star.",paper:"#ffb2ca",sample:"<div></div>",params:a("#e9ff59","#ff916a"),setup(m){return o(m,r,"echo")}});export{f as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as i,a,c as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var d=e({id:"bloom-chase",kind:"loader",name:"Dahlia trail",line:"A blossom leaves a dotted tail behind.",paper:"#f9c4df",sample:"<div></div>",params:a("#ff66b7","#ffbd43"),setup(t){return o(t,i,"tail")}});export{d as default};

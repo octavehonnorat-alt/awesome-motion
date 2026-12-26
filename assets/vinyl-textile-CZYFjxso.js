@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,b as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-textile`,kind:`surface`,name:`Vinyl weave`,line:`Move through undulating columns of record prints.`,paper:`#ffcaa9`,sample:`<div></div>`,params:n(`#ff6838`,`#ffe557`),setup(r){return t(r,e,`weave`)}});export{i as default};

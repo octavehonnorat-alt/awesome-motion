@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as e,n}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-lettering`,kind:`type`,name:`Voltage slant type`,line:`A bolt rides above the letters as they slant.`,paper:`#bdb6fa`,sample:`<h2>Zap!</h2>`,params:e(`#ffdc27`,`#ffffff`),setup(r){return t(r,n,`bend`)}});export{i as default};

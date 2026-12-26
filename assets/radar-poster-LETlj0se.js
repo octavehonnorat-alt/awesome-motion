@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,m as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-poster`,kind:`card`,name:`Sonar snapshot`,line:`Tilt the snapshot to bring the radar to life.`,paper:`#a9e3ce`,sample:`<button type="button">Sonar No. 13</button>`,params:t(`#66f4ae`,`#ffff54`),setup(r){return n(r,e,`polaroid`)}});export{i as default};

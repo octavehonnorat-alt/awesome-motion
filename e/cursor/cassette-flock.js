@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,g as o,z as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var f=r({id:"cassette-flock",kind:"cursor",name:"Mixtape mirrors",line:"Four copies of the tape mirror your movements.",paper:"#cfc4ff",sample:"<div></div>",params:e("#fa80bd","#fce654"),setup(m){return o(m,t,"mirror")}});export{f as default};

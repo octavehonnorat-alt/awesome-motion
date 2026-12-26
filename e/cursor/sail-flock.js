@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,g as e,q as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var p=a({id:"sail-flock",kind:"cursor",name:"Regatta halo",line:"Move the pointer to lead a halo of boat prints.",paper:"#b0eaff",sample:"<div></div>",params:o("#3182ff","#ff6038"),setup(r){return e(r,t,"halo")}});export{p as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,p as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`orange-badge`,kind:`button`,name:`Citrus stamp`,line:`Press the stamp to set the slice in motion.`,paper:`#fff0a3`,sample:`<button type="button">Squeeze</button>`,params:t(`#ff8524`,`#ffc341`),setup(r){return e(r,n,`stamp`)}});export{i as default};

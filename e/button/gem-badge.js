@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as n,w as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var r=t({id:"gem-badge",kind:"button",name:"Crystal pin",line:"Press the pin to set the diamond in motion.",paper:"#ffdee4",sample:'<button type="button">Polish</button>',params:e("#96aaff","#ff91ca"),setup(a){return n(a,o,"pin")}});export{r as default};

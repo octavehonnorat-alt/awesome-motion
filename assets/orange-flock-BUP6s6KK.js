@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,p as e}from"./prints-bl4IFNdQ.js";var i=r({id:`orange-flock`,kind:`cursor`,name:`Citrus mirrors`,line:`Four copies of the slice mirror your movements.`,paper:`#fff0a3`,sample:`<div></div>`,params:t(`#ff8524`,`#ffc341`),setup(r){return n(r,e,`mirror`)}});export{i as default};

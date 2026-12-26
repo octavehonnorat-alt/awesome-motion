@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,f as i,r as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var s=e({id:"summit-dial",kind:"slider",name:"Alpine steps",line:"Drag the mountain along the steps, or use the arrow keys.",paper:"#d4e5ff",sample:'<div><input type="range" value="44" aria-label="Alpine level"></div>',params:t("#6186f7","#ff8021"),setup(r){return i(r,a,"steps")}});export{s as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,e as a,o as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var r=e({id:"vinyl-latch",kind:"toggle",name:"Vinyl step",line:"The knob eases into place as the record changes sides.",paper:"#ffcaa9",sample:'<button type="button" aria-label="Enable Vinyl"></button>',params:t("#ff6838","#ffe557"),setup(l){return a(l,n,"step")}});export{r as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,h as e}from"./prints-bl4IFNdQ.js";var i=r({id:`rocket-chase`,kind:`loader`,name:`Liftoff echoes`,line:`Two smaller copies chase the rocket.`,paper:`#b6c4ff`,sample:`<div></div>`,params:t(`#ff543b`,`#86d6ff`),setup(r){return n(r,e,`echo`)}});export{i as default};

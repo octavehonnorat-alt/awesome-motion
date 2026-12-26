@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,e as t,x as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var l=a({id:"radar-latch",kind:"toggle",name:"Sonar step",line:"The knob eases into place as the radar changes sides.",paper:"#a9e3ce",sample:'<button type="button" aria-label="Enable Sonar"></button>',params:e("#66f4ae","#ffff54"),setup(n){return t(n,r,"step")}});export{l as default};

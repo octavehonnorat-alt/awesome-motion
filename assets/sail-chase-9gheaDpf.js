@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,g as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sail-chase`,kind:`loader`,name:`Regatta relay`,line:`Two boats trade places and sizes.`,paper:`#b0eaff`,sample:`<div></div>`,params:t(`#3182ff`,`#ff6038`),setup(r){return n(r,e,`relay`)}});export{i as default};

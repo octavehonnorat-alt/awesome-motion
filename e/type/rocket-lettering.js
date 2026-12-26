@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as f,a as t,k as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var s=e({id:"rocket-lettering",kind:"type",name:"Liftoff stretch type",line:"A rocket rides above the letters as they stretch.",paper:"#b6c4ff",sample:"<h2>Go!</h2>",params:t("#ff543b","#86d6ff"),setup(o){return r(o,f,"stretch")}});export{s as default};

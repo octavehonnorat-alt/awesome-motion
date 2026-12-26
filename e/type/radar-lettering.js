@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,k as a,x as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"radar-lettering",kind:"type",name:"Sonar fan type",line:"A radar rides above the letters as they fan.",paper:"#a9e3ce",sample:"<h2>Echo</h2>",params:r("#66f4ae","#ffff54"),setup(f){return a(f,t,"fan")}});export{m as default};

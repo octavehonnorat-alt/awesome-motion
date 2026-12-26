@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,y as e}from"./prints-bl4IFNdQ.js";var i=r({id:`summit-lettering`,kind:`type`,name:`Alpine slant type`,line:`A mountain rides above the letters as they slant.`,paper:`#d4e5ff`,sample:`<h2>Peak</h2>`,params:n(`#6186f7`,`#ff8021`),setup(r){return t(r,e,`bend`)}});export{i as default};

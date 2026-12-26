@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as i,a as o,b as e}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"bloom-toy",kind:"object",name:"Dahlia swings",line:"Three layers of petals turn in opposite directions. Click and the blossom swings.",paper:"#f9c4df",sample:'<button type="button" aria-label="Animate the blossom"></button>',params:o("#ff66b7","#ffbd43"),setup(n){return e(n,i,"swing")}});export{m as default};

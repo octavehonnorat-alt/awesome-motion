@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{C as o,a as t,d as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"cherry-badge",kind:"button",name:"Cherry key",line:"Press the key to set the cherry in motion.",paper:"#ffd2e6",sample:'<button type="button">Pick two</button>',params:t("#ff4860","#7acf5c"),setup(n){return r(n,o,"key")}});export{i as default};

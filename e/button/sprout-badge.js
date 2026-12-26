@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as o,u as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var i=t({id:"sprout-badge",kind:"button",name:"Seedling tag",line:"Press the tag to set the plant in motion.",paper:"#e2f0be",sample:'<button type="button">Grow one</button>',params:e("#49c971","#dcf047"),setup(r){return o(r,n,"tag")}});export{i as default};

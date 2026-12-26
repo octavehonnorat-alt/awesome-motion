@@ -1,0 +1,15 @@
+var e=`import { at, clamp, color, disc, element, pill, poly, say, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'letterbox-flag', kind: 'field', name: 'Letterbox', line: 'The flag goes up the moment your address is a real one. Send it and the box shuts.', paper: '#8fd0ff',
+  sample: '<form><input type="email" required placeholder="you@example.com" aria-label="Email" autocomplete="off"></form>',
+  params: { box: color('#25408f', 'Box'), flag: color('#c3202f', 'Flag') },
+  setup(s) {
+    s.css('&{width:290px;height:150px;margin:0;box-sizing:border-box;padding:62px 74px 0 42px}& input{width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:15px;border:0;outline:0;background:none;color:#25408f;padding:10px 0}& input::placeholder{color:#25408f;opacity:.5}'); const input = s.el.querySelector('input')!, p = s.pen({ under: true, box: [290, 150] }), f = s.spring(0, 190, 9), door = s.spring(1, 160, 13), jump = s.spring(0, 320, 9); let was = false; const read = () => { const ok = input.value !== '' && input.validity.valid; if (ok !== was) { was = ok; s.to(f, ok ? 1 : 0); s.to(jump, 0, ok ? 9 : 3); } s.wake(); }; s.on('input', read, input); s.on<SubmitEvent>('submit', (e) => { if (e.defaultPrevented) return; if (!s.el.getAttribute('action')) e.preventDefault(); s.to(door, 0); s.to(jump, 0, 12); s.after(1500, () => { s.to(door, 1); s.to(f, 0); was = false; input.value = ''; }); s.fire('sent', input.value); }); read();
+    s.loop(() => {
+      const c = p.wipe(), B = s.p.box; pill(c, 0, 62, 20, 40, 2, '#5b2a14'); c.save(); c.translate(0, -jump.x * 1.2); c.fillStyle = tint(B, -0.4); c.beginPath(); c.moveTo(-128, 52); c.lineTo(-128, -20); c.arc(-90, -20, 38, Math.PI, -Math.PI / 2); c.lineTo(96, -58); c.arc(96, -20, 38, -Math.PI / 2, 0); c.lineTo(134, 52); c.closePath(); c.fill(); c.fillStyle = B; c.beginPath(); c.moveTo(-132, 48); c.lineTo(-132, -22); c.arc(-94, -22, 38, Math.PI, -Math.PI / 2); c.lineTo(90, -60); c.arc(90, -22, 38, -Math.PI / 2, 0); c.lineTo(128, 48); c.closePath(); c.fill(); pill(c, -10, -54, 170, 4, 2, '#ffffff55'); const o = clamp(door.x, 0, 1); pill(c, -24, 10, 192, 46, 6, tint(B, -0.55)); at(c, -24, 10 + 23 * (1 - o) * 0, 0, () => { pill(c, 0, (1 - o) * 60 * 0, 180, 38 * Math.max(0.02, o), 4, '#fffaf0'); }); if (o < 0.98) { c.globalAlpha = 1 - o; pill(c, -24, 10, 192, 46, 6, B); say(c, 'Sent', -24, 11, 18, '#fff3df', '1px Shrikhand, Georgia, serif'); c.globalAlpha = 1; }
+      at(c, 100, 26, -1.571 + f.x * 1.571, () => { wire(c, '#fff3df', 6, 0, 0, 0, -58); poly(c, tint(s.p.flag, -0.2), 0, -62, 0, -36, 27, -38, 21, -49, 27, -60); poly(c, s.p.flag, 0, -62, 0, -38, 27, -40, 21, -49, 27, -60); }); disc(c, 100, 26, 6, '#d9a441'); disc(c, 99, 25, 2.4, '#fff'); c.restore(); if (document.activeElement === input) { c.strokeStyle = '#ffd45c'; c.lineWidth = 3; c.beginPath(); c.roundRect(-121, -14, 194, 48, 7); c.stroke(); } return false;
+    });
+  },
+});
+`;export{e as default};

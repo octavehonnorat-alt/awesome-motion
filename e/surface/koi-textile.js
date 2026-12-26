@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,h as i,t as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"koi-textile",kind:"surface",name:"Koi scatter",line:"Stir a loose pattern of fish prints.",paper:"#89e2e4",sample:"<div></div>",params:t("#ff6935","#ffeab2"),setup(a){return i(a,r,"scatter")}});export{m as default};

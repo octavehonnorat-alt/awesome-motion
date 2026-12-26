@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as i,a as e,b as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"ghost-toy",kind:"object",name:"Phantom flips",line:"A little ghost ripples its hem. Click and the ghost flips.",paper:"#b99cff",sample:'<button type="button" aria-label="Animate the ghost"></button>',params:e("#fffefa","#ff87bc"),setup(p){return o(p,i,"flip")}});export{m as default};

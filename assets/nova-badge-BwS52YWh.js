@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,f as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`nova-badge`,kind:`button`,name:`Nova bubble`,line:`Press the bubble to set the star in motion.`,paper:`#ffb2ca`,sample:`<button type="button">Spark it</button>`,params:t(`#e9ff59`,`#ff916a`),setup(r){return e(r,n,`bubble`)}});export{i as default};

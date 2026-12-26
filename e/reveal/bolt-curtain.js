@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as r,v as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"bolt-curtain",kind:"reveal",name:"Voltage sweep",line:"The bolt leads a sweep reveal. Click to replay.",paper:"#bdb6fa",sample:'<button type="button">Power up \u21BB</button>',params:t("#ffdc27","#ffffff"),setup(o){return r(o,a,"sweep")}});export{n as default};

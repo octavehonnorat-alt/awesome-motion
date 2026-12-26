@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,c as i,y as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var d=e({id:"eye-chase",kind:"loader",name:"Blink trail",line:"An eye leaves a dotted tail behind.",paper:"#f8aac9",sample:"<div></div>",params:a("#6c69ff","#ffb426"),setup(r){return i(r,t,"tail")}});export{d as default};

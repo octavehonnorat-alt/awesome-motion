@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as r,a,f as l}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"bloom-dial",kind:"slider",name:"Dahlia wave",line:"Drag the blossom along the wave, or use the arrow keys.",paper:"#f9c4df",sample:'<div><input type="range" value="44" aria-label="Dahlia level"></div>',params:a("#ff66b7","#ffbd43"),setup(i){return l(i,r,"wave")}});export{p as default};

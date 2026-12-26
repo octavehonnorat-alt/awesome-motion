@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,m as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-badge`,kind:`button`,name:`Sonar tag`,line:`Press the tag to set the radar in motion.`,paper:`#a9e3ce`,sample:`<button type="button">Scan now</button>`,params:t(`#66f4ae`,`#ffff54`),setup(r){return e(r,n,`tag`)}});export{i as default};

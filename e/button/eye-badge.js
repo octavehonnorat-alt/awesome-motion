@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,d as b,y as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"eye-badge",kind:"button",name:"Blink bubble",line:"Press the bubble to set the eye in motion.",paper:"#f8aac9",sample:'<button type="button">Peek in</button>',params:t("#6c69ff","#ffb426"),setup(o){return b(o,n,"bubble")}});export{m as default};

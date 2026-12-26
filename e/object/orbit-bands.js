@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{c as e,e as t}from"../kit/Y3PS2HWE.js";import"../kit/53RWP2MC.js";var i=t("orbit-bands","Orbit bands","#ece0d6","#eab970",[.75,.28,-.38],.93,o=>{for(let r of[-1,1])o.group([r*.192,0,0],[r*.48,r*.41,0],()=>{o.ring(0,0,0,.67,.092,r===1?e:-1,1),o.ring(0,0,.129,.678,.034,-1,1)})});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as e,n}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-poster`,kind:`card`,name:`Voltage sleeve`,line:`Tilt the sleeve to bring the bolt to life.`,paper:`#bdb6fa`,sample:`<button type="button">Voltage No. 11</button>`,params:t(`#ffdc27`,`#ffffff`),setup(r){return e(r,n,`cover`)}});export{i as default};

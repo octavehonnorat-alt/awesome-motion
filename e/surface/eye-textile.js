@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,h as t,y as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"eye-textile",kind:"surface",name:"Blink wall",line:"Sweep across offset rows of eye prints.",paper:"#f8aac9",sample:"<div></div>",params:r("#6c69ff","#ffb426"),setup(f){return t(f,i,"brick")}});export{m as default};

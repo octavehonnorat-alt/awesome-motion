@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,u as e}from"./prints-bl4IFNdQ.js";var i=r({id:`ghost-flock`,kind:`cursor`,name:`Phantom chain`,line:`Move the pointer to lead a chain of ghost prints.`,paper:`#b99cff`,sample:`<div></div>`,params:t(`#fffefa`,`#ff87bc`),setup(r){return n(r,e,`chain`)}});export{i as default};

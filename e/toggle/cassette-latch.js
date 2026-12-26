@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,e as a,z as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var n=t({id:"cassette-latch",kind:"toggle",name:"Mixtape vault",line:"The knob leaps across the track as the tape changes sides.",paper:"#cfc4ff",sample:'<button type="button" aria-label="Enable Mixtape"></button>',params:e("#fa80bd","#fce654"),setup(s){return a(s,p,"vault")}});export{n as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as r,y as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"eye-dial",kind:"slider",name:"Blink arch",line:"Drag the eye along the arch, or use the arrow keys.",paper:"#f8aac9",sample:'<div><input type="range" value="44" aria-label="Blink level"></div>',params:a("#6c69ff","#ffb426"),setup(l){return r(l,i,"arch")}});export{m as default};

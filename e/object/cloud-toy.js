@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as p,a as e,b as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var u=t({id:"cloud-toy",kind:"object",name:"Drizzle jumps",line:"A cloud drops rain in five beats. Click and the cloud jumps.",paper:"#b9e8ff",sample:'<button type="button" aria-label="Animate the cloud"></button>',params:e("#5894ff","#ffe139"),setup(r){return o(r,p,"jump")}});export{u as default};

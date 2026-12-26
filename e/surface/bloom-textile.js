@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as i,a as r,h as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"bloom-textile",kind:"surface",name:"Dahlia ripples",line:"Waves of blossom prints grow from the pointer.",paper:"#f9c4df",sample:"<div></div>",params:r("#ff66b7","#ffbd43"),setup(p){return o(p,i,"ripple")}});export{l as default};

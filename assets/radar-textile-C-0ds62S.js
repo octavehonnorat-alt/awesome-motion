@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,m as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-textile`,kind:`surface`,name:`Sonar scatter`,line:`Stir a loose pattern of radar prints.`,paper:`#a9e3ce`,sample:`<div></div>`,params:n(`#66f4ae`,`#ffff54`),setup(r){return t(r,e,`scatter`)}});export{i as default};

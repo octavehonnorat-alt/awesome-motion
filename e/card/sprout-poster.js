@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,i as o,u as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"sprout-poster",kind:"card",name:"Seedling sleeve",line:"Tilt the sleeve to bring the plant to life.",paper:"#e2f0be",sample:'<button type="button">Seedling No. 10</button>',params:t("#49c971","#dcf047"),setup(p){return o(p,r,"cover")}});export{m as default};

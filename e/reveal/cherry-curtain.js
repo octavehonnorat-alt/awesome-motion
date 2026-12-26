@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{C as a,a as r,j as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"cherry-curtain",kind:"reveal",name:"Cherry sweep",line:"The cherry leads a sweep reveal. Click to replay.",paper:"#ffd2e6",sample:'<button type="button">Pick two \u21BB</button>',params:r("#ff4860","#7acf5c"),setup(p){return t(p,a,"sweep")}});export{m as default};

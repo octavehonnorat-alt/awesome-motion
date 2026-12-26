@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as i,t as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"koi-curtain",kind:"reveal",name:"Koi sweep",line:"The fish leads a sweep reveal. Click to replay.",paper:"#89e2e4",sample:'<button type="button">Dive in \u21BB</button>',params:t("#ff6935","#ffeab2"),setup(a){return i(a,r,"sweep")}});export{m as default};

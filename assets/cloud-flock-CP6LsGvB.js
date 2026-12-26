@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,o as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cloud-flock`,kind:`cursor`,name:`Drizzle fan`,line:`Move the pointer to lead a fan of cloud prints.`,paper:`#b9e8ff`,sample:`<div></div>`,params:t(`#5894ff`,`#ffe139`),setup(r){return n(r,e,`fan`)}});export{i as default};

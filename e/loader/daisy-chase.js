@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,c as r,l as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"daisy-chase",kind:"loader",name:"Daisy duet",line:"Two prints of a flower pull each other along a dotted path.",paper:"#d6ccff",sample:"<div></div>",params:a("#ff632d","#ffe657"),setup(i){return r(i,t,"pair")}});export{f as default};

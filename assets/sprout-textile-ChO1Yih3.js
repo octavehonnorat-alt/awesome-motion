@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,v as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sprout-textile`,kind:`surface`,name:`Seedling wall`,line:`Sweep across offset rows of plant prints.`,paper:`#e2f0be`,sample:`<div></div>`,params:n(`#49c971`,`#dcf047`),setup(r){return t(r,e,`brick`)}});export{i as default};

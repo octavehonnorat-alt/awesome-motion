@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,g as e,u as m}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var f=r({id:"sprout-flock",kind:"cursor",name:"Seedling mirrors",line:"Four copies of the plant mirror your movements.",paper:"#e2f0be",sample:"<div></div>",params:o("#49c971","#dcf047"),setup(i){return e(i,m,"mirror")}});export{f as default};

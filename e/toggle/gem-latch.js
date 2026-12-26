@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,e as t,w as s}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var o=e({id:"gem-latch",kind:"toggle",name:"Crystal squeeze",line:"The knob squashes in the middle as the diamond changes sides.",paper:"#ffdee4",sample:'<button type="button" aria-label="Enable Crystal"></button>',params:a("#96aaff","#ff91ca"),setup(m){return t(m,s,"squash")}});export{o as default};

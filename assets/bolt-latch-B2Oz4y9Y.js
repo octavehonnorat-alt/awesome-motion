@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{E as t,O as e,n}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-latch`,kind:`toggle`,name:`Voltage roll`,line:`The knob rolls to the other side as the bolt changes sides.`,paper:`#bdb6fa`,sample:`<button type="button" aria-label="Enable Voltage"></button>`,params:e(`#ffdc27`,`#ffffff`),setup(r){return t(r,n,`roll`)}});export{i as default};

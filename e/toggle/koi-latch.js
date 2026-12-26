@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,e as o,t as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"koi-latch",kind:"toggle",name:"Koi roll",line:"The knob rolls to the other side as the fish changes sides.",paper:"#89e2e4",sample:'<button type="button" aria-label="Enable Koi"></button>',params:t("#ff6935","#ffeab2"),setup(l){return o(l,a,"roll")}});export{p as default};

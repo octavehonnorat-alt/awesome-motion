@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,g as r,l as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as o}from"../kit/53RWP2MC.js";var l=o({id:"daisy-flock",kind:"cursor",name:"Daisy halo",line:"Move the pointer to lead a halo of flower prints.",paper:"#d6ccff",sample:"<div></div>",params:e("#ff632d","#ffe657"),setup(f){return r(f,a,"halo")}});export{l as default};

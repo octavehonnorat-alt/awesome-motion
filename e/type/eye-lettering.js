@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,y as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"eye-lettering",kind:"type",name:"Blink float type",line:"An eye rides above the letters as they float.",paper:"#f8aac9",sample:"<h2>Look</h2>",params:t("#6c69ff","#ffb426"),setup(o){return r(o,a,"float")}});export{l as default};

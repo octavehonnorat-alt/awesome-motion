@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,b as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-badge`,kind:`button`,name:`Vinyl key`,line:`Press the key to set the record in motion.`,paper:`#ffcaa9`,sample:`<button type="button">Play sides</button>`,params:t(`#ff6838`,`#ffe557`),setup(r){return e(r,n,`key`)}});export{i as default};

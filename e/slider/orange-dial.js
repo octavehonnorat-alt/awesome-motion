@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as r,p as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"orange-dial",kind:"slider",name:"Citrus valley",line:"Drag the slice along the valley, or use the arrow keys.",paper:"#fff0a3",sample:'<div><input type="range" value="44" aria-label="Citrus level"></div>',params:a("#ff8524","#ffc341"),setup(l){return r(l,i,"dip")}});export{f as default};

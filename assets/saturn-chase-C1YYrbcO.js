@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,_ as e}from"./prints-bl4IFNdQ.js";var i=r({id:`saturn-chase`,kind:`loader`,name:`Saturn trail`,line:`A planet leaves a dotted tail behind.`,paper:`#bce8ff`,sample:`<div></div>`,params:t(`#799aff`,`#ffc957`),setup(r){return n(r,e,`tail`)}});export{i as default};

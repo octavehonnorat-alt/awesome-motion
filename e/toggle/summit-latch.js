@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,e as n,r as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"summit-latch",kind:"toggle",name:"Alpine bounce",line:"The knob bounces twice as the mountain changes sides.",paper:"#d4e5ff",sample:'<button type="button" aria-label="Enable Alpine"></button>',params:t("#6186f7","#ff8021"),setup(o){return n(o,a,"bounce")}});export{l as default};

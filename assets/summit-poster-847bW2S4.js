@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,y as e}from"./prints-bl4IFNdQ.js";var i=r({id:`summit-poster`,kind:`card`,name:`Alpine snapshot`,line:`Tilt the snapshot to bring the mountain to life.`,paper:`#d4e5ff`,sample:`<button type="button">Alpine No. 07</button>`,params:t(`#6186f7`,`#ff8021`),setup(r){return n(r,e,`polaroid`)}});export{i as default};

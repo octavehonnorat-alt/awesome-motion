@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as n,l as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"daisy-badge",kind:"button",name:"Daisy pin",line:"Press the pin to set the flower in motion.",paper:"#d6ccff",sample:'<button type="button">Open up</button>',params:e("#ff632d","#ffe657"),setup(i){return n(i,p,"pin")}});export{f as default};

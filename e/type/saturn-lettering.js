@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,m as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"saturn-lettering",kind:"type",name:"Saturn wave type",line:"A planet rides above the letters as they wave.",paper:"#bce8ff",sample:"<h2>Orbit</h2>",params:t("#799aff","#ffc957"),setup(p){return r(p,a,"wave")}});export{m as default};

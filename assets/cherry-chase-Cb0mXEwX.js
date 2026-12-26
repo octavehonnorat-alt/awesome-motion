@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,a as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cherry-chase`,kind:`loader`,name:`Cherry relay`,line:`Two cherries trade places and sizes.`,paper:`#ffd2e6`,sample:`<div></div>`,params:t(`#ff4860`,`#7acf5c`),setup(r){return n(r,e,`relay`)}});export{i as default};

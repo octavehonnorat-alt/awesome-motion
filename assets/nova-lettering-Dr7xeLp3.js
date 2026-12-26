@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,f as e}from"./prints-bl4IFNdQ.js";var i=r({id:`nova-lettering`,kind:`type`,name:`Nova slant type`,line:`A star rides above the letters as they slant.`,paper:`#ffb2ca`,sample:`<h2>Pop!</h2>`,params:n(`#e9ff59`,`#ff916a`),setup(r){return t(r,e,`bend`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as i,a as t,h as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"cloud-textile",kind:"surface",name:"Drizzle scatter",line:"Stir a loose pattern of cloud prints.",paper:"#b9e8ff",sample:"<div></div>",params:t("#5894ff","#ffe139"),setup(o){return r(o,i,"scatter")}});export{l as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as r,a as t,i as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"cloud-poster",kind:"card",name:"Drizzle sleeve",line:"Tilt the sleeve to bring the cloud to life.",paper:"#b9e8ff",sample:'<button type="button">Drizzle No. 17</button>',params:t("#5894ff","#ffe139"),setup(l){return o(l,r,"cover")}});export{m as default};

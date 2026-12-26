@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,i,k as e}from"./prints-bl4IFNdQ.js";var n=r({id:`cassette-poster`,kind:`card`,name:`Mixtape postcard`,line:`Tilt the postcard to bring the tape to life.`,paper:`#cfc4ff`,sample:`<button type="button">Mixtape No. 15</button>`,params:t(`#fa80bd`,`#fce654`),setup(r){return e(r,i,`postage`)}});export{n as default};

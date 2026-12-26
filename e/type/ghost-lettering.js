@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as a,a as t,k as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"ghost-lettering",kind:"type",name:"Phantom wave type",line:"A ghost rides above the letters as they wave.",paper:"#b99cff",sample:"<h2>Boo</h2>",params:t("#fffefa","#ff87bc"),setup(o){return r(o,a,"wave")}});export{i as default};

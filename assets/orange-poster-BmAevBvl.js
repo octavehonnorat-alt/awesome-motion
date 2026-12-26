@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,p as e}from"./prints-bl4IFNdQ.js";var i=r({id:`orange-poster`,kind:`card`,name:`Citrus deck`,line:`Tilt the deck to bring the slice to life.`,paper:`#fff0a3`,sample:`<button type="button">Citrus No. 05</button>`,params:t(`#ff8524`,`#ffc341`),setup(r){return n(r,e,`deck`)}});export{i as default};

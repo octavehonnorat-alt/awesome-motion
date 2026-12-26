@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,d as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-lettering`,kind:`type`,name:`Koi fan type`,line:`A fish rides above the letters as they fan.`,paper:`#89e2e4`,sample:`<h2>Swim</h2>`,params:n(`#ff6935`,`#ffeab2`),setup(r){return t(r,e,`fan`)}});export{i as default};

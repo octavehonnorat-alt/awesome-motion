@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as a,m as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"saturn-badge",kind:"button",name:"Saturn tag",line:"Press the tag to set the planet in motion.",paper:"#bce8ff",sample:'<button type="button">Explore</button>',params:e("#799aff","#ffc957"),setup(r){return a(r,n,"tag")}});export{f as default};

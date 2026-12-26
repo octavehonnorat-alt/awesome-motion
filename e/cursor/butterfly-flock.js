@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,g as t,s as f}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var i=r({id:"butterfly-flock",kind:"cursor",name:"Monarch swarm",line:"Move the pointer to lead a swarm of butterfly prints.",paper:"#b4efce",sample:"<div></div>",params:e("#ff8a24","#ffcded"),setup(o){return t(o,f,"swarm")}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,s as e}from"./prints-bl4IFNdQ.js";var i=r({id:`daisy-chase`,kind:`loader`,name:`Daisy duet`,line:`Two prints of a flower pull each other along a dotted path.`,paper:`#d6ccff`,sample:`<div></div>`,params:t(`#ff632d`,`#ffe657`),setup(r){return n(r,e,`pair`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,c as t,u as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"sprout-chase",kind:"loader",name:"Seedling orbit",line:"Dots circle a moving plant.",paper:"#e2f0be",sample:"<div></div>",params:r("#49c971","#dcf047"),setup(o){return t(o,i,"orbit")}});export{n as default};

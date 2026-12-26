@@ -1,0 +1,1 @@
+import{i as e,r}from"./turntable-CQ0QyW1J.js";var n=r(`liquid-knot`,`Liquid knot`,`#232332`,`#a892ff`,[.36,-.46,.34],.865,r=>{r.tube(r=>{let n=e*r,t=.624+.238*Math.cos(3*n);return[t*Math.cos(2*n),t*Math.sin(2*n),.323*Math.sin(3*n)]},.196,-1,.98,220)});export{n as default};

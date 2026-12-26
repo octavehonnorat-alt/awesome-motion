@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,r as e}from"./prints-bl4IFNdQ.js";var i=r({id:`butterfly-lettering`,kind:`type`,name:`Monarch stretch type`,line:`A butterfly rides above the letters as they stretch.`,paper:`#b4efce`,sample:`<h2>Fly</h2>`,params:n(`#ff8a24`,`#ffcded`),setup(r){return t(r,e,`stretch`)}});export{i as default};

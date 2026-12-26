@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{C as i,a as r,c as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var d=e({id:"cherry-chase",kind:"loader",name:"Cherry relay",line:"Two cherries trade places and sizes.",paper:"#ffd2e6",sample:"<div></div>",params:r("#ff4860","#7acf5c"),setup(p){return a(p,i,"relay")}});export{d as default};

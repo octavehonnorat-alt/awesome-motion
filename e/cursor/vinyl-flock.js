@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as i,g as r,o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"vinyl-flock",kind:"cursor",name:"Vinyl chain",line:"Move the pointer to lead a chain of record prints.",paper:"#ffcaa9",sample:"<div></div>",params:i("#ff6838","#ffe557"),setup(a){return r(a,o,"chain")}});export{p as default};

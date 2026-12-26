@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,j as r,s as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"butterfly-curtain",kind:"reveal",name:"Monarch fold",line:"The butterfly leads a fold reveal. Click to replay.",paper:"#b4efce",sample:'<button type="button">Flutter \u21BB</button>',params:e("#ff8a24","#ffcded"),setup(l){return r(l,a,"fold")}});export{p as default};

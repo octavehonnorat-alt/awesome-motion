@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,f as a,o as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var s=e({id:"vinyl-dial",kind:"slider",name:"Vinyl steps",line:"Drag the record along the steps, or use the arrow keys.",paper:"#ffcaa9",sample:'<div><input type="range" value="44" aria-label="Vinyl level"></div>',params:r("#ff6838","#ffe557"),setup(l){return a(l,i,"steps")}});export{s as default};

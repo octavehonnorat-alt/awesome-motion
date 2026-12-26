@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,m as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-curtain`,kind:`reveal`,name:`Sonar blinds`,line:`The radar leads a blinds reveal. Click to replay.`,paper:`#a9e3ce`,sample:`<button type="button">Scan now ↻</button>`,params:n(`#66f4ae`,`#ffff54`),setup(r){return t(r,e,`blinds`)}});export{i as default};

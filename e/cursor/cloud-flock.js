@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as r,a as o,g as f}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"cloud-flock",kind:"cursor",name:"Drizzle fan",line:"Move the pointer to lead a fan of cloud prints.",paper:"#b9e8ff",sample:"<div></div>",params:o("#5894ff","#ffe139"),setup(t){return f(t,r,"fan")}});export{l as default};

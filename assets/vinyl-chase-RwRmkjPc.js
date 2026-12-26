@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,b as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-chase`,kind:`loader`,name:`Vinyl orbit`,line:`Dots circle a moving record.`,paper:`#ffcaa9`,sample:`<div></div>`,params:t(`#ff6838`,`#ffe557`),setup(r){return n(r,e,`orbit`)}});export{i as default};

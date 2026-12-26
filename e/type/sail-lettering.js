@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as a,q as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"sail-lettering",kind:"type",name:"Regatta wave type",line:"A boat rides above the letters as they wave.",paper:"#b0eaff",sample:"<h2>Tide</h2>",params:t("#3182ff","#ff6038"),setup(i){return a(i,r,"wave")}});export{l as default};

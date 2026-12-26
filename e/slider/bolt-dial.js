@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as l,v as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"bolt-dial",kind:"slider",name:"Voltage valley",line:"Drag the bolt along the valley, or use the arrow keys.",paper:"#bdb6fa",sample:'<div><input type="range" value="44" aria-label="Voltage level"></div>',params:a("#ffdc27","#ffffff"),setup(r){return l(r,t,"dip")}});export{p as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,i as r,o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"vinyl-poster",kind:"card",name:"Vinyl sleeve",line:"Tilt the sleeve to bring the record to life.",paper:"#ffcaa9",sample:'<button type="button">Vinyl No. 04</button>',params:t("#ff6838","#ffe557"),setup(i){return r(i,o,"cover")}});export{f as default};

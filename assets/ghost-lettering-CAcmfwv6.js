@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,u as e}from"./prints-bl4IFNdQ.js";var i=r({id:`ghost-lettering`,kind:`type`,name:`Phantom wave type`,line:`A ghost rides above the letters as they wave.`,paper:`#b99cff`,sample:`<h2>Boo</h2>`,params:n(`#fffefa`,`#ff87bc`),setup(r){return t(r,e,`wave`)}});export{i as default};

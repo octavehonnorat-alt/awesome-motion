@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,i as e,l as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"daisy-poster",kind:"card",name:"Daisy snapshot",line:"Tilt the snapshot to bring the flower to life.",paper:"#d6ccff",sample:'<button type="button">Daisy No. 01</button>',params:o("#ff632d","#ffe657"),setup(p){return e(p,r,"polaroid")}});export{f as default};

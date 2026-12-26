@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{E as t,O as n,b as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-latch`,kind:`toggle`,name:`Vinyl step`,line:`The knob eases into place as the record changes sides.`,paper:`#ffcaa9`,sample:`<button type="button" aria-label="Enable Vinyl"></button>`,params:n(`#ff6838`,`#ffe557`),setup(r){return t(r,e,`step`)}});export{i as default};

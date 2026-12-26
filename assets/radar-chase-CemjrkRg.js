@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,m as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-chase`,kind:`loader`,name:`Sonar duet`,line:`Two prints of a radar pull each other along a dotted path.`,paper:`#a9e3ce`,sample:`<div></div>`,params:t(`#66f4ae`,`#ffff54`),setup(r){return n(r,e,`pair`)}});export{i as default};

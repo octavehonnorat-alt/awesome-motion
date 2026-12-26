@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as p,a as o,i as e}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var i=t({id:"bloom-poster",kind:"card",name:"Dahlia pass",line:"Tilt the pass to bring the blossom to life.",paper:"#f9c4df",sample:'<button type="button">Dahlia No. 20</button>',params:o("#ff66b7","#ffbd43"),setup(a){return e(a,p,"pass")}});export{i as default};

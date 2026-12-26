@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,f as r,n as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var n=a({id:"nova-dial",kind:"slider",name:"Nova arch",line:"Drag the star along the arch, or use the arrow keys.",paper:"#ffb2ca",sample:'<div><input type="range" value="44" aria-label="Nova level"></div>',params:e("#e9ff59","#ff916a"),setup(i){return r(i,t,"arch")}});export{n as default};

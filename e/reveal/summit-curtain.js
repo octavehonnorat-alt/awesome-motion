@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,j as i,r as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var l=t({id:"summit-curtain",kind:"reveal",name:"Alpine split",line:"The mountain leads a split reveal. Click to replay.",paper:"#d4e5ff",sample:'<button type="button">Hike up \u21BB</button>',params:e("#6186f7","#ff8021"),setup(r){return i(r,p,"split")}});export{l as default};

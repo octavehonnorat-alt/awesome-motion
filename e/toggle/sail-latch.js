@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,e as a,q as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var i=t({id:"sail-latch",kind:"toggle",name:"Regatta step",line:"The knob eases into place as the boat changes sides.",paper:"#b0eaff",sample:'<button type="button" aria-label="Enable Regatta"></button>',params:e("#3182ff","#ff6038"),setup(p){return a(p,o,"step")}});export{i as default};

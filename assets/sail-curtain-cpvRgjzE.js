@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,g as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sail-curtain`,kind:`reveal`,name:`Regatta blinds`,line:`The boat leads a blinds reveal. Click to replay.`,paper:`#b0eaff`,sample:`<button type="button">Set sail ↻</button>`,params:n(`#3182ff`,`#ff6038`),setup(r){return t(r,e,`blinds`)}});export{i as default};

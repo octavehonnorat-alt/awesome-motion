@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,e as a,u as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var r=e({id:"sprout-latch",kind:"toggle",name:"Seedling squeeze",line:"The knob squashes in the middle as the plant changes sides.",paper:"#e2f0be",sample:'<button type="button" aria-label="Enable Seedling"></button>',params:t("#49c971","#dcf047"),setup(s){return a(s,n,"squash")}});export{r as default};

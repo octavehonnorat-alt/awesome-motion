@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,o as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cloud-badge`,kind:`button`,name:`Drizzle bubble`,line:`Press the bubble to set the cloud in motion.`,paper:`#b9e8ff`,sample:`<button type="button">Forecast</button>`,params:t(`#5894ff`,`#ffe139`),setup(r){return e(r,n,`bubble`)}});export{i as default};

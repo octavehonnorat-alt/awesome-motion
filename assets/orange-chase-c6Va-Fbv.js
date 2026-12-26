@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,p as e}from"./prints-bl4IFNdQ.js";var i=r({id:`orange-chase`,kind:`loader`,name:`Citrus relay`,line:`Two slices trade places and sizes.`,paper:`#fff0a3`,sample:`<div></div>`,params:t(`#ff8524`,`#ffc341`),setup(r){return n(r,e,`relay`)}});export{i as default};

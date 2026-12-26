@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,c as i,o as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"vinyl-chase",kind:"loader",name:"Vinyl orbit",line:"Dots circle a moving record.",paper:"#ffcaa9",sample:"<div></div>",params:r("#ff6838","#ffe557"),setup(o){return i(o,a,"orbit")}});export{n as default};

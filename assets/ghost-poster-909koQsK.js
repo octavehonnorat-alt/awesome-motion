@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,u as e}from"./prints-bl4IFNdQ.js";var i=r({id:`ghost-poster`,kind:`card`,name:`Phantom snapshot`,line:`Tilt the snapshot to bring the ghost to life.`,paper:`#b99cff`,sample:`<button type="button">Phantom No. 19</button>`,params:t(`#fffefa`,`#ff87bc`),setup(r){return n(r,e,`polaroid`)}});export{i as default};

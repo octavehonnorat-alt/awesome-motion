@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,r as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`butterfly-badge`,kind:`button`,name:`Monarch stamp`,line:`Press the stamp to set the butterfly in motion.`,paper:`#b4efce`,sample:`<button type="button">Flutter</button>`,params:t(`#ff8a24`,`#ffcded`),setup(r){return e(r,n,`stamp`)}});export{i as default};

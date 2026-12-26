@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,c as e}from"./prints-bl4IFNdQ.js";var i=r({id:`eye-lettering`,kind:`type`,name:`Blink float type`,line:`An eye rides above the letters as they float.`,paper:`#f8aac9`,sample:`<h2>Look</h2>`,params:n(`#6c69ff`,`#ffb426`),setup(r){return t(r,e,`float`)}});export{i as default};

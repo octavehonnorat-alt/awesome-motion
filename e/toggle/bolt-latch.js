@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,e as o,v as l}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var b=t({id:"bolt-latch",kind:"toggle",name:"Voltage roll",line:"The knob rolls to the other side as the bolt changes sides.",paper:"#bdb6fa",sample:'<button type="button" aria-label="Enable Voltage"></button>',params:e("#ffdc27","#ffffff"),setup(a){return o(a,l,"roll")}});export{b as default};

@@ -1,0 +1,16 @@
+var e=`import { arc, ball, blend, clamp, color, disc, element, pill, say, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'xylophone', kind: 'button', name: 'Xylophone', line: 'One bar per letter. Slide across them to play, click for the whole scale.', paper: '#0b6b62', wide: true,
+  sample: '<button type="button">Play it</button>',
+  params: { one: color('#c3202f', 'First bar'), two: color('#f5cf4a', 'Middle bar'), three: color('#8fd0ff', 'Last bar'), mallet: color('#fff3df', 'Mallets') },
+  setup(s) {
+    s.css('&{height:150px;color:#fffaf0}'); s.label('ts-sr'); const T = [...s.text].filter((c) => c !== ' '), n = T.length, W = 46, w = n * W + 20; s.el.style.width = \`\${w}px\`; const p = s.pen({ box: [w + 130, 280], pad: 65 }), K = T.map(() => s.spring(0, 900, 11)), M = [0, 1].map(() => ({ x: s.spring(0, 210, 22), h: s.spring(0, 420, 17) })), R: { x: number; t: number; i: number }[] = []; let last = -1, turn = 0; const X = (i: number) => (i - (n - 1) / 2) * W, hit = (i: number) => { if (i < 0 || i >= n) return; const m = M[turn++ % 2]; s.to(m.x, X(i)); m.h.x = 0.9; s.to(m.h, 0, -24); s.after(70, () => { s.to(K[i], 0, 60); R.push({ x: X(i), t: 0, i }); }); }; M[0].x.x = M[0].x.target = X(0) - 22; M[1].x.x = M[1].x.target = X(n - 1) + 22; M.forEach((m) => { m.h.x = m.h.target = 0; });
+    s.press((k) => { if (k === 'move' || k === 'over') { const i = clamp(Math.floor((s.x * s.w) / 2 / W + n / 2), 0, n - 1); if (i !== last) { last = i; hit(i); } } if (k === 'out') { last = -1; s.to(M[0].x, X(0) - 22); s.to(M[1].x, X(n - 1) + 22); } }); s.on('click', () => { for (let i = 0; i < n; i++) s.after(i * 85, () => hit(i)); for (let i = 1; i < n; i++) s.after((n + i) * 85, () => hit(n - 1 - i)); });
+    s.loop((dt, t) => {
+      const c = p.wipe(); for (const q of [-1, 1]) wire(c, '#7c4a24', 11, -w / 2 + 4, q * 34, w / 2 - 4, q * 24); T.forEach((ch, i) => { const u = n > 1 ? i / (n - 1) : 0, col = u < 0.5 ? blend(s.p.one, s.p.two, u * 2) : blend(s.p.two, s.p.three, u * 2 - 1), h = 128 - u * 44, y = K[i].x * 1.5, x = X(i); pill(c, x + 1, 7, W - 7, h, 8, '#04433d80'); pill(c, x, y + 3, W - 7, h, 8, tint(col, -0.28)); pill(c, x, y, W - 7, h, 8, col); pill(c, x - 11, y, 3.6, h - 18, 1.8, '#ffffff66'); for (const q of [-1, 1]) { disc(c, x, y + q * (h / 2 - 11), 4, tint(col, -0.35)); disc(c, x - 0.6, y + q * (h / 2 - 11) - 0.8, 2.6, '#dfe3ea'); } say(c, ch, x, y + 1, 27, u < 0.3 ? '#fffaf0' : '#5b1018', '400 1px Shrikhand, Georgia, serif'); });
+      for (let i = R.length; i--;) { const q = R[i]; q.t += dt; if (q.t > 0.6) { R.splice(i, 1); continue; } for (const g of [0, 0.4]) arc(c, q.x, -6, 16 + (q.t + g * 0.2) * 74, -2.2, -0.94, \`rgba(255,243,223,\${0.7 * (1 - q.t / 0.6)})\`, 3); } M.forEach((m, i) => { const q = i ? 1 : -1, up = Math.abs(m.h.x) * 30 + 18 + Math.sin(t * 2 + i) * 1.4, x = m.x.x + q * 4, y = 28 - up * (s.over || Math.abs(m.h.v) > 0.1 || R.length ? 1 : 0.6); wire(c, '#d9a26a', 4.6, x, y, x + q * 46, y + 62); ball(c, x, y, 10, s.p.mallet); }); return R.length > 0 || (s.over && !s.calm);
+    });
+  },
+});
+`;export{e as default};

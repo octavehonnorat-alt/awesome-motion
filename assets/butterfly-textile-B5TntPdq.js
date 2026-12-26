@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,r as e}from"./prints-bl4IFNdQ.js";var i=r({id:`butterfly-textile`,kind:`surface`,name:`Monarch weave`,line:`Move through undulating columns of butterfly prints.`,paper:`#b4efce`,sample:`<div></div>`,params:n(`#ff8a24`,`#ffcded`),setup(r){return t(r,e,`weave`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as a,a as t,k as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"cloud-lettering",kind:"type",name:"Drizzle fan type",line:"A cloud rides above the letters as they fan.",paper:"#b9e8ff",sample:"<h2>Rain</h2>",params:t("#5894ff","#ffe139"),setup(f){return r(f,a,"fan")}});export{l as default};

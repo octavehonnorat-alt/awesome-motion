@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as l,a as t,e as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"cloud-latch",kind:"toggle",name:"Drizzle vault",line:"The knob leaps across the track as the cloud changes sides.",paper:"#b9e8ff",sample:'<button type="button" aria-label="Enable Drizzle"></button>',params:t("#5894ff","#ffe139"),setup(o){return a(o,l,"vault")}});export{i as default};

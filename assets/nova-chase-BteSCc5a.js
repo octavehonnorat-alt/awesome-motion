@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,f as e}from"./prints-bl4IFNdQ.js";var i=r({id:`nova-chase`,kind:`loader`,name:`Nova echoes`,line:`Two smaller copies chase the star.`,paper:`#ffb2ca`,sample:`<div></div>`,params:t(`#e9ff59`,`#ff916a`),setup(r){return n(r,e,`echo`)}});export{i as default};

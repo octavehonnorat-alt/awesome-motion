@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,h as r,s as f}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"butterfly-textile",kind:"surface",name:"Monarch weave",line:"Move through undulating columns of butterfly prints.",paper:"#b4efce",sample:"<div></div>",params:t("#ff8a24","#ffcded"),setup(a){return r(a,f,"weave")}});export{m as default};

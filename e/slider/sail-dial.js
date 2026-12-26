@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,f as r,q as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var f=a({id:"sail-dial",kind:"slider",name:"Regatta arch",line:"Drag the boat along the arch, or use the arrow keys.",paper:"#b0eaff",sample:'<div><input type="range" value="44" aria-label="Regatta level"></div>',params:e("#3182ff","#ff6038"),setup(i){return r(i,t,"arch")}});export{f as default};

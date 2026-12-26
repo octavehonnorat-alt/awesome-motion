@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,u as e}from"./prints-bl4IFNdQ.js";var i=r({id:`ghost-chase`,kind:`loader`,name:`Phantom duet`,line:`Two prints of a ghost pull each other along a dotted path.`,paper:`#b99cff`,sample:`<div></div>`,params:t(`#fffefa`,`#ff87bc`),setup(r){return n(r,e,`pair`)}});export{i as default};

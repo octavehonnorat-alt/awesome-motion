@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as p,a as o,i as e}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"ghost-poster",kind:"card",name:"Phantom snapshot",line:"Tilt the snapshot to bring the ghost to life.",paper:"#b99cff",sample:'<button type="button">Phantom No. 19</button>',params:o("#fffefa","#ff87bc"),setup(r){return e(r,p,"polaroid")}});export{s as default};

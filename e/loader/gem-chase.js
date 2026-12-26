@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,c as r,w as m}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var t=e({id:"gem-chase",kind:"loader",name:"Crystal relay",line:"Two diamonds trade places and sizes.",paper:"#ffdee4",sample:"<div></div>",params:a("#96aaff","#ff91ca"),setup(d){return r(d,m,"relay")}});export{t as default};

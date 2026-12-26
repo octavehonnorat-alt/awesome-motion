@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,r as e}from"./prints-bl4IFNdQ.js";var i=r({id:`butterfly-flock`,kind:`cursor`,name:`Monarch swarm`,line:`Move the pointer to lead a swarm of butterfly prints.`,paper:`#b4efce`,sample:`<div></div>`,params:t(`#ff8a24`,`#ffcded`),setup(r){return n(r,e,`swarm`)}});export{i as default};

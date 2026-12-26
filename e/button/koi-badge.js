@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as i,t as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var a=t({id:"koi-badge",kind:"button",name:"Koi pin",line:"Press the pin to set the fish in motion.",paper:"#89e2e4",sample:'<button type="button">Dive in</button>',params:e("#ff6935","#ffeab2"),setup(n){return i(n,o,"pin")}});export{a as default};

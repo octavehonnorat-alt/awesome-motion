@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,d as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-badge`,kind:`button`,name:`Koi pin`,line:`Press the pin to set the fish in motion.`,paper:`#89e2e4`,sample:`<button type="button">Dive in</button>`,params:t(`#ff6935`,`#ffeab2`),setup(r){return e(r,n,`pin`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,a as n,k as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cherry-poster`,kind:`card`,name:`Cherry deck`,line:`Tilt the deck to bring the cherry to life.`,paper:`#ffd2e6`,sample:`<button type="button">Cherry No. 18</button>`,params:t(`#ff4860`,`#7acf5c`),setup(r){return e(r,n,`deck`)}});export{i as default};

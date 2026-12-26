@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,s as e}from"./prints-bl4IFNdQ.js";var i=r({id:`daisy-lettering`,kind:`type`,name:`Daisy float type`,line:`A flower rides above the letters as they float.`,paper:`#d6ccff`,sample:`<h2>Hello</h2>`,params:n(`#ff632d`,`#ffe657`),setup(r){return t(r,e,`float`)}});export{i as default};

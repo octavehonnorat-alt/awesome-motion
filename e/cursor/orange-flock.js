@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,g as e,p as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var a=r({id:"orange-flock",kind:"cursor",name:"Citrus mirrors",line:"Four copies of the slice mirror your movements.",paper:"#fff0a3",sample:"<div></div>",params:o("#ff8524","#ffc341"),setup(m){return e(m,i,"mirror")}});export{a as default};

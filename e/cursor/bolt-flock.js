@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,g as e,v as f}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as o}from"../kit/53RWP2MC.js";var i=o({id:"bolt-flock",kind:"cursor",name:"Voltage halo",line:"Move the pointer to lead a halo of bolt prints.",paper:"#bdb6fa",sample:"<div></div>",params:t("#ffdc27","#ffffff"),setup(r){return e(r,f,"halo")}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,a as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cherry-badge`,kind:`button`,name:`Cherry key`,line:`Press the key to set the cherry in motion.`,paper:`#ffd2e6`,sample:`<button type="button">Pick two</button>`,params:t(`#ff4860`,`#7acf5c`),setup(r){return e(r,n,`key`)}});export{i as default};

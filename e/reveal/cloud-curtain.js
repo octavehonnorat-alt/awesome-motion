@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as r,a as t,j as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"cloud-curtain",kind:"reveal",name:"Drizzle fold",line:"The cloud leads a fold reveal. Click to replay.",paper:"#b9e8ff",sample:'<button type="button">Forecast \u21BB</button>',params:t("#5894ff","#ffe139"),setup(l){return o(l,r,"fold")}});export{i as default};

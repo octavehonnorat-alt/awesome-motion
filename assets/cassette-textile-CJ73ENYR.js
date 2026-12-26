@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,i}from"./prints-bl4IFNdQ.js";var e=r({id:`cassette-textile`,kind:`surface`,name:`Mixtape compass`,line:`Each tape turns to face your pointer.`,paper:`#cfc4ff`,sample:`<div></div>`,params:n(`#fa80bd`,`#fce654`),setup(r){return t(r,i,`tilt`)}});export{e as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{E as t,O as n,d as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-latch`,kind:`toggle`,name:`Koi roll`,line:`The knob rolls to the other side as the fish changes sides.`,paper:`#89e2e4`,sample:`<button type="button" aria-label="Enable Koi"></button>`,params:n(`#ff6935`,`#ffeab2`),setup(r){return t(r,e,`roll`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,b as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-lettering`,kind:`type`,name:`Vinyl stretch type`,line:`A record rides above the letters as they stretch.`,paper:`#ffcaa9`,sample:`<h2>Spin</h2>`,params:n(`#ff6838`,`#ffe557`),setup(r){return t(r,e,`stretch`)}});export{i as default};

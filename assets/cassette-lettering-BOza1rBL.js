@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,i}from"./prints-bl4IFNdQ.js";var e=r({id:`cassette-lettering`,kind:`type`,name:`Mixtape wave type`,line:`A tape rides above the letters as they wave.`,paper:`#cfc4ff`,sample:`<h2>Tape</h2>`,params:n(`#fa80bd`,`#fce654`),setup(r){return t(r,i,`wave`)}});export{e as default};

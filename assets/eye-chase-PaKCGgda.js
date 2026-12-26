@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,c as e}from"./prints-bl4IFNdQ.js";var i=r({id:`eye-chase`,kind:`loader`,name:`Blink trail`,line:`An eye leaves a dotted tail behind.`,paper:`#f8aac9`,sample:`<div></div>`,params:t(`#6c69ff`,`#ffb426`),setup(r){return n(r,e,`tail`)}});export{i as default};

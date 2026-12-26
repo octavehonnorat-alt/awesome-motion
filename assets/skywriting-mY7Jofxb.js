@@ -1,0 +1,16 @@
+var e=`import { along, at, clamp, color, disc, element, oval, pill, poly, range, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'skywriting', kind: 'type', name: 'Skywriting', line: 'A small plane writes it in smoke, one stroke at a time. The wind has the last word.', paper: '#8fd0ff', wide: true,
+  sample: '<h2>Marry me</h2>',
+  params: { smoke: color('#ffffff', 'Smoke'), plane: color('#c3202f', 'Plane'), pace: range(330, 80, 900, 'Pace', 'Speed of the plane.'), wind: range(1, 0, 3, 'Wind', 'How soon the smoke drifts away.') },
+  setup(s) {
+    const t = s.writing({ step: 4, tracking: 34, pad: 60 }), K = t.line.strokes, L = t.line.length, PU: number[][] = []; for (const k of K) for (let d = 0; d <= k.length; d += 6.4) { const [x, y] = along(k, d); PU.push([x, y, k.start + d, s.rnd() * 6.3, 5.6 + s.rnd() * 3.4, s.rnd()]); } PU.sort((a, b) => a[2] - b[2]); let d = -140, px = -60, py = 40, an = 0, hold = 0; s.on('click', () => { d = -60; hold = 0; s.wake(); });
+    s.loop((dt, T) => {
+      const c = t.ink(), P = s.p.pace; if (s.calm) { d = L; hold = 0; } else if (d < L + 320) d += dt * P; else { hold += dt; if (hold > 3.4) { d = -140; hold = 0; } } let k = K.find((q) => d >= q.start && d < q.start + q.length), gx = 0, gy = 0; if (k) [gx, gy] = along(k, d - k.start); else if (d < 0) { const [x, y, a] = along(K[0], 0); gx = x + Math.cos(a) * d; gy = y + Math.sin(a) * d; } else { k = K[K.length - 1]; const [x, y] = along(k, k.length), e = d - L; gx = x + e * 0.94; gy = y - e * 0.3; } const ox = px, oy = py, f = Math.min(1, dt * 15); px += (gx - px) * f; py += (gy - py) * f; const sp = Math.hypot(px - ox, py - oy); if (sp > 0.4) { let e = Math.atan2(py - oy, px - ox) - an; e = Math.atan2(Math.sin(e), Math.cos(e)); an += e * Math.min(1, dt * 12); }
+      const S = s.p.smoke, sh = tint(S, -0.1); for (const pass of [0, 1]) for (const q of PU) { const age = (d - q[2]) / P + hold; if (age < 0) break; const w = s.calm ? 0 : Math.max(0, age - 2) * s.p.wind, r = q[4] * (0.75 + Math.min(1, age * 1.6) * 0.55 + w * 0.16), al = clamp(1.05 - w * 0.13 - Math.max(0, hold - 1.4) * 0.52, 0, 1); if (al <= 0) continue; c.globalAlpha = pass ? al : al * 0.55; disc(c, q[0] + w * (3.4 + q[5] * 3) + Math.sin(T * 0.8 + q[3]) * Math.min(3, w), q[1] - w * 1.4 + Math.sin(T + q[3] * 2) * Math.min(4, w * 0.8) + (pass ? 0 : 3), r, pass ? S : sh); } c.globalAlpha = 1;
+      if (!s.calm && d < L + 310) at(c, px, py, an, () => { const B = s.p.plane, up = Math.cos(an) < 0 ? -1 : 1; at(c, 0, 0, 0, () => { oval(c, -2, 7, 22, 5, '#25408f22'); poly(c, tint(B, -0.25), -20, -2, -28, -13, -21, -13, -11, -3); oval(c, 0, 0, 23, 6.6, tint(B, -0.2)); oval(c, 0, -1, 22, 5.6, B); pill(c, -10, 0, 5, 11, 0, '#fff3df'); poly(c, tint(B, 0.2), 6, 0, -7, 0, -13, 17, -3, 17); poly(c, tint(B, -0.1), 7, -3, -5, -3, -10, -17, 0, -17); oval(c, 7, -5, 5, 3.6, '#cfe9f7'); disc(c, 6, -7.4, 3, '#7c4a24'); wire(c, '#ffd45c', 2.6, 3, -6, -7 - Math.sin(T * 20) * 2, -9 + Math.sin(T * 24) * 2); const r = Math.abs(Math.sin(T * 70)); oval(c, 23, 0, 1.6, 4 + r * 8, '#5b1018a0'); disc(c, 22, 0, 2.8, '#5b1018'); }, 1, up); }); return !s.calm;
+    });
+  },
+});
+`;export{e as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,h as r,v as f}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var a=e({id:"bolt-textile",kind:"surface",name:"Voltage ripples",line:"Waves of bolt prints grow from the pointer.",paper:"#bdb6fa",sample:"<div></div>",params:t("#ffdc27","#ffffff"),setup(p){return r(p,f,"ripple")}});export{a as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as r,w as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var d=e({id:"gem-dial",kind:"slider",name:"Crystal wave",line:"Drag the diamond along the wave, or use the arrow keys.",paper:"#ffdee4",sample:'<div><input type="range" value="44" aria-label="Crystal level"></div>',params:a("#96aaff","#ff91ca"),setup(i){return r(i,t,"wave")}});export{d as default};

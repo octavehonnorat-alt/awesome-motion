@@ -1,0 +1,18 @@
+var e=`import { TAU, arc, at, clamp, color, disc, easeInOut, element, pill, range, reveal, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'safe-door', kind: 'reveal', name: 'Safe door', line: 'Your content is worth it. The wheel turns, three bolts let go, and forty tons of steel swing open.', paper: '#8fc9c0',
+  sample: '<section style="background:#ffd45c;color:#5b1018;padding:34px 36px;width:250px;border-radius:12px"><h3 style="font:400 34px/1 Shrikhand,Georgia,serif;margin:0 0 10px">Members only</h3><p style="margin:0;font-weight:600">You are on the list.</p></section>',
+  params: { steel: color('#4a6076', 'Steel'), brass: color('#e3b04b', 'Wheel'), time: range(3.4, 1.2, 8, 'Time', 'Seconds to open.', 's') },
+  setup(s) {
+    const PAD = 40, p = s.pen({ pad: PAD }), ease = (x: number) => easeInOut(clamp(x, 0, 1)), n = p.node; n.style.transformOrigin = \`\${PAD - 12}px 50%\`;
+    return reveal(s, () => s.p.time, (u) => {
+      const c = p.wipe(), a = ease((u - 0.46) / 0.5) * 118; n.style.transform = a > 0 && u < 1 ? \`perspective(1000px) rotateY(\${-a}deg)\` : ''; if (u >= 1) return; c.globalAlpha = clamp((1 - u) * 14, 0, 1);
+      const W = s.w + 24, H = s.h + 24, K = s.p.steel, G = s.p.brass, bolt = 1 - ease((u - 0.3) / 0.14), back = a > 90, rr = Math.min(W, H) * 0.27; for (const q of [-1, 0, 1]) { const y = q * H * 0.32; if (bolt > 0.02 || a > 0) { const l = 4 + bolt * 15; pill(c, W / 2 + l / 2 - 2, y, l + 6, 17, 3, tint('#dfe3ea', -0.35)); pill(c, W / 2 + l / 2 - 2, y - 2, l + 6, 10, 3, '#dfe3ea'); } } for (const q of [-0.3, 0.3]) { pill(c, -W / 2 - 2, q * H, 14, 40, 5, tint(K, -0.5)); pill(c, -W / 2 - 3, q * H - 1, 9, 36, 4, tint(K, 0.2)); }
+      pill(c, 0, 0, W, H, 15, tint(K, -0.42)); pill(c, -1, -2, W - 4, H - 5, 13, K); if (!back) { pill(c, 0, 0, W - 34, H - 34, 9, tint(K, -0.22)); pill(c, 0, 1.6, W - 37, H - 37, 8, tint(K, 0.09)); const nx = Math.max(2, Math.round(W / 38)), ny = Math.max(2, Math.round(H / 38)), rivet = (x: number, y: number) => { disc(c, x, y + 1, 3.6, tint(K, -0.45)); disc(c, x, y, 3.2, tint(K, 0.35)); disc(c, x - 0.9, y - 1, 1.1, '#fff'); }; for (let i = 0; i <= nx; i++) for (const q of [-1, 1]) rivet((i / nx - 0.5) * (W - 17), (q * (H - 18)) / 2); for (let i = 1; i < ny; i++) for (const q of [-1, 1]) rivet((q * (W - 17)) / 2, (i / ny - 0.5) * (H - 18));
+        const t = ease(u / 0.32) * TAU * 1.5 + Math.max(0, bolt < 1 ? (1 - bolt) * 0.3 : 0), wheel = (o: number, k: number) => at(c, o * 0.5, o, t, () => { for (let i = 0; i < 5; i++) at(c, 0, 0, (i * TAU) / 5, () => { wire(c, tint(G, k), 8, 0, 0, 0, -rr * 1.12); disc(c, 0, -rr * 1.2, 8.4, tint(G, k)); }); arc(c, 0, 0, rr * 0.8, 0, TAU, tint(G, k), 9); disc(c, 0, 0, rr * 0.34, tint(G, k)); }); disc(c, 0, 0, rr * 0.62, tint(K, -0.14)); wheel(4, -0.62); wheel(0, 0); at(c, 0, 0, t, () => { for (let i = 0; i < 5; i++) at(c, 0, 0, (i * TAU) / 5, () => { wire(c, '#ffffff66', 2, -2, -rr * 0.36, -2, -rr * 1.02); disc(c, -2, -rr * 1.23, 2.4, '#ffffffb0'); }); }); arc(c, 0, -1, rr * 0.8, 3.5, 5, '#ffffff90', 2.6); disc(c, 0, 0, rr * 0.2, tint(G, -0.3)); disc(c, -1, -1, rr * 0.17, tint(G, 0.25));
+      } else { for (const q of [-1, 0, 1]) pill(c, W * 0.1, q * H * 0.32, W * 0.62, 15, 5, tint(K, -0.3)); pill(c, -W * 0.24, 0, 34, H * 0.8, 8, tint(K, 0.16)); } if (a) { c.fillStyle = \`rgba(10,14,24,\${(Math.sin((a * Math.PI) / 180) * 0.42).toFixed(3)})\`; c.beginPath(); c.roundRect(-W / 2, -H / 2, W, H, 15); c.fill(); }
+    }, 0.6);
+  },
+});
+`;export{e as default};

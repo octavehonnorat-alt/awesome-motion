@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as r,x as l}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var d=e({id:"radar-dial",kind:"slider",name:"Sonar slope",line:"Drag the radar along the slope, or use the arrow keys.",paper:"#a9e3ce",sample:'<div><input type="range" value="44" aria-label="Sonar level"></div>',params:a("#66f4ae","#ffff54"),setup(o){return r(o,l,"slope")}});export{d as default};

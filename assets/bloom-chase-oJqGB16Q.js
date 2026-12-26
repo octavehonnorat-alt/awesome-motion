@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as e,S as n,t}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-chase`,kind:`loader`,name:`Dahlia trail`,line:`A blossom leaves a dotted tail behind.`,paper:`#f9c4df`,sample:`<div></div>`,params:e(`#ff66b7`,`#ffbd43`),setup(r){return n(r,t,`tail`)}});export{i as default};

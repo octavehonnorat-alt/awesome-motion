@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as a,l as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"daisy-toy",kind:"object",name:"Daisy spins",line:"Petals spin around a smiling face. Click and the flower spins.",paper:"#d6ccff",sample:'<button type="button" aria-label="Animate the flower"></button>',params:e("#ff632d","#ffe657"),setup(n){return a(n,i,"spin")}});export{s as default};

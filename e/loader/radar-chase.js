@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,c as e,x as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var f=a({id:"radar-chase",kind:"loader",name:"Sonar duet",line:"Two prints of a radar pull each other along a dotted path.",paper:"#a9e3ce",sample:"<div></div>",params:r("#66f4ae","#ffff54"),setup(o){return e(o,t,"pair")}});export{f as default};

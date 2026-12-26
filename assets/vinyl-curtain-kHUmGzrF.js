@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,b as e}from"./prints-bl4IFNdQ.js";var i=r({id:`vinyl-curtain`,kind:`reveal`,name:`Vinyl blinds`,line:`The record leads a blinds reveal. Click to replay.`,paper:`#ffcaa9`,sample:`<button type="button">Play sides ↻</button>`,params:n(`#ff6838`,`#ffe557`),setup(r){return t(r,e,`blinds`)}});export{i as default};

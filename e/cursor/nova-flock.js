@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,g as o,n as e}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var i=r({id:"nova-flock",kind:"cursor",name:"Nova swarm",line:"Move the pointer to lead a swarm of star prints.",paper:"#ffb2ca",sample:"<div></div>",params:a("#e9ff59","#ff916a"),setup(t){return o(t,e,"swarm")}});export{i as default};

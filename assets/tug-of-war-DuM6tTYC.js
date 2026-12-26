@@ -1,0 +1,17 @@
+var e=`import { arc, at, clamp, color, disc, element, oval, pill, poly, ranged, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'tug-of-war', kind: 'slider', name: 'Tug of war', line: 'Two teams hold your value. Pull it all the way and somebody sits down in the mud.', paper: '#b9d3a4',
+  sample: '<div><input type="range" aria-label="Share" value="50"></div>',
+  params: { left: color('#c3202f', 'Left team'), right: color('#25408f', 'Right team'), rope: color('#e8c48a', 'Rope') },
+  setup(s) {
+    const p = s.picture(380, 170, { pad: 40 }), x = s.spring(0.5, 60, 9), r = ranged(s, p, (X) => (X + 62) / 124, (v) => s.to(x, v)); x.x = x.target; let hit = 0; const SK = ['#f3c7a0', '#8d5a3b', '#d99a6c'], HA = ['#4a2a16', '#17131f', '#ffc94f'];
+    s.loop((dt, t) => {
+      const c = p.wipe(), o = (clamp(x.x, -0.05, 1.05) - 0.5) * 124, pull = clamp(x.v * 0.5, -1, 1), end = x.x > 0.96 ? 1 : x.x < 0.04 ? -1 : 0; hit += ((end ? 1 : 0) - hit) * Math.min(1, dt * 7); pill(c, 0, 62, 440, 22, 11, '#7fae62'); pill(c, 0, 58, 440, 16, 8, '#94c274'); oval(c, 0, 58, 40, 8, '#7c4a24'); oval(c, -3, 56.6, 34, 5.6, '#996236'); const jig = s.calm ? 0 : Math.sin(t * 9) * 1.2 + Math.sin(t * 5.3) * 1.2, Y = 8;
+      const man = (g: number, i: number, team: string) => { const X = g * (72 + i * 38) + o + jig, lose = (g > 0 ? -end : end) > 0 ? hit : 0, win = (g > 0 ? end : -end) > 0 ? hit : 0, lean = 0.5 + pull * -g * -0.25 + Math.sin(t * 9 + i) * 0.03 - win * 0.45 - lose * 0.1, foot = 54; at(c, X, foot, 0, () => { const drop = lose * 21, hx = 17 * (1 - lose), hy = -26 + drop, b = lean * (1 - lose * 0.3); wire(c, tint(team, -0.4), 7.4, hx, hy, 8 + lose * -16, -13 + drop * 0.6, -4 - lose * 24, -2); wire(c, '#3a2430', 7.4, hx, hy, 17 - lose * 26, -12 + drop * 0.6, 8 - lose * 34, -1); const sx = hx + Math.sin(b) * 25, sy = hy - Math.cos(b) * 25; wire(c, team, 15, hx, hy, sx, sy); const hd = [sx + Math.sin(b) * 13, sy - Math.cos(b) * 13]; wire(c, tint(team, -0.18), 5.4, sx, sy + 3, sx - 12, sy + 11, 2 + i, Y - foot + (lose ? 4 : 0)); disc(c, 2 + i, Y - foot + (lose ? 4 : 0), 4, SK[i]); disc(c, hd[0], hd[1], 9.6, HA[i]); disc(c, hd[0] - 1.8, hd[1] + 1.4, 8.4, SK[i]); disc(c, hd[0] - 5, hd[1], 1.3, '#17131f'); if (win > 0.4) arc(c, hd[0] - 5, hd[1] + 3, 3, 0.2, 2.8, '#5b1018', 1.8); else disc(c, hd[0] - 5.4, hd[1] + 5, lose > 0.4 ? 2.6 : 1.6, '#5b1018'); if (lose > 0.5) for (let k = 0; k < 3; k++) disc(c, -14 + k * 14, -4 - Math.abs(Math.sin(t * 3 + k)) * 5, 2, '#7c4a24'); }, g, 1); };
+      for (let i = 2; i >= 0; i--) { man(-1, i, s.p.left); man(1, i, s.p.right); } const sag = 5 - Math.abs(pull) * 4; c.strokeStyle = tint(s.p.rope, -0.3); c.lineCap = 'round'; for (const [w, col] of [[6, tint(s.p.rope, -0.32)], [3.4, s.p.rope]] as const) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-184 + clamp(o, -20, 60), Y + 10); c.lineTo(-150 + o * 0.7, Y); c.quadraticCurveTo(o, Y + sag, 150 + o * 0.7, Y); c.lineTo(184 + clamp(o, -60, 20), Y + 10); c.stroke(); } at(c, o, Y + sag * 0.5, 0, () => { pill(c, 0, 0, 9, 13, 3, '#fff3df'); const w = Math.sin(t * 5) * 3 - pull * 10; poly(c, '#ffd45c', -5, 4, 5, 4, 8 + w, 30, w, 24, -8 + w, 30); }); wire(c, '#5b101870', 3, 0, 44, 0, 54); return !s.calm;
+    });
+    return r.api;
+  },
+});
+`;export{e as default};

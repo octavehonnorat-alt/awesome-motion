@@ -1,0 +1,18 @@
+var e=`import { TAU, arc, at, clamp, color, disc, element, oval, pill, poly, range, switchable, wire } from 'tachyscope';
+
+export default element({
+  id: 'umbrella', kind: 'toggle', name: 'Umbrella', line: 'It is raining on this chick. You can do something about that.', paper: '#5f7fb0',
+  sample: '<button type="button" aria-label="Rain cover"></button>',
+  params: { one: color('#c3202f', 'Umbrella'), two: color('#fff3df', 'Second colour'), rain: range(34, 0, 80, 'Rain', 'How many drops.') },
+  setup(s) {
+    s.css('&{width:190px;height:200px}'); const p = s.pen({ box: [210, 220], pad: 10 }), o = s.spring(0, 170, 10), joy = s.spring(0, 90, 6), S: { x: number; y: number; t: number }[] = [], D = Array.from({ length: 80 }, () => ({ x: (s.rnd() - 0.5) * 196, y: s.rnd() * 210 - 105, v: 230 + s.rnd() * 90 })); const sw = switchable(s, (v) => { s.to(o, v ? 1 : 0, v ? 10 : 0); s.to(joy, v ? 1 : 0, v ? 6 : 0); }); s.press((w) => { if (!sw.on) s.to(o, w === 'over' ? 0.22 : w === 'out' ? 0 : o.target); });
+    s.loop((dt, t) => {
+      const c = p.wipe(), k = clamp(o.x, 0, 1.2), R = 8 + k * 72, top = -76, bot = top + 66 - k * 28, X = 8, lid = (x: number) => { const e = (x - X) / R; return Math.abs(e) < 1 && k > 0.4 ? top + (bot - top) * Math.pow(Math.abs(e), 2.2) : 1e3; }; pill(c, 0, 92, 170, 9, 4.5, '#43608c'); for (let i = 0; i < Math.round(s.p.rain); i++) { const q = D[i]; q.y += q.v * dt; const floor = Math.abs(q.x + 14) < 26 && lid(q.x) > 500 ? 34 : 92, hit = Math.min(floor, lid(q.x)); if (q.y > hit) { S.push({ x: q.x, y: hit, t: 0 }); q.y = -105 - s.rnd() * 40; q.x = (s.rnd() - 0.5) * 196; } else wire(c, '#dff2ffc0', 2, q.x, q.y - 9, q.x, q.y); }
+      const j = Math.abs(Math.sin(t * 7)) * joy.x * 4, cold = (1 - clamp(joy.x, 0, 1)) * Math.sin(t * 38) * 0.8; at(c, -14 + cold, 62 - j, 0, () => { oval(c, 0, 29 + j, 24, 4, '#00000030'); for (const q of [-7, 7]) wire(c, '#e07a1f', 3.4, q, 22, q, 28 + j * 0.6, q - 4, 29 + j * 0.6); oval(c, 0, 6, 25, 21, '#f0b92e'); oval(c, -1.5, 4, 23, 19, '#ffd45c'); disc(c, 2, -16, 15.4, '#ffd45c'); const w = joy.x * 0.8 + Math.sin(t * 20) * 0.2 * joy.x; oval(c, -17, 5, 7, 12, '#f0b92e', 0.3 + w); oval(c, 19, 5, 7, 12, '#f0b92e', -0.3 - w); poly(c, '#ff8f3c', 13, -18, 24, -14, 13, -10); if (joy.x > 0.5) for (const q of [-3, 8]) arc(c, q, -17, 3, Math.PI, TAU, '#2b2430', 2); else { for (const q of [-3, 8]) disc(c, q, -17, 2.4, '#2b2430'); wire(c, '#2b2430', 1.8, -7, -23, 0, -22); } for (const q of [-1, 0, 1]) wire(c, '#f0b92e', 2.6, 1 + q * 2, -30, 1 + q * 5, -37 + Math.abs(q) * 2 + (1 - joy.x) * 5); });
+      wire(c, '#3a2a10', 4, X, top - 6, X, 62); arc(c, X + 6, 62, 6, 0, Math.PI, '#3a2a10', 4); const N = 5, edge = (i: number) => X - R + (2 * R * i) / N; for (let i = 0; i < N; i++) { const a = edge(i), b = edge(i + 1); c.fillStyle = i % 2 ? s.p.two : s.p.one; c.beginPath(); c.moveTo(X, top); c.quadraticCurveTo(X + (a - X) * 0.86, top + (bot - top) * 0.2, a, bot); c.quadraticCurveTo((a + b) / 2, bot - 11 * k, b, bot); c.quadraticCurveTo(X + (b - X) * 0.86, top + (bot - top) * 0.2, X, top); c.fill(); } c.fillStyle = '#00000018'; c.beginPath(); c.moveTo(X, top); c.quadraticCurveTo(X + R * 0.86, top + (bot - top) * 0.2, X + R, bot); c.lineTo(X + R * 0.4, bot - 5 * k); c.quadraticCurveTo(X + R * 0.5, top + (bot - top) * 0.4, X, top); c.fill();
+      for (let i = S.length; i--;) { const q = S[i]; q.t += dt; if (q.t > 0.26) { S.splice(i, 1); continue; } const u = q.t / 0.26; for (const g of [-1, 1]) disc(c, q.x + g * u * 8, q.y - Math.sin(u * Math.PI) * 6, 1.7 * (1 - u), '#fff'); } return !s.calm && s.p.rain > 0;
+    });
+    return sw.api;
+  },
+});
+`;export{e as default};

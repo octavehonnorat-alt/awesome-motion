@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,d as a,z as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"cassette-badge",kind:"button",name:"Mixtape key",line:"Press the key to set the tape in motion.",paper:"#cfc4ff",sample:'<button type="button">Rewind</button>',params:t("#fa80bd","#fce654"),setup(n){return a(n,o,"key")}});export{m as default};

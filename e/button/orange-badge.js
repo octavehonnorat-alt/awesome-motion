@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as o,p as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"orange-badge",kind:"button",name:"Citrus stamp",line:"Press the stamp to set the slice in motion.",paper:"#fff0a3",sample:'<button type="button">Squeeze</button>',params:e("#ff8524","#ffc341"),setup(r){return o(r,a,"stamp")}});export{s as default};

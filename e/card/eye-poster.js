@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,i as p,y as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var s=e({id:"eye-poster",kind:"card",name:"Blink pass",line:"Tilt the pass to bring the eye to life.",paper:"#f8aac9",sample:'<button type="button">Blink No. 14</button>',params:t("#6c69ff","#ffb426"),setup(r){return p(r,o,"pass")}});export{s as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,l as e}from"./prints-bl4IFNdQ.js";var i=r({id:`gem-chase`,kind:`loader`,name:`Crystal relay`,line:`Two diamonds trade places and sizes.`,paper:`#ffdee4`,sample:`<div></div>`,params:t(`#96aaff`,`#ff91ca`),setup(r){return n(r,e,`relay`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,u as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`ghost-badge`,kind:`button`,name:`Phantom stamp`,line:`Press the stamp to set the ghost in motion.`,paper:`#b99cff`,sample:`<button type="button">Boo!</button>`,params:t(`#fffefa`,`#ff87bc`),setup(r){return e(r,n,`stamp`)}});export{i as default};

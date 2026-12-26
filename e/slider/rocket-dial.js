@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as o,a as r,f as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"rocket-dial",kind:"slider",name:"Liftoff slope",line:"Drag the rocket along the slope, or use the arrow keys.",paper:"#b6c4ff",sample:'<div><input type="range" value="44" aria-label="Liftoff level"></div>',params:r("#ff543b","#86d6ff"),setup(a){return t(a,o,"slope")}});export{p as default};

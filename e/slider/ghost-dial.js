@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as r,a,f as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"ghost-dial",kind:"slider",name:"Phantom valley",line:"Drag the ghost along the valley, or use the arrow keys.",paper:"#b99cff",sample:'<div><input type="range" value="44" aria-label="Phantom level"></div>',params:a("#fffefa","#ff87bc"),setup(l){return t(l,r,"dip")}});export{f as default};

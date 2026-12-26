@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,g as e,x as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as r}from"../kit/53RWP2MC.js";var i=r({id:"radar-flock",kind:"cursor",name:"Sonar swarm",line:"Move the pointer to lead a swarm of radar prints.",paper:"#a9e3ce",sample:"<div></div>",params:a("#66f4ae","#ffff54"),setup(m){return e(m,o,"swarm")}});export{i as default};

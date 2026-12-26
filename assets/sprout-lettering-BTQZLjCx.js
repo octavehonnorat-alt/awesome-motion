@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,v as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sprout-lettering`,kind:`type`,name:`Seedling float type`,line:`A plant rides above the letters as they float.`,paper:`#e2f0be`,sample:`<h2>Grow</h2>`,params:n(`#49c971`,`#dcf047`),setup(r){return t(r,e,`float`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as r,l as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"daisy-dial",kind:"slider",name:"Daisy wave",line:"Drag the flower along the wave, or use the arrow keys.",paper:"#d6ccff",sample:'<div><input type="range" value="44" aria-label="Daisy level"></div>',params:a("#ff632d","#ffe657"),setup(l){return r(l,i,"wave")}});export{f as default};

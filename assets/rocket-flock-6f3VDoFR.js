@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,h as e}from"./prints-bl4IFNdQ.js";var i=r({id:`rocket-flock`,kind:`cursor`,name:`Liftoff halo`,line:`Move the pointer to lead a halo of rocket prints.`,paper:`#b6c4ff`,sample:`<div></div>`,params:t(`#ff543b`,`#86d6ff`),setup(r){return n(r,e,`halo`)}});export{i as default};

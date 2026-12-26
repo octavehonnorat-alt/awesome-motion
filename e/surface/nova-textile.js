@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,h as t,n as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"nova-textile",kind:"surface",name:"Nova ripples",line:"Waves of star prints grow from the pointer.",paper:"#ffb2ca",sample:"<div></div>",params:r("#e9ff59","#ff916a"),setup(a){return t(a,p,"ripple")}});export{m as default};

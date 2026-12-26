@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,h as e}from"./prints-bl4IFNdQ.js";var i=r({id:`rocket-textile`,kind:`surface`,name:`Liftoff weave`,line:`Move through undulating columns of rocket prints.`,paper:`#b6c4ff`,sample:`<div></div>`,params:n(`#ff543b`,`#86d6ff`),setup(r){return t(r,e,`weave`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,i as r,m as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"saturn-poster",kind:"card",name:"Saturn pass",line:"Tilt the pass to bring the planet to life.",paper:"#bce8ff",sample:'<button type="button">Saturn No. 02</button>',params:e("#799aff","#ffc957"),setup(p){return r(p,a,"pass")}});export{f as default};

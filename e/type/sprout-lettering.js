@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,u as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"sprout-lettering",kind:"type",name:"Seedling float type",line:"A plant rides above the letters as they float.",paper:"#e2f0be",sample:"<h2>Grow</h2>",params:t("#49c971","#dcf047"),setup(o){return r(o,p,"float")}});export{m as default};

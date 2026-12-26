@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{C as a,a as r,k as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"cherry-lettering",kind:"type",name:"Cherry float type",line:"A cherry rides above the letters as they float.",paper:"#ffd2e6",sample:"<h2>Pair</h2>",params:r("#ff4860","#7acf5c"),setup(f){return t(f,a,"float")}});export{l as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,u as e}from"./prints-bl4IFNdQ.js";var i=r({id:`ghost-textile`,kind:`surface`,name:`Phantom compass`,line:`Each ghost turns to face your pointer.`,paper:`#b99cff`,sample:`<div></div>`,params:n(`#fffefa`,`#ff87bc`),setup(r){return t(r,e,`tilt`)}});export{i as default};

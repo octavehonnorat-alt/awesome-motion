@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{E as t,O as n,m as e}from"./prints-bl4IFNdQ.js";var i=r({id:`radar-latch`,kind:`toggle`,name:`Sonar step`,line:`The knob eases into place as the radar changes sides.`,paper:`#a9e3ce`,sample:`<button type="button" aria-label="Enable Sonar"></button>`,params:n(`#66f4ae`,`#ffff54`),setup(r){return t(r,e,`step`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,l as e}from"./prints-bl4IFNdQ.js";var i=r({id:`gem-curtain`,kind:`reveal`,name:`Crystal iris`,line:`The diamond leads an iris reveal. Click to replay.`,paper:`#ffdee4`,sample:`<button type="button">Polish ↻</button>`,params:n(`#96aaff`,`#ff91ca`),setup(r){return t(r,e,`circle`)}});export{i as default};

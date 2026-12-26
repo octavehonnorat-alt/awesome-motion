@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,c as a,s as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"butterfly-chase",kind:"loader",name:"Monarch trail",line:"A butterfly leaves a dotted tail behind.",paper:"#b4efce",sample:"<div></div>",params:t("#ff8a24","#ffcded"),setup(i){return a(i,r,"tail")}});export{m as default};

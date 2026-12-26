@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,h as t,u as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"sprout-textile",kind:"surface",name:"Seedling wall",line:"Sweep across offset rows of plant prints.",paper:"#e2f0be",sample:"<div></div>",params:r("#49c971","#dcf047"),setup(i){return t(i,p,"brick")}});export{f as default};

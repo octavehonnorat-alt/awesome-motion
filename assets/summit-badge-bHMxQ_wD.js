@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,x as n,y as e}from"./prints-bl4IFNdQ.js";var i=r({id:`summit-badge`,kind:`button`,name:`Alpine key`,line:`Press the key to set the mountain in motion.`,paper:`#d4e5ff`,sample:`<button type="button">Hike up</button>`,params:t(`#6186f7`,`#ff8021`),setup(r){return n(r,e,`key`)}});export{i as default};

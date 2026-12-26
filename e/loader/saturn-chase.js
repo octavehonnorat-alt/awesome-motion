@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,c as t,m as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var l=a({id:"saturn-chase",kind:"loader",name:"Saturn trail",line:"A planet leaves a dotted tail behind.",paper:"#bce8ff",sample:"<div></div>",params:e("#799aff","#ffc957"),setup(i){return t(i,r,"tail")}});export{l as default};

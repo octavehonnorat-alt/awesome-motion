@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,g as f,w as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"gem-flock",kind:"cursor",name:"Crystal fan",line:"Move the pointer to lead a fan of diamond prints.",paper:"#ffdee4",sample:"<div></div>",params:a("#96aaff","#ff91ca"),setup(o){return f(o,r,"fan")}});export{n as default};

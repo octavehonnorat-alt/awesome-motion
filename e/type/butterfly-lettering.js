@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,s as f}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"butterfly-lettering",kind:"type",name:"Monarch stretch type",line:"A butterfly rides above the letters as they stretch.",paper:"#b4efce",sample:"<h2>Fly</h2>",params:t("#ff8a24","#ffcded"),setup(p){return r(p,f,"stretch")}});export{m as default};

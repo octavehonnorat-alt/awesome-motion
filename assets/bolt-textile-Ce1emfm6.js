@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as e,n}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-textile`,kind:`surface`,name:`Voltage ripples`,line:`Waves of bolt prints grow from the pointer.`,paper:`#bdb6fa`,sample:`<div></div>`,params:e(`#ffdc27`,`#ffffff`),setup(r){return t(r,n,`ripple`)}});export{i as default};

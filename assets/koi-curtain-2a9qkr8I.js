@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,d as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-curtain`,kind:`reveal`,name:`Koi sweep`,line:`The fish leads a sweep reveal. Click to replay.`,paper:`#89e2e4`,sample:`<button type="button">Dive in ↻</button>`,params:n(`#ff6935`,`#ffeab2`),setup(r){return t(r,e,`sweep`)}});export{i as default};

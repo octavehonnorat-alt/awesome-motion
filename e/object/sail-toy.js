@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as a,q as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"sail-toy",kind:"object",name:"Regatta spins",line:"A striped hull rocks on the waves. Click and the boat spins.",paper:"#b0eaff",sample:'<button type="button" aria-label="Animate the boat"></button>',params:e("#3182ff","#ff6038"),setup(i){return a(i,o,"spin")}});export{s as default};

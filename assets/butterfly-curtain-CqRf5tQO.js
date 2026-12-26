@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,r as e}from"./prints-bl4IFNdQ.js";var i=r({id:`butterfly-curtain`,kind:`reveal`,name:`Monarch fold`,line:`The butterfly leads a fold reveal. Click to replay.`,paper:`#b4efce`,sample:`<button type="button">Flutter ↻</button>`,params:n(`#ff8a24`,`#ffcded`),setup(r){return t(r,e,`fold`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,s as e}from"./prints-bl4IFNdQ.js";var i=r({id:`daisy-poster`,kind:`card`,name:`Daisy snapshot`,line:`Tilt the snapshot to bring the flower to life.`,paper:`#d6ccff`,sample:`<button type="button">Daisy No. 01</button>`,params:t(`#ff632d`,`#ffe657`),setup(r){return n(r,e,`polaroid`)}});export{i as default};

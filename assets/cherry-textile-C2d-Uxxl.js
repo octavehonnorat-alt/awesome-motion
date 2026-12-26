@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,a as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cherry-textile`,kind:`surface`,name:`Cherry wall`,line:`Sweep across offset rows of cherry prints.`,paper:`#ffd2e6`,sample:`<div></div>`,params:n(`#ff4860`,`#7acf5c`),setup(r){return t(r,e,`brick`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{C as o,a as t,b as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var c=e({id:"cherry-toy",kind:"object",name:"Cherry stretches",line:"Two cherries swing on a single stem. Click and the cherry stretches.",paper:"#ffd2e6",sample:'<button type="button" aria-label="Animate the cherry"></button>',params:t("#ff4860","#7acf5c"),setup(a){return r(a,o,"stretch")}});export{c as default};

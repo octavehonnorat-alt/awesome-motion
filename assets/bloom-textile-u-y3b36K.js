@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as e,O as n,t}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-textile`,kind:`surface`,name:`Dahlia ripples`,line:`Waves of blossom prints grow from the pointer.`,paper:`#f9c4df`,sample:`<div></div>`,params:n(`#ff66b7`,`#ffbd43`),setup(r){return e(r,t,`ripple`)}});export{i as default};

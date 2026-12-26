@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,i}from"./prints-bl4IFNdQ.js";var e=r({id:`cassette-flock`,kind:`cursor`,name:`Mixtape mirrors`,line:`Four copies of the tape mirror your movements.`,paper:`#cfc4ff`,sample:`<div></div>`,params:t(`#fa80bd`,`#fce654`),setup(r){return n(r,i,`mirror`)}});export{e as default};

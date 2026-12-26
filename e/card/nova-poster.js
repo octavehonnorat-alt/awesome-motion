@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,i as e,n as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var i=t({id:"nova-poster",kind:"card",name:"Nova postcard",line:"Tilt the postcard to bring the star to life.",paper:"#ffb2ca",sample:'<button type="button">Nova No. 03</button>',params:o("#e9ff59","#ff916a"),setup(r){return e(r,a,"postage")}});export{i as default};

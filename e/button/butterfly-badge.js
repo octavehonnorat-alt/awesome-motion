@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as r,s as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var f=t({id:"butterfly-badge",kind:"button",name:"Monarch stamp",line:"Press the stamp to set the butterfly in motion.",paper:"#b4efce",sample:'<button type="button">Flutter</button>',params:e("#ff8a24","#ffcded"),setup(a){return r(a,o,"stamp")}});export{f as default};

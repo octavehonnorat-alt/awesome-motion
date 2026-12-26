@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,j as a,q as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"sail-curtain",kind:"reveal",name:"Regatta blinds",line:"The boat leads a blinds reveal. Click to replay.",paper:"#b0eaff",sample:'<button type="button">Set sail \u21BB</button>',params:e("#3182ff","#ff6038"),setup(r){return a(r,i,"blinds")}});export{p as default};

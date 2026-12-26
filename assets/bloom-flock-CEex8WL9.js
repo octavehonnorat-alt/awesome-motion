@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as e,T as n,t}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-flock`,kind:`cursor`,name:`Dahlia mirrors`,line:`Four copies of the blossom mirror your movements.`,paper:`#f9c4df`,sample:`<div></div>`,params:e(`#ff66b7`,`#ffbd43`),setup(r){return n(r,t,`mirror`)}});export{i as default};

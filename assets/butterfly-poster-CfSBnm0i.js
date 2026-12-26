@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,r as e}from"./prints-bl4IFNdQ.js";var i=r({id:`butterfly-poster`,kind:`card`,name:`Monarch pass`,line:`Tilt the pass to bring the butterfly to life.`,paper:`#b4efce`,sample:`<button type="button">Monarch No. 08</button>`,params:t(`#ff8a24`,`#ffcded`),setup(r){return n(r,e,`pass`)}});export{i as default};

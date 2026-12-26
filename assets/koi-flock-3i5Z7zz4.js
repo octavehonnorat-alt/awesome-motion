@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,d as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-flock`,kind:`cursor`,name:`Koi chain`,line:`Move the pointer to lead a chain of fish prints.`,paper:`#89e2e4`,sample:`<div></div>`,params:t(`#ff6935`,`#ffeab2`),setup(r){return n(r,e,`chain`)}});export{i as default};

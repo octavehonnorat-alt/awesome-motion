@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,s as e}from"./prints-bl4IFNdQ.js";var i=r({id:`daisy-textile`,kind:`surface`,name:`Daisy wall`,line:`Sweep across offset rows of flower prints.`,paper:`#d6ccff`,sample:`<div></div>`,params:n(`#ff632d`,`#ffe657`),setup(r){return t(r,e,`brick`)}});export{i as default};

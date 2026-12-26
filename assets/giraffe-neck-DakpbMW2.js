@@ -1,0 +1,18 @@
+var e=`import { at, clamp, color, disc, element, oval, pill, ranged, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'giraffe-neck', kind: 'slider', name: 'Giraffe', line: 'Pull its head up. At the very top there are leaves.', paper: '#8fd0ff',
+  sample: '<div><input type="range" aria-label="Height" value="40"></div>',
+  params: { coat: color('#ffc94f', 'Coat'), spots: color('#a5521f', 'Spots'), tree: color('#2f8f5b', 'Tree') },
+  setup(s) {
+    const p = s.picture(230, 290), y = s.spring(0, 90, 9), side = s.spring(0, 60, 5), r = ranged(s, p, (_, Y) => (50 - Y) / 146, (u) => { s.to(side, 0, (u - y.x) * 60); s.to(y, u); }); y.x = y.target; const bites: number[] = []; let chew = 0;
+    s.loop((dt, t) => {
+      const c = p.wipe(), C = s.p.coat, u = clamp(y.x, -0.04, 1.08), H = 30 + u * 146, sw = side.x + Math.sin(t * 1.1) * 2, top = 60 - H, eat = u > 0.86; if (eat) chew += dt; if (eat && chew > 0.8 * (bites.length + 1) && bites.length < 5) bites.push(0); if (u < 0.6 && bites.length) { bites.length = 0; chew = 0; } pill(c, 0, 138, 214, 12, 6, '#7fae62'); wire(c, '#8d5a2b', 13, 88, 136, 84, 20, 90, -70); wire(c, '#8d5a2b', 8, 85, 0, 62, -56); for (const [a, b, q] of [[78, -98, 34], [58, -82, 25], [88, -64, 24], [42, -98, 17]]) disc(c, a, b + Math.sin(t * 1.3 + a) * 1.2, q, a === 58 ? tint(s.p.tree, 0.12) : s.p.tree);
+      const L = [[30, -106], [37, -88], [24, -92], [40, -114], [28, -118]]; L.forEach(([a, b], i) => { if (i < bites.length) return; at(c, a, b, -0.7 - i * 0.35 + Math.sin(t * 2 + i) * 0.08, () => { oval(c, 0, 0, 13, 6, tint(s.p.tree, 0.2)); wire(c, tint(s.p.tree, -0.2), 1.2, -9, 0, 10, 0); }); }); for (const [q, o] of [[-46, 0], [-34, 1], [2, 0], [14, 1]]) wire(c, tint(C, o ? -0.18 : 0), 9, q, 88, q + (o ? 1 : -1), 130); for (const q of [-47, -33, 1, 15]) pill(c, q, 133, 10, 7, 2, '#5b1018'); at(c, -56, 72, 0.5 + Math.sin(t * 3) * 0.25, () => { wire(c, tint(C, -0.15), 4, 0, 0, -6, 26); oval(c, -7, 30, 4, 7, '#5b1018'); }); c.fillStyle = C; c.beginPath(); c.roundRect(-60, 56, 84, 42, 20); c.fill(); for (const [a, b, z] of [[-44, 70, 7], [-26, 82, 8], [-10, 67, 7], [6, 86, 6], [-46, 88, 5]]) pill(c, a, b, z * 2, z * 1.7, z * 0.6, s.p.spots);
+      const nx = (k: number) => 8 + sw * k * k * 1.6 + 4 * Math.sin(k * 2.2), P = (k: number): [number, number] => [nx(k), 74 - (74 - top) * k]; c.fillStyle = C; c.beginPath(); for (let i = 0; i <= 16; i++) { const [a, b] = P(i / 16); c.lineTo(a - 13 + (i / 16) * 6, b); } for (let i = 16; i >= 0; i--) { const [a, b] = P(i / 16); c.lineTo(a + 14 - (i / 16) * 6, b); } c.fill(); for (let i = 0; i < 16; i++) { const [a, b] = P(i / 16), [d, e] = P((i + 1) / 16); wire(c, tint(s.p.spots, -0.2), 4, a - 14 + (i / 16) * 6, b, d - 14 + (i / 16) * 6, e); } const n = Math.max(1, Math.floor((74 - top) / 21)); for (let i = 0; i < n; i++) { const [a, b] = P((i + 0.9) / (n + 0.6)); pill(c, a + (i % 2 ? 4 : -3), b, 11, 10, 3.4, s.p.spots); }
+      const [hx, hy] = P(1); at(c, hx, hy, clamp(sw * 0.02, -0.4, 0.4) - (eat ? 0.18 : 0), () => { for (const q of [-5, 5]) { wire(c, tint(C, -0.15), 3.4, q, -12, q * 1.3, -26); disc(c, q * 1.3, -27, 4, '#5b1018'); } at(c, -13, -8, -0.5 + Math.sin(t * 2.3) * 0.1, () => oval(c, -6, 0, 10, 5, tint(C, -0.12))); oval(c, 2, -5, 15, 13, C); const m = eat ? Math.sin(t * 13) * 2 : 0; oval(c, 16, 4 + m * 0.4, 12, 8.4 + m * 0.3, '#ffe6ae'); disc(c, 23, 1, 1.4, '#5b1018'); wire(c, '#5b1018', 1.8, 14, 8 + m * 0.5, 24, 7 + m * 0.5); disc(c, 6, -8, 4, '#fff'); disc(c, 7.2, -8, 2.3, '#17131f'); if (eat && bites.length < 5) at(c, 27, 3, -0.4 + m * 0.1, () => oval(c, 5, 0, 8, 4, tint(s.p.tree, 0.2))); }); return !s.calm;
+    });
+    return r.api;
+  },
+});
+`;export{e as default};

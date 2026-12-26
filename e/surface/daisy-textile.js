@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,h as i,l as f}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"daisy-textile",kind:"surface",name:"Daisy wall",line:"Sweep across offset rows of flower prints.",paper:"#d6ccff",sample:"<div></div>",params:r("#ff632d","#ffe657"),setup(t){return i(t,f,"brick")}});export{p as default};

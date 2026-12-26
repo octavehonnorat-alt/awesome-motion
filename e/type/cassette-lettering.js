@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as a,z as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"cassette-lettering",kind:"type",name:"Mixtape wave type",line:"A tape rides above the letters as they wave.",paper:"#cfc4ff",sample:"<h2>Tape</h2>",params:t("#fa80bd","#fce654"),setup(r){return a(r,p,"wave")}});export{f as default};

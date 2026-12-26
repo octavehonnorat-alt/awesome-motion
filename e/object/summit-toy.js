@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as m,r as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var u=t({id:"summit-toy",kind:"object",name:"Alpine jumps",line:"The sun travels behind two peaks. Click and the mountain jumps.",paper:"#d4e5ff",sample:'<button type="button" aria-label="Animate the mountain"></button>',params:e("#6186f7","#ff8021"),setup(a){return m(a,n,"jump")}});export{u as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as a,a as e,j as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var l=t({id:"rocket-curtain",kind:"reveal",name:"Liftoff split",line:"The rocket leads a split reveal. Click to replay.",paper:"#b6c4ff",sample:'<button type="button">Launch \u21BB</button>',params:e("#ff543b","#86d6ff"),setup(o){return r(o,a,"split")}});export{l as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as l,a as r,f as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var d=e({id:"cloud-dial",kind:"slider",name:"Drizzle arch",line:"Drag the cloud along the arch, or use the arrow keys.",paper:"#b9e8ff",sample:'<div><input type="range" value="44" aria-label="Drizzle level"></div>',params:r("#5894ff","#ffe139"),setup(i){return a(i,l,"arch")}});export{d as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,f as e}from"./prints-bl4IFNdQ.js";var i=r({id:`nova-textile`,kind:`surface`,name:`Nova ripples`,line:`Waves of star prints grow from the pointer.`,paper:`#ffb2ca`,sample:`<div></div>`,params:n(`#e9ff59`,`#ff916a`),setup(r){return t(r,e,`ripple`)}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as a,l as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"daisy-curtain",kind:"reveal",name:"Daisy fold",line:"The flower leads a fold reveal. Click to replay.",paper:"#d6ccff",sample:'<button type="button">Open up \u21BB</button>',params:t("#ff632d","#ffe657"),setup(o){return a(o,r,"fold")}});export{l as default};

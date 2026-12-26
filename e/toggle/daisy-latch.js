@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,e,l as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as a}from"../kit/53RWP2MC.js";var n=a({id:"daisy-latch",kind:"toggle",name:"Daisy vault",line:"The knob leaps across the track as the flower changes sides.",paper:"#d6ccff",sample:'<button type="button" aria-label="Enable Daisy"></button>',params:t("#ff632d","#ffe657"),setup(s){return e(s,r,"vault")}});export{n as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as r,a as o,i as e}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"rocket-poster",kind:"card",name:"Liftoff postcard",line:"Tilt the postcard to bring the rocket to life.",paper:"#b6c4ff",sample:'<button type="button">Liftoff No. 16</button>',params:o("#ff543b","#86d6ff"),setup(f){return e(f,r,"postage")}});export{m as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as t,a as o,c as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"rocket-chase",kind:"loader",name:"Liftoff echoes",line:"Two smaller copies chase the rocket.",paper:"#b6c4ff",sample:"<div></div>",params:o("#ff543b","#86d6ff"),setup(f){return r(f,t,"echo")}});export{p as default};

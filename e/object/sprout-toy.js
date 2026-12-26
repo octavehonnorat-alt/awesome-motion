@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as n,u as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var s=t({id:"sprout-toy",kind:"object",name:"Seedling swings",line:"Four leaves catch the breeze. Click and the plant swings.",paper:"#e2f0be",sample:'<button type="button" aria-label="Animate the plant"></button>',params:e("#49c971","#dcf047"),setup(o){return n(o,a,"swing")}});export{s as default};

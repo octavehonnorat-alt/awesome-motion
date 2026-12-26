@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as e,n}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-curtain`,kind:`reveal`,name:`Voltage sweep`,line:`The bolt leads a sweep reveal. Click to replay.`,paper:`#bdb6fa`,sample:`<button type="button">Power up ↻</button>`,params:e(`#ffdc27`,`#ffffff`),setup(r){return t(r,n,`sweep`)}});export{i as default};

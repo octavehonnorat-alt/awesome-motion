@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,i as r,w as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var i=t({id:"gem-poster",kind:"card",name:"Crystal deck",line:"Tilt the deck to bring the diamond to life.",paper:"#ffdee4",sample:'<button type="button">Crystal No. 12</button>',params:e("#96aaff","#ff91ca"),setup(a){return r(a,o,"deck")}});export{i as default};

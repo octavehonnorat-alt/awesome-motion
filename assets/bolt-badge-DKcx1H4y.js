@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`bolt-badge`,kind:`button`,name:`Voltage stamp`,line:`Press the stamp to set the bolt in motion.`,paper:`#bdb6fa`,sample:`<button type="button">Power up</button>`,params:t(`#ffdc27`,`#ffffff`),setup(r){return e(r,n,`stamp`)}});export{i as default};

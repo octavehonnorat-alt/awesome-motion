@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{E as e,O as n,t}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-latch`,kind:`toggle`,name:`Dahlia step`,line:`The knob eases into place as the blossom changes sides.`,paper:`#f9c4df`,sample:`<button type="button" aria-label="Enable Dahlia"></button>`,params:n(`#ff66b7`,`#ffbd43`),setup(r){return e(r,t,`step`)}});export{i as default};

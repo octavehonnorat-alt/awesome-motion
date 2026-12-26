@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{E as t,O as n,c as e}from"./prints-bl4IFNdQ.js";var i=r({id:`eye-latch`,kind:`toggle`,name:`Blink bounce`,line:`The knob bounces twice as the eye changes sides.`,paper:`#f8aac9`,sample:`<button type="button" aria-label="Enable Blink"></button>`,params:n(`#6c69ff`,`#ffb426`),setup(r){return t(r,e,`bounce`)}});export{i as default};

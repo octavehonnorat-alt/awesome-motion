@@ -1,0 +1,15 @@
+var e=`import { easeInOut, at, clamp, color, disc, element, oval, pill, say, speed, tint } from 'tachyscope';
+
+export default element({
+  id: 'counting-sheep', kind: 'loader', name: 'Counting sheep', line: 'For the very long waits. It keeps count, so you do not have to.', paper: '#25305c', sample: '<div></div>',
+  params: { wool: color('#fff6e6', 'Wool'), fence: color('#d99a55', 'Fence'), grass: color('#2f7a5b', 'Grass'), speed },
+  setup(s) {
+    const p = s.picture(270, 200), S = Array.from({ length: 14 }, () => [s.rnd() * 250 - 125, s.rnd() * 100 - 96, s.rnd() * 6]), P = 1.35; let T = 0.6, n = 0, was = 0;
+    s.loop((dt, t) => {
+      T += (dt * s.p.speed) / P; if (Math.floor(T) !== was) { was = Math.floor(T); n++; } const c = p.wipe(), G = s.p.grass; for (const [x, y, o] of S) disc(c, x, y, 1.3 + 0.6 * Math.sin(t * 1.7 + o), '#fff3dfb0'); disc(c, 88, -62, 19, '#ffe9a8'); disc(c, 96, -68, 17, '#25305c'); c.fillStyle = tint(G, -0.25); c.beginPath(); c.moveTo(-135, 78); c.quadraticCurveTo(0, 34, 135, 78); c.lineTo(135, 96); c.quadraticCurveTo(0, 104, -135, 96); c.fill(); c.fillStyle = G; c.beginPath(); c.moveTo(-135, 84); c.quadraticCurveTo(0, 46, 135, 84); c.lineTo(135, 92); c.quadraticCurveTo(0, 100, -135, 92); c.fill();
+      const ground = (x: number) => 62 + (x / 135) ** 2 * 18, sheep = (u: number, id: number) => { const x = -116 + u * 232, k = clamp((u - 0.32) / 0.36, 0, 1), fly = k > 0 && k < 1, y = ground(x) - 4 * k * (1 - k) * 66, st = fly ? 0.9 : Math.sin(u * 60) * 0.7, a = fly ? (k - 0.5) * 0.9 : 0, big = easeInOut(clamp(Math.min(u, 1 - u) * 9, 0, 1)); if (big <= 0.01) return; oval(c, x, ground(x) + 2, (20 - (fly ? 6 : 0)) * big, 4 * big, '#0d1c2e60'); at(c, x, y - 21 * big - (fly ? 0 : Math.abs(Math.sin(u * 60)) * 3), a, () => { for (const [q, e] of [[-11, 1], [-6, -1], [8, 1], [13, -1]]) at(c, q, 9, fly ? (q < 0 ? 0.9 : -0.9) : st * e * 0.7, () => pill(c, 0, 7, 4.6, 15, 2, '#3a3346')); const W = s.p.wool; for (const [r, o, col] of [[1.12, 0.9, tint(W, -0.2)], [1, 0, W]] as const) for (const [q, w, z] of [[-14, 1, 10], [-8, -8, 10], [3, -10, 11], [13, -5, 10], [14, 4, 9], [3, 6, 11], [-8, 7, 10], [0, -1, 12]]) disc(c, q, w + o, z * r - 0.6, col); disc(c, -23, -1, 4.6, W); at(c, 22, -8, fly ? -0.25 : Math.sin(u * 30) * 0.08, () => { oval(c, 3, 2, 8.4, 9.6, '#3a3346', -0.35); oval(c, -4, -2, 6, 3, '#4d455c', 0.6); disc(c, 5, -0.6, 2.5, '#fff'); disc(c, 5.8, -0.4, 1.4, '#17131f'); disc(c, -1, -7, 5.4, W); }); if (id % 7 === 6) { pill(c, 0, -8, 9, 7, 2, '#c3202f'); } }, big); };
+      const f = Math.floor(T); for (const i of [f - 1, f]) sheep((T - i) / 2, i); const F = s.p.fence; for (const x of [-17, 17]) { pill(c, x + 1, 51, 8, 45, 2, tint(F, -0.35)); pill(c, x, 50, 7, 44, 2, F); } for (const y of [38, 53]) { pill(c, 0, y + 1.4, 56, 8, 2, tint(F, -0.35)); pill(c, 0, y, 56, 7, 2, F); } const k = clamp((T - f) * 5, 0, 1), z = 1 + (1 - k) * 0.4; at(c, -4, -62, 0, () => say(c, String(n), 0, 0, 36, '#fff3df', '400 1px Shrikhand, Georgia, serif'), z); return true;
+    });
+  },
+});
+`;export{e as default};

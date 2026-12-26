@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as e,O as n,t}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-lettering`,kind:`type`,name:`Dahlia slant type`,line:`A blossom rides above the letters as they slant.`,paper:`#f9c4df`,sample:`<h2>Flora</h2>`,params:n(`#ff66b7`,`#ffbd43`),setup(r){return e(r,t,`bend`)}});export{i as default};

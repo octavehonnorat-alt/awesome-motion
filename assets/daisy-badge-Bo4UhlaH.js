@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,s as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`daisy-badge`,kind:`button`,name:`Daisy pin`,line:`Press the pin to set the flower in motion.`,paper:`#d6ccff`,sample:`<button type="button">Open up</button>`,params:t(`#ff632d`,`#ffe657`),setup(r){return e(r,n,`pin`)}});export{i as default};

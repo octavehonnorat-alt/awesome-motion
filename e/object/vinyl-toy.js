@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,b as i,o as n}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"vinyl-toy",kind:"object",name:"Vinyl flips",line:"The needle sways over spinning grooves. Click and the record flips.",paper:"#ffcaa9",sample:'<button type="button" aria-label="Animate the record"></button>',params:t("#ff6838","#ffe557"),setup(o){return i(o,n,"flip")}});export{l as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,a as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cherry-curtain`,kind:`reveal`,name:`Cherry sweep`,line:`The cherry leads a sweep reveal. Click to replay.`,paper:`#ffd2e6`,sample:`<button type="button">Pick two ↻</button>`,params:n(`#ff4860`,`#7acf5c`),setup(r){return t(r,e,`sweep`)}});export{i as default};

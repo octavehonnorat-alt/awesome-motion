@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,h as n,k as e}from"./prints-bl4IFNdQ.js";var i=r({id:`rocket-poster`,kind:`card`,name:`Liftoff postcard`,line:`Tilt the postcard to bring the rocket to life.`,paper:`#b6c4ff`,sample:`<button type="button">Liftoff No. 16</button>`,params:t(`#ff543b`,`#86d6ff`),setup(r){return e(r,n,`postage`)}});export{i as default};

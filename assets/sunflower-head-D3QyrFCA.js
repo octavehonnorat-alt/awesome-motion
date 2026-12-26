@@ -1,0 +1,14 @@
+var e=`import { TAU, at, blend, clamp, color, disc, element, oval, range, tint, wire } from 'tachyscope';
+
+export default element({
+  id: 'sunflower-head', kind: 'surface', name: 'Sunflower', line: 'Each seed is planted 137.5 degrees after the last. Move sideways to try another angle and watch the pattern fall apart.', paper: '#8fd0ff', wide: true,
+  sample: '<div role="img" aria-label="The head of a sunflower"></div>',
+  params: { petal: color('#ffc02e', 'Petals'), seed: color('#5b2a12', 'Seeds'), pollen: color('#ffb35c', 'Ripe seeds'), seeds: range(520, 120, 1100, 'Seeds', 'How many are planted.') },
+  setup(s) {
+    s.css('&{min-height:220px;touch-action:pan-y;overflow:hidden}'); const p = s.pen({ under: true }), G = Math.PI * (3 - Math.sqrt(5)), off = s.spring(0, 30, 9), grow = s.spring(0, 9, 5.4), P = { x: 0, y: 0, k: 0 }; s.to(grow, 1); s.press((w) => { if (w === 'move' || w === 'over') s.to(off, Math.abs(s.x) < 0.12 ? 0 : (s.x - Math.sign(s.x) * 0.12) * 0.075); if (w === 'out') s.to(off, 0); }); s.on('click', () => { grow.x = 0; s.to(grow, 1); });
+    s.loop((dt, t) => {
+      const c = p.wipe(), m = Math.min(p.w, p.h), R = m * 0.33, n = Math.round(s.p.seeds), a = G + off.x, g = clamp(grow.x, 0, 1.03), X = 0, Y = m * 0.01, sway = Math.sin(t * 0.7) * 0.03; P.k += ((s.over ? 1 : 0) - P.k) * Math.min(1, dt * 7); P.x = (s.x * p.w) / 2 - X; P.y = (s.y * p.h) / 2 - Y; at(c, X, Y, sway, () => { wire(c, '#2f8f5b', m * 0.035, 0, 0, m * 0.03, m * 0.75); for (const [N, r, w, k, o] of [[21, 0.5, 0.074, -0.2, 0.15], [21, 0.47, 0.07, 0, 0]] as const) for (let i = 0; i < N; i++) at(c, 0, 0, (i / N) * TAU + o + Math.sin(t * 1.3 + i * 1.1) * 0.02, () => { const L = m * r * (0.55 + 0.45 * g), q = m * w; c.fillStyle = tint(s.p.petal, k); c.beginPath(); c.moveTo(R * 0.7, -q * 0.5); c.quadraticCurveTo(L * 0.86, -q * 1.1, L, 0); c.quadraticCurveTo(L * 0.86, q * 1.1, R * 0.7, q * 0.5); c.fill(); wire(c, tint(s.p.petal, k - 0.14), 1.3, R * 0.9, 0, L * 0.88, 0); }); disc(c, 0, 0, R * 1.05, tint(s.p.seed, -0.45)); const step = (R / Math.sqrt(n)) * g; for (let i = 0; i < n; i++) { const r = step * Math.sqrt(i + 0.5), th = i * a, u = r / R; let x = Math.cos(th) * r, y = Math.sin(th) * r; const dx = x - P.x, dy = y - P.y, d = Math.hypot(dx, dy) + 0.01, f = P.k * Math.max(0, 1 - d / (R * 0.36)) ** 2 * R * 0.1; x += (dx / d) * f; y += (dy / d) * f; const z = step * (0.62 + 0.24 * u), col = u > 0.62 ? blend(s.p.seed, s.p.pollen, (u - 0.62) * 2.4) : u < 0.24 ? blend('#7f9a3c', s.p.seed, u * 4) : s.p.seed; oval(c, x, y, z * 1.12, z * 0.76, col, th); if (z > 2) oval(c, x - z * 0.24, y - z * 0.28, z * 0.36, z * 0.2, '#ffffff4a', th); } }); return !s.calm;
+    });
+  },
+});
+`;export{e as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,b as r,x as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"radar-toy",kind:"object",name:"Sonar stretches",line:"The sweep lights up three signals. Click and the radar stretches.",paper:"#a9e3ce",sample:'<button type="button" aria-label="Animate the radar"></button>',params:t("#66f4ae","#ffff54"),setup(o){return r(o,a,"stretch")}});export{i as default};

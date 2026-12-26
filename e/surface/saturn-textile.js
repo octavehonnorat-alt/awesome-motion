@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,h as r,m as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"saturn-textile",kind:"surface",name:"Saturn compass",line:"Each planet turns to face your pointer.",paper:"#bce8ff",sample:"<div></div>",params:e("#799aff","#ffc957"),setup(i){return r(i,a,"tilt")}});export{m as default};

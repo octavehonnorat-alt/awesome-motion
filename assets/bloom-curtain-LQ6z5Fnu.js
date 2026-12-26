@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as e,O as n,t}from"./prints-bl4IFNdQ.js";var i=r({id:`bloom-curtain`,kind:`reveal`,name:`Dahlia blinds`,line:`The blossom leads a blinds reveal. Click to replay.`,paper:`#f9c4df`,sample:`<button type="button">Bloom ↻</button>`,params:n(`#ff66b7`,`#ffbd43`),setup(r){return e(r,t,`blinds`)}});export{i as default};

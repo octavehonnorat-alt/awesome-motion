@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as b,q as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"sail-badge",kind:"button",name:"Regatta bubble",line:"Press the bubble to set the boat in motion.",paper:"#b0eaff",sample:'<button type="button">Set sail</button>',params:e("#3182ff","#ff6038"),setup(o){return b(o,a,"bubble")}});export{m as default};

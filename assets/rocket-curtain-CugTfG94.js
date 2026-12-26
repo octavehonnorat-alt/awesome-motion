@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,h as e}from"./prints-bl4IFNdQ.js";var i=r({id:`rocket-curtain`,kind:`reveal`,name:`Liftoff split`,line:`The rocket leads a split reveal. Click to replay.`,paper:`#b6c4ff`,sample:`<button type="button">Launch ↻</button>`,params:n(`#ff543b`,`#86d6ff`),setup(r){return t(r,e,`split`)}});export{i as default};

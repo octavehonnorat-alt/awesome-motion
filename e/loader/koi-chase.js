@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as o,c as i,t as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var t=e({id:"koi-chase",kind:"loader",name:"Koi echoes",line:"Two smaller copies chase the fish.",paper:"#89e2e4",sample:"<div></div>",params:o("#ff6935","#ffeab2"),setup(r){return i(r,a,"echo")}});export{t as default};

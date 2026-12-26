@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as i,t as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"koi-lettering",kind:"type",name:"Koi fan type",line:"A fish rides above the letters as they fan.",paper:"#89e2e4",sample:"<h2>Swim</h2>",params:t("#ff6935","#ffeab2"),setup(a){return i(a,r,"fan")}});export{n as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,c as e}from"./prints-bl4IFNdQ.js";var i=r({id:`eye-textile`,kind:`surface`,name:`Blink wall`,line:`Sweep across offset rows of eye prints.`,paper:`#f8aac9`,sample:`<div></div>`,params:n(`#6c69ff`,`#ffb426`),setup(r){return t(r,e,`brick`)}});export{i as default};

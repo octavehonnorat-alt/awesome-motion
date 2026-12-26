@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,p as e}from"./prints-bl4IFNdQ.js";var i=r({id:`orange-curtain`,kind:`reveal`,name:`Citrus split`,line:`The slice leads a split reveal. Click to replay.`,paper:`#fff0a3`,sample:`<button type="button">Squeeze ↻</button>`,params:n(`#ff8524`,`#ffc341`),setup(r){return t(r,e,`split`)}});export{i as default};

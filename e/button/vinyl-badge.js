@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,d as n,o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"vinyl-badge",kind:"button",name:"Vinyl key",line:"Press the key to set the record in motion.",paper:"#ffcaa9",sample:'<button type="button">Play sides</button>',params:t("#ff6838","#ffe557"),setup(r){return n(r,o,"key")}});export{p as default};

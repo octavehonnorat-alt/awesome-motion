@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,y as e}from"./prints-bl4IFNdQ.js";var i=r({id:`summit-curtain`,kind:`reveal`,name:`Alpine split`,line:`The mountain leads a split reveal. Click to replay.`,paper:`#d4e5ff`,sample:`<button type="button">Hike up ↻</button>`,params:n(`#6186f7`,`#ff8021`),setup(r){return t(r,e,`split`)}});export{i as default};

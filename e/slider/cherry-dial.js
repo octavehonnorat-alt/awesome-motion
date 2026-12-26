@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{C as t,a as r,f as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"cherry-dial",kind:"slider",name:"Cherry steps",line:"Drag the cherry along the steps, or use the arrow keys.",paper:"#ffd2e6",sample:'<div><input type="range" value="44" aria-label="Cherry level"></div>',params:r("#ff4860","#7acf5c"),setup(p){return a(p,t,"steps")}});export{m as default};

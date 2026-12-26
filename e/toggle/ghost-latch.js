@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{D as o,a as t,e as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"ghost-latch",kind:"toggle",name:"Phantom squeeze",line:"The knob squashes in the middle as the ghost changes sides.",paper:"#b99cff",sample:'<button type="button" aria-label="Enable Phantom"></button>',params:t("#fffefa","#ff87bc"),setup(s){return a(s,o,"squash")}});export{f as default};

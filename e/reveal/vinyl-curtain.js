@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as r,o as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var p=e({id:"vinyl-curtain",kind:"reveal",name:"Vinyl blinds",line:"The record leads a blinds reveal. Click to replay.",paper:"#ffcaa9",sample:'<button type="button">Play sides \u21BB</button>',params:t("#ff6838","#ffe557"),setup(i){return r(i,a,"blinds")}});export{p as default};

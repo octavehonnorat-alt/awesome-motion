@@ -1,0 +1,19 @@
+var e=`import { TAU, blend, color, disc, element, range, tint, veil } from 'tachyscope';
+
+export default element({
+  id: 'fireflies', kind: 'surface', name: 'Fireflies', line: 'Each one keeps its own time, and hurries a little when a neighbour flashes. Wait, and the whole meadow agrees. Then disturb it.', paper: '#0c3a38', wide: true,
+  sample: '<div></div>',
+  params: { night: color('#0c3a38', 'Night'), light: color('#e8ff7a', 'Light'), pull: range(1, 0, 2.5, 'Agreement', 'How much a flash hurries the neighbours. At zero they never agree.'), count: range(240, 40, 600, 'How many', 'Number of fireflies.') },
+  setup(s) {
+    s.css('&{min-height:220px;background:var(--night);overflow:hidden;touch-action:pan-y}'); const p = s.pen({ under: true }), F: { x: number; y: number; f: number; w: number; g: number; a: number; k: number }[] = [], glow = document.createElement('canvas'), g = glow.getContext('2d')!; glow.width = glow.height = 64; let tone = ''; const scare = (r: number) => { for (const q of F) { const d = Math.hypot(q.x * p.w - (s.x * p.w) / 2, q.y * p.h - (s.y * p.h) / 2); if (d < r) q.f = s.rnd(); } }; s.press((w) => { if (w === 'down') scare(190); });
+    s.loop((dt, t) => {
+      const n = Math.round(s.p.count); while (F.length < n) { const y = s.rnd() * 0.78 - 0.44; F.push({ x: s.rnd() - 0.5, y, f: s.rnd(), w: 0.62 * (1 + (s.rnd() - 0.5) * 0.1), g: 0, a: s.rnd() * TAU, k: 0.55 + (y + 0.44) * 0.9 }); } F.length = n; if (tone !== s.p.light) { tone = s.p.light; const G = g.createRadialGradient(32, 32, 0, 32, 32, 32); G.addColorStop(0, '#ffffff'); G.addColorStop(0.12, tone); G.addColorStop(0.34, veil(tone, 0.34)); G.addColorStop(1, veil(tone, 0)); g.clearRect(0, 0, 64, 64); g.fillStyle = G; g.fillRect(0, 0, 64, 64); }
+      const c = p.wipe(), W = p.w, H = p.h, near = 118, lit: typeof F = []; for (const q of F) { q.f += q.w * dt; q.g *= Math.exp(-dt * 5.4); if (s.over && Math.hypot(q.x * W - (s.x * W) / 2, q.y * H - (s.y * H) / 2) < 74) { q.f += dt * (s.rnd() - 0.42) * 2.4; q.g = Math.max(q.g, 0.1); } if (q.f >= 1) { q.f -= Math.floor(q.f); q.g = 1; lit.push(q); } }
+      const kick = 0.05 * s.p.pull; if (kick && lit.length < n * 0.7) for (const a of lit) for (const b of F) if (b.g < 0.5 && b.f > 0.16) { const dx = (a.x - b.x) * W, dy = (a.y - b.y) * H; if (dx * dx + dy * dy < near * near) b.f = Math.min(1, b.f + kick * (0.25 + b.f)); }
+      const hill = (y: number, a: number, col: string, k: number) => { c.fillStyle = col; c.beginPath(); c.moveTo(-W / 2, H / 2); for (let i = 0; i <= 30; i++) c.lineTo(-W / 2 + (i / 30) * W, H * y + Math.sin(i * 0.33 + k) * a + Math.sin(i * 0.9 + k * 2) * a * 0.3); c.lineTo(W / 2, H / 2); c.fill(); }; const N = s.p.night; disc(c, W * 0.34, -H * 0.3, 21, tint(N, 0.75)); disc(c, W * 0.34 + 8, -H * 0.3 - 5, 19, N); hill(-0.06, 14, tint(N, 0.07), 1); hill(0.1, 12, tint(N, -0.16), 4); let sum = 0;
+      c.globalCompositeOperation = 'lighter'; for (const q of F) { sum += q.g; const m = s.calm ? 0 : 1, x = q.x * W + Math.sin(t * 0.7 + q.a) * 9 * m, y = q.y * H + Math.cos(t * 0.9 + q.a * 2) * 6 * m, e = s.calm ? 0.5 : q.g; if (e > 0.02) { const r = (7 + e * 21) * q.k; c.globalAlpha = Math.min(1, e * 1.1); c.drawImage(glow, x - r, y - r, r * 2, r * 2); } c.globalAlpha = 0.34; c.fillStyle = s.p.light; c.fillRect(x - 0.8, y - 0.8, 1.6, 1.6); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      const all = Math.min(1, sum / n); for (let i = 0; i < W / 7; i++) { const x = -W / 2 + i * 7 + ((i * 13) % 5), h = 26 + ((i * 37) % 34), b = Math.sin(t * 0.9 + i * 0.4) * 4 * (s.calm ? 0 : 1); c.fillStyle = blend(tint(N, -0.45), s.p.light, all * 0.22); c.beginPath(); c.moveTo(x - 3.4, H / 2); c.quadraticCurveTo(x, H / 2 - h * 0.6, x + b + (i % 3) * 4 - 4, H / 2 - h); c.quadraticCurveTo(x + 3, H / 2 - h * 0.5, x + 4, H / 2); c.fill(); } return !s.calm;
+    });
+  },
+});
+`;export{e as default};

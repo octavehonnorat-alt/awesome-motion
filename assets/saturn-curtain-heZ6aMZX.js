@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,_ as e}from"./prints-bl4IFNdQ.js";var i=r({id:`saturn-curtain`,kind:`reveal`,name:`Saturn sweep`,line:`The planet leads a sweep reveal. Click to replay.`,paper:`#bce8ff`,sample:`<button type="button">Explore ↻</button>`,params:n(`#799aff`,`#ffc957`),setup(r){return t(r,e,`sweep`)}});export{i as default};

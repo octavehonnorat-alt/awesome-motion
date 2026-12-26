@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,p as e}from"./prints-bl4IFNdQ.js";var i=r({id:`orange-textile`,kind:`surface`,name:`Citrus scatter`,line:`Stir a loose pattern of slice prints.`,paper:`#fff0a3`,sample:`<div></div>`,params:n(`#ff8524`,`#ffc341`),setup(r){return t(r,e,`scatter`)}});export{i as default};

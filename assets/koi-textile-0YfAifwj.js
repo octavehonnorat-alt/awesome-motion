@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,d as e}from"./prints-bl4IFNdQ.js";var i=r({id:`koi-textile`,kind:`surface`,name:`Koi scatter`,line:`Stir a loose pattern of fish prints.`,paper:`#89e2e4`,sample:`<div></div>`,params:n(`#ff6935`,`#ffeab2`),setup(r){return t(r,e,`scatter`)}});export{i as default};

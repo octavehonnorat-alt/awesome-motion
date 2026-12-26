@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,f as n,k as e}from"./prints-bl4IFNdQ.js";var i=r({id:`nova-poster`,kind:`card`,name:`Nova postcard`,line:`Tilt the postcard to bring the star to life.`,paper:`#ffb2ca`,sample:`<button type="button">Nova No. 03</button>`,params:t(`#e9ff59`,`#ff916a`),setup(r){return e(r,n,`postage`)}});export{i as default};

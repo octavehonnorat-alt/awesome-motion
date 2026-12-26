@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{B as i,a as r,c as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"cloud-chase",kind:"loader",name:"Drizzle orbit",line:"Dots circle a moving cloud.",paper:"#b9e8ff",sample:"<div></div>",params:r("#5894ff","#ffe139"),setup(t){return o(t,i,"orbit")}});export{l as default};

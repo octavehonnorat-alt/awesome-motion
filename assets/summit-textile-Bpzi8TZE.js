@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,y as e}from"./prints-bl4IFNdQ.js";var i=r({id:`summit-textile`,kind:`surface`,name:`Alpine ripples`,line:`Waves of mountain prints grow from the pointer.`,paper:`#d4e5ff`,sample:`<div></div>`,params:n(`#6186f7`,`#ff8021`),setup(r){return t(r,e,`ripple`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,o as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cloud-poster`,kind:`card`,name:`Drizzle sleeve`,line:`Tilt the sleeve to bring the cloud to life.`,paper:`#b9e8ff`,sample:`<button type="button">Drizzle No. 17</button>`,params:t(`#5894ff`,`#ffe139`),setup(r){return n(r,e,`cover`)}});export{i as default};

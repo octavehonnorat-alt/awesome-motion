@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,f as r,m as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var o=e({id:"saturn-dial",kind:"slider",name:"Saturn slope",line:"Drag the planet along the slope, or use the arrow keys.",paper:"#bce8ff",sample:'<div><input type="range" value="44" aria-label="Saturn level"></div>',params:a("#799aff","#ffc957"),setup(l){return r(l,t,"slope")}});export{o as default};

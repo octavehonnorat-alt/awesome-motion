@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,l as e}from"./prints-bl4IFNdQ.js";var i=r({id:`gem-textile`,kind:`surface`,name:`Crystal weave`,line:`Move through undulating columns of diamond prints.`,paper:`#ffdee4`,sample:`<div></div>`,params:n(`#96aaff`,`#ff91ca`),setup(r){return t(r,e,`weave`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,i}from"./prints-bl4IFNdQ.js";var e=r({id:`cassette-chase`,kind:`loader`,name:`Mixtape echoes`,line:`Two smaller copies chase the tape.`,paper:`#cfc4ff`,sample:`<div></div>`,params:t(`#fa80bd`,`#fce654`),setup(r){return n(r,i,`echo`)}});export{e as default};

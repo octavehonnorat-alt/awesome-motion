@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,_ as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`saturn-badge`,kind:`button`,name:`Saturn tag`,line:`Press the tag to set the planet in motion.`,paper:`#bce8ff`,sample:`<button type="button">Explore</button>`,params:t(`#799aff`,`#ffc957`),setup(r){return e(r,n,`tag`)}});export{i as default};

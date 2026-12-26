@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,_ as e}from"./prints-bl4IFNdQ.js";var i=r({id:`saturn-textile`,kind:`surface`,name:`Saturn compass`,line:`Each planet turns to face your pointer.`,paper:`#bce8ff`,sample:`<div></div>`,params:n(`#799aff`,`#ffc957`),setup(r){return t(r,e,`tilt`)}});export{i as default};

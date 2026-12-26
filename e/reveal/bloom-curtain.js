@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as l,a as o,j as t}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"bloom-curtain",kind:"reveal",name:"Dahlia blinds",line:"The blossom leads a blinds reveal. Click to replay.",paper:"#f9c4df",sample:'<button type="button">Bloom \u21BB</button>',params:o("#ff66b7","#ffbd43"),setup(a){return t(a,l,"blinds")}});export{n as default};

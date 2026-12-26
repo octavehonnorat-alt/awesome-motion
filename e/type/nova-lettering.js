@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as a,n as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var i=e({id:"nova-lettering",kind:"type",name:"Nova slant type",line:"A star rides above the letters as they slant.",paper:"#ffb2ca",sample:"<h2>Pop!</h2>",params:t("#e9ff59","#ff916a"),setup(n){return a(n,r,"bend")}});export{i as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as o,v as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var n=t({id:"bolt-badge",kind:"button",name:"Voltage stamp",line:"Press the stamp to set the bolt in motion.",paper:"#bdb6fa",sample:'<button type="button">Power up</button>',params:e("#ffdc27","#ffffff"),setup(a){return o(a,p,"stamp")}});export{n as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,c as a,r as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"summit-chase",kind:"loader",name:"Alpine duet",line:"Two prints of a mountain pull each other along a dotted path.",paper:"#d4e5ff",sample:"<div></div>",params:t("#6186f7","#ff8021"),setup(m){return a(m,i,"pair")}});export{n as default};

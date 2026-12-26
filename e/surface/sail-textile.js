@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,h as a,q as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"sail-textile",kind:"surface",name:"Regatta compass",line:"Each boat turns to face your pointer.",paper:"#b0eaff",sample:"<div></div>",params:e("#3182ff","#ff6038"),setup(r){return a(r,i,"tilt")}});export{m as default};

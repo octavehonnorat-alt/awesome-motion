@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as m,r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var s=e({id:"summit-lettering",kind:"type",name:"Alpine slant type",line:"A mountain rides above the letters as they slant.",paper:"#d4e5ff",sample:"<h2>Peak</h2>",params:t("#6186f7","#ff8021"),setup(i){return m(i,r,"bend")}});export{s as default};

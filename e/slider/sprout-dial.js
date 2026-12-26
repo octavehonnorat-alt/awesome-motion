@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as r,f as l,u as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"sprout-dial",kind:"slider",name:"Seedling slope",line:"Drag the plant along the slope, or use the arrow keys.",paper:"#e2f0be",sample:'<div><input type="range" value="44" aria-label="Seedling level"></div>',params:r("#49c971","#dcf047"),setup(p){return l(p,a,"slope")}});export{n as default};

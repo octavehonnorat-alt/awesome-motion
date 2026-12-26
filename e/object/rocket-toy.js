@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{A as r,a as e,b as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var a=t({id:"rocket-toy",kind:"object",name:"Liftoff spins",line:"The engine fires under a tilting rocket. Click and the rocket spins.",paper:"#b6c4ff",sample:'<button type="button" aria-label="Animate the rocket"></button>',params:e("#ff543b","#86d6ff"),setup(i){return o(i,r,"spin")}});export{a as default};

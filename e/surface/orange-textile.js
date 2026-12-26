@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,h as r,p as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var s=e({id:"orange-textile",kind:"surface",name:"Citrus scatter",line:"Stir a loose pattern of slice prints.",paper:"#fff0a3",sample:"<div></div>",params:t("#ff8524","#ffc341"),setup(i){return r(i,a,"scatter")}});export{s as default};

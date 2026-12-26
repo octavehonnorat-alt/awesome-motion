@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,e as a,s as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"butterfly-latch",kind:"toggle",name:"Monarch vault",line:"The knob leaps across the track as the butterfly changes sides.",paper:"#b4efce",sample:'<button type="button" aria-label="Enable Monarch"></button>',params:e("#ff8a24","#ffcded"),setup(l){return a(l,r,"vault")}});export{p as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,b as a,y as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var f=e({id:"eye-toy",kind:"object",name:"Blink flips",line:"An eye looks both ways and blinks. Click and the eye flips.",paper:"#f8aac9",sample:'<button type="button" aria-label="Animate the eye"></button>',params:t("#6c69ff","#ffb426"),setup(i){return a(i,o,"flip")}});export{f as default};

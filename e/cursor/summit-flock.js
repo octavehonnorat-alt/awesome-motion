@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,g as f,r as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var a=e({id:"summit-flock",kind:"cursor",name:"Alpine fan",line:"Move the pointer to lead a fan of mountain prints.",paper:"#d4e5ff",sample:"<div></div>",params:t("#6186f7","#ff8021"),setup(m){return f(m,i,"fan")}});export{a as default};

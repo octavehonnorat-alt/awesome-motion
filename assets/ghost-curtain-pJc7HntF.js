@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,u as e}from"./prints-bl4IFNdQ.js";var i=r({id:`ghost-curtain`,kind:`reveal`,name:`Phantom iris`,line:`The ghost leads an iris reveal. Click to replay.`,paper:`#b99cff`,sample:`<button type="button">Boo! ↻</button>`,params:n(`#fffefa`,`#ff87bc`),setup(r){return t(r,e,`circle`)}});export{i as default};

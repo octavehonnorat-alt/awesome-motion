@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,i as o,r as p}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var a=t({id:"summit-poster",kind:"card",name:"Alpine snapshot",line:"Tilt the snapshot to bring the mountain to life.",paper:"#d4e5ff",sample:'<button type="button">Alpine No. 07</button>',params:e("#6186f7","#ff8021"),setup(i){return o(i,p,"polaroid")}});export{a as default};

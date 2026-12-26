@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a,e as t,n as o}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"nova-latch",kind:"toggle",name:"Nova squeeze",line:"The knob squashes in the middle as the star changes sides.",paper:"#ffb2ca",sample:'<button type="button" aria-label="Enable Nova"></button>',params:a("#e9ff59","#ff916a"),setup(n){return t(n,o,"squash")}});export{l as default};

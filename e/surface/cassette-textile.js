@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,h as a,z as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"cassette-textile",kind:"surface",name:"Mixtape compass",line:"Each tape turns to face your pointer.",paper:"#cfc4ff",sample:"<div></div>",params:t("#fa80bd","#fce654"),setup(i){return a(i,r,"tilt")}});export{m as default};

@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,o as i}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"vinyl-lettering",kind:"type",name:"Vinyl stretch type",line:"A record rides above the letters as they stretch.",paper:"#ffcaa9",sample:"<h2>Spin</h2>",params:t("#ff6838","#ffe557"),setup(p){return r(p,i,"stretch")}});export{l as default};

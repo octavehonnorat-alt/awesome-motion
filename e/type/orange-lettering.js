@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,k as r,p as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var m=e({id:"orange-lettering",kind:"type",name:"Citrus fan type",line:"A slice rides above the letters as they fan.",paper:"#fff0a3",sample:"<h2>Zest</h2>",params:t("#ff8524","#ffc341"),setup(f){return r(f,a,"fan")}});export{m as default};

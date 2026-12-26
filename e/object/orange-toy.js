@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,b as i,p as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var p=t({id:"orange-toy",kind:"object",name:"Citrus swings",line:"Eight juicy segments pull apart. Click and the slice swings.",paper:"#fff0a3",sample:'<button type="button" aria-label="Animate the slice"></button>',params:e("#ff8524","#ffc341"),setup(n){return i(n,a,"swing")}});export{p as default};

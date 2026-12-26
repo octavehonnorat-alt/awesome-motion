@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as e,d as o,n as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as t}from"../kit/53RWP2MC.js";var m=t({id:"nova-badge",kind:"button",name:"Nova bubble",line:"Press the bubble to set the star in motion.",paper:"#ffb2ca",sample:'<button type="button">Spark it</button>',params:e("#e9ff59","#ff916a"),setup(b){return o(b,a,"bubble")}});export{m as default};

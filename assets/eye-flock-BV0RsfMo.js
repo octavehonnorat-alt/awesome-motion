@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,c as e}from"./prints-bl4IFNdQ.js";var i=r({id:`eye-flock`,kind:`cursor`,name:`Blink chain`,line:`Move the pointer to lead a chain of eye prints.`,paper:`#f8aac9`,sample:`<div></div>`,params:t(`#6c69ff`,`#ffb426`),setup(r){return n(r,e,`chain`)}});export{i as default};

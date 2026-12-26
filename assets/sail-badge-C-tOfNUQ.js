@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,g as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sail-badge`,kind:`button`,name:`Regatta bubble`,line:`Press the bubble to set the boat in motion.`,paper:`#b0eaff`,sample:`<button type="button">Set sail</button>`,params:t(`#3182ff`,`#ff6038`),setup(r){return e(r,n,`bubble`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,c as e}from"./prints-bl4IFNdQ.js";var i=r({id:`eye-curtain`,kind:`reveal`,name:`Blink split`,line:`The eye leads a split reveal. Click to replay.`,paper:`#f8aac9`,sample:`<button type="button">Peek in ↻</button>`,params:n(`#6c69ff`,`#ffb426`),setup(r){return t(r,e,`split`)}});export{i as default};

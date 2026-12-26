@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,S as n,v as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sprout-chase`,kind:`loader`,name:`Seedling orbit`,line:`Dots circle a moving plant.`,paper:`#e2f0be`,sample:`<div></div>`,params:t(`#49c971`,`#dcf047`),setup(r){return n(r,e,`orbit`)}});export{i as default};

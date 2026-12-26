@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,f as e}from"./prints-bl4IFNdQ.js";var i=r({id:`nova-curtain`,kind:`reveal`,name:`Novan iris`,line:`The star leads an iris reveal. Click to replay.`,paper:`#ffb2ca`,sample:`<button type="button">Spark it ↻</button>`,params:n(`#e9ff59`,`#ff916a`),setup(r){return t(r,e,`circle`)}});export{i as default};

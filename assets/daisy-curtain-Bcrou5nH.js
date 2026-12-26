@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{C as t,O as n,s as e}from"./prints-bl4IFNdQ.js";var i=r({id:`daisy-curtain`,kind:`reveal`,name:`Daisy fold`,line:`The flower leads a fold reveal. Click to replay.`,paper:`#d6ccff`,sample:`<button type="button">Open up ↻</button>`,params:n(`#ff632d`,`#ffe657`),setup(r){return t(r,e,`fold`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,h as n,x as e}from"./prints-bl4IFNdQ.js";var i=r({id:`rocket-badge`,kind:`button`,name:`Liftoff tag`,line:`Press the tag to set the rocket in motion.`,paper:`#b6c4ff`,sample:`<button type="button">Launch</button>`,params:t(`#ff543b`,`#86d6ff`),setup(r){return e(r,n,`tag`)}});export{i as default};

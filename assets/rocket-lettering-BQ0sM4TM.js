@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{D as t,O as n,h as e}from"./prints-bl4IFNdQ.js";var i=r({id:`rocket-lettering`,kind:`type`,name:`Liftoff stretch type`,line:`A rocket rides above the letters as they stretch.`,paper:`#b6c4ff`,sample:`<h2>Go!</h2>`,params:n(`#ff543b`,`#86d6ff`),setup(r){return t(r,e,`stretch`)}});export{i as default};

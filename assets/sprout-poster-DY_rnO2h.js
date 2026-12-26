@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,k as n,v as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sprout-poster`,kind:`card`,name:`Seedling sleeve`,line:`Tilt the sleeve to bring the plant to life.`,paper:`#e2f0be`,sample:`<button type="button">Seedling No. 10</button>`,params:t(`#49c971`,`#dcf047`),setup(r){return n(r,e,`cover`)}});export{i as default};

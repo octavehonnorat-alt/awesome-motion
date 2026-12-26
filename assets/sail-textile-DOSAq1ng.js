@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,g as e}from"./prints-bl4IFNdQ.js";var i=r({id:`sail-textile`,kind:`surface`,name:`Regatta compass`,line:`Each boat turns to face your pointer.`,paper:`#b0eaff`,sample:`<div></div>`,params:n(`#3182ff`,`#ff6038`),setup(r){return t(r,e,`tilt`)}});export{i as default};

@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{O as t,T as n,l as e}from"./prints-bl4IFNdQ.js";var i=r({id:`gem-flock`,kind:`cursor`,name:`Crystal fan`,line:`Move the pointer to lead a fan of diamond prints.`,paper:`#ffdee4`,sample:`<div></div>`,params:t(`#96aaff`,`#ff91ca`),setup(r){return n(r,e,`fan`)}});export{i as default};

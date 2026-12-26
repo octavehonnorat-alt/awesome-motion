@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{E as o,a as t,e as a}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var n=e({id:"bloom-latch",kind:"toggle",name:"Dahlia step",line:"The knob eases into place as the blossom changes sides.",paper:"#f9c4df",sample:'<button type="button" aria-label="Enable Dahlia"></button>',params:t("#ff66b7","#ffbd43"),setup(l){return a(l,o,"step")}});export{n as default};

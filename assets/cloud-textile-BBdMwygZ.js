@@ -1,0 +1,1 @@
+import{r}from"./element-BW9-84mf.js";import{A as t,O as n,o as e}from"./prints-bl4IFNdQ.js";var i=r({id:`cloud-textile`,kind:`surface`,name:`Drizzle scatter`,line:`Stir a loose pattern of cloud prints.`,paper:`#b9e8ff`,sample:`<div></div>`,params:n(`#5894ff`,`#ffe139`),setup(r){return t(r,e,`scatter`)}});export{i as default};

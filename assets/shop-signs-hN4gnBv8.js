@@ -1,0 +1,13 @@
+var e=`import { clamp, color, element } from 'tachyscope';
+
+export default element({
+  id: 'shop-signs', kind: 'menu', name: 'Shop signs', line: 'Navigation hung from an iron bar. Walk past and the signs swing.', paper: '#b9d3a4', wide: true,
+  sample: '<nav><a href="#top">Work</a><a href="#top">About</a><a href="#top">Shop</a><a href="#top">Contact</a></nav>',
+  params: { one: color('#c3202f', 'First sign'), two: color('#25408f', 'Second sign'), three: color('#ffd45c', 'Third sign'), bar: color('#2b2430', 'Bar') },
+  setup(s) {
+    s.css('&{display:flex;gap:16px;padding:8px 14px 0;justify-content:center}& .ts-sign{position:relative;display:block;padding-top:26px;transform-origin:50% 0;will-change:transform}& a{position:relative;display:block;padding:12px 17px;font-weight:800;font-size:17px;text-decoration:none;border-radius:7px;box-shadow:0 4px 0 #0003,inset 0 0 0 2.5px #fff6}& a:focus-visible{outline:3px solid var(--bar);outline-offset:3px}& .ts-sign::before,& .ts-sign::after{content:"";position:absolute;top:0;width:3px;height:27px;background:repeating-linear-gradient(var(--bar) 0 5px,#0000 5px 7px)}& .ts-sign::before{left:20%}& .ts-sign::after{right:20%}& .ts-bar{position:absolute;left:0;right:0;top:0;height:9px;border-radius:5px;background:linear-gradient(#ffffff55,#fff0 50%),var(--bar)}'); s.art('<i class="ts-bar"></i>'); const W = [...s.el.querySelectorAll('a')].map((a, i) => { const w = document.createElement('span'); w.className = 'ts-sign'; a.replaceWith(w); w.append(a); const st = a.getAttribute('style'); s.onDispose(() => { if (st === null) a.removeAttribute('style'); else a.setAttribute('style', st); w.replaceWith(a); }); return { w, a, i, t: 0.05 * (i % 2 ? 1 : -1), v: 0.8 * (i % 2 ? -1 : 1), y: s.spring(0, 380, 12) }; }); let px = 0;
+    s.on<PointerEvent>('pointermove', (e) => { const dx = clamp(e.clientX - px, -24, 24); px = e.clientX; for (const q of W) { const r = q.w.getBoundingClientRect(); if (e.clientX > r.left - 6 && e.clientX < r.right + 6) q.v += dx * -0.055; } s.wake(); }); for (const q of W) { s.on('pointerdown', () => s.to(q.y, 5), q.a); s.on('pointerup', () => s.to(q.y, 0), q.a); s.on('pointerleave', () => s.to(q.y, 0), q.a); s.on('focus', () => { q.v += 2; s.wake(); }, q.a); }
+    s.loop((dt) => { let live = false; const C = [s.p.one, s.p.two, s.p.three]; for (const q of W) { q.v += (-Math.sin(q.t) * 58 - q.v * 1.3) * dt; q.t += q.v * dt; if (s.calm) q.t = 0; if (Math.abs(q.v) > 0.015 || Math.abs(q.t) > 0.003) live = true; q.w.style.transform = \`translateY(\${q.y.x.toFixed(1)}px) rotate(\${q.t.toFixed(4)}rad)\`; q.a.style.background = C[q.i % 3]; q.a.style.color = q.i % 3 === 2 ? '#5b1018' : '#fff3df'; } return live && !s.calm; });
+  },
+});
+`;export{e as default};

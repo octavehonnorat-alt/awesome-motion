@@ -1,0 +1,2 @@
+/* Tachyscope. Free in any site, not for sale on its own. Licence: https://octavehonnorat-alt.github.io/tachyscope/licence.txt */
+import{a as t,j as a,z as r}from"../kit/OC52ODBC.js";import"../kit/U5ORAUS5.js";import{i as e}from"../kit/53RWP2MC.js";var l=e({id:"cassette-curtain",kind:"reveal",name:"Mixtape fold",line:"The tape leads a fold reveal. Click to replay.",paper:"#cfc4ff",sample:'<button type="button">Rewind \u21BB</button>',params:t("#fa80bd","#fce654"),setup(o){return a(o,r,"fold")}});export{l as default};
